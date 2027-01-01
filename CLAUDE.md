@@ -20,3 +20,4 @@ Regel in `data/talen.json` + `data/en.json` in hetzelfde formaat + dat bestand i
 - Recepten of generaties: pas `tools/maak-beloningen.mjs` aan en draai het. Afbeeldingen worden van GitHub geladen (PokeAPI, InventivetalentDev), niet meegeleverd.
 - Voortgang staat enkel in localStorage op de telefoon. Houd het formaat van `S` in `app.js` achterwaarts compatibel.
 - Zet nooit de naam of andere gegevens van het kind in dit project: de site is openbaar.
+- Online: https://guoshima.github.io/woordenvanger/ (GitHub Pages, branch main). Pushen naar main = publiceren.
