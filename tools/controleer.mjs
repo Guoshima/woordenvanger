@@ -1,0 +1,23 @@
+// Controleert alle woordenlijsten: node tools/controleer.mjs
+import { readFileSync } from 'node:fs';
+let fout = 0; const meld = (m) => { fout++; console.error('FOUT: ' + m); };
+for (const { id: taal } of JSON.parse(readFileSync('data/talen.json', 'utf8'))) {
+  const d = JSON.parse(readFileSync(`data/${taal}.json`, 'utf8')), ids = new Set(), gezien = new Map(); let n = 0;
+  for (const l of d.lijsten) {
+    if (!l.id || !l.naam || ids.has(l.id)) meld(`lijst zonder (unieke) id of naam: ${l.id}`);
+    ids.add(l.id);
+    for (const k of l.kaarten) {
+      n++;
+      for (const v of ['t', 'nl', 'zin', 'zinNl']) if (typeof k[v] !== 'string' || !k[v].trim()) meld(`${l.id}: "${k.t}" mist ${v}`);
+      if (gezien.has(k.t)) meld(`"${k.t}" staat in ${gezien.get(k.t)} en in ${l.id}`);
+      gezien.set(k.t, l.id);
+      if (k.g && !["m", "v"].includes(k.g)) meld(`"${k.t}": g moet m of v zijn`);
+      if (/^(un|une|le|la) /.test(k.t) && !k.g) meld(`"${k.t}" mist g (m of v)`);
+      if (k.soort && !['werkwoord', 'adjectief'].includes(k.soort)) meld(`"${k.t}": onbekende soort ${k.soort}`);
+      if (k.soort === 'adjectief' && !k.v) meld(`"${k.t}" mist v (vrouwelijke vorm)`);
+      if (k.soort === 'werkwoord' && !(k.vervoeging?.length && k.vervoeging.every((x) => x.length === 2 && x[0] && x[1]))) meld(`"${k.t}": vervoeging klopt niet`);
+    }
+  }
+  console.log(`${taal}: ${d.lijsten.length} lijsten, ${n} kaarten`);
+}
+process.exit(fout ? 1 : 0);

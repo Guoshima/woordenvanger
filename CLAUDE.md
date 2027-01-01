@@ -1,0 +1,22 @@
+# Woordenvanger
+
+Oefen-app (statische website, geen build) voor een kind dat net begint met Frans. Twee werelden: Pokémon en Minecraft. Gebruikers spreken Nederlands (Vlaanderen).
+
+## Woordjes toevoegen (meestal vanaf een foto van het boekje)
+1. Zet ze in `data/fr.json`, standaard als nieuwe lijst per bladzijde (`id` uniek, `naam` kort en herkenbaar).
+2. Neem lidwoord, vertaling en voorbeeldzin over uit het boek en vertaal de zin in `zinNl`.
+   - Zelfstandig naamwoord: `"g": "m"` of `"v"` (boek: blauw = mannelijk, groen = vrouwelijk).
+   - Werkwoord (rood): `"soort": "werkwoord"` + `vervoeging` als `[["j'ai", "ik heb"], ...]`.
+   - Adjectief: `"soort": "adjectief"` + `"v"` = vrouwelijke vorm.
+   - `"habiter (à)"` en `"voici / voilà"` mogen zo: de app aanvaardt elke variant.
+3. Verander nooit de `t` van een bestaande kaart zonder reden: de voortgang hangt eraan vast.
+4. Draai `node tools/controleer.mjs`, toon de gelezen woorden aan de ouder en publiceer pas daarna.
+
+## Taal toevoegen (bv. Engels)
+Regel in `data/talen.json` + `data/en.json` in hetzelfde formaat + dat bestand in `BASIS` in `sw.js`. Het taalmenu verschijnt vanzelf bij twee talen.
+
+## Verder
+- Spelregels (5 juist per bonus, 50% voor een nieuwe generatie, prijzen) staan bovenaan `app.js`.
+- Recepten of generaties: pas `tools/maak-beloningen.mjs` aan en draai het. Afbeeldingen worden van GitHub geladen (PokeAPI, InventivetalentDev), niet meegeleverd.
+- Voortgang staat enkel in localStorage op de telefoon. Houd het formaat van `S` in `app.js` achterwaarts compatibel.
+- Zet nooit de naam of andere gegevens van het kind in dit project: de site is openbaar.

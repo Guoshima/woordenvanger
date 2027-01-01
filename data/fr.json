@@ -1,0 +1,43 @@
+{
+  "taal": "fr",
+  "lijsten": [
+    { "id": "boek-1", "naam": "Vrienden", "kaarten": [
+      { "t": "un ami", "g": "m", "nl": "een vriend", "zin": "Mario est un ami.", "zinNl": "Mario is een vriend." },
+      { "t": "un an", "g": "m", "nl": "een jaar", "zin": "Elle a un an.", "zinNl": "Ze is één jaar." },
+      { "t": "un vlog", "g": "m", "nl": "een vlog", "zin": "Regarde le vlog d'Alice.", "zinNl": "Kijk naar de vlog van Alice." },
+      { "t": "une amie", "g": "v", "nl": "een vriendin", "zin": "Lucie est une amie.", "zinNl": "Lucie is een vriendin." },
+      { "t": "habiter (à)", "soort": "werkwoord", "nl": "wonen (in)", "zin": "Margot habite à Louvain.", "zinNl": "Margot woont in Leuven.",
+        "vervoeging": [["j'habite", "ik woon"], ["tu habites", "jij woont"], ["il habite", "hij woont"], ["nous habitons", "wij wonen"], ["vous habitez", "jullie wonen"], ["elles habitent", "zij wonen (meisjes)"]] },
+      { "t": "avoir", "soort": "werkwoord", "nl": "hebben", "zin": "Manuel a neuf ans.", "zinNl": "Manuel is negen jaar.",
+        "vervoeging": [["j'ai", "ik heb"], ["tu as", "jij hebt"], ["il a", "hij heeft"], ["nous avons", "wij hebben"], ["vous avez", "jullie hebben"], ["elles ont", "zij hebben (meisjes)"]] },
+      { "t": "voici / voilà", "nl": "ziehier / ziedaar", "zin": "Voici mon amie Marie.", "zinNl": "Ziehier mijn vriendin Marie." }
+    ] },
+    { "id": "boek-2", "naam": "Hoe ben je?", "kaarten": [
+      { "t": "ici", "nl": "hier", "zin": "Tu es ici ?", "zinNl": "Ben je hier?" },
+      { "t": "grand", "soort": "adjectief", "v": "grande", "nl": "groot", "zin": "Lucas est grand. Emilie est grande.", "zinNl": "Lucas is groot. Emilie is groot." },
+      { "t": "petit", "soort": "adjectief", "v": "petite", "nl": "klein", "zin": "Jonas est petit. Nicole est petite.", "zinNl": "Jonas is klein. Nicole is klein." },
+      { "t": "jeune", "soort": "adjectief", "v": "jeune", "nl": "jong", "zin": "Hassan est jeune.", "zinNl": "Hassan is jong." },
+      { "t": "sympa", "soort": "adjectief", "v": "sympa", "nl": "sympathiek", "zin": "Louis est sympa.", "zinNl": "Louis is sympathiek." },
+      { "t": "super", "soort": "adjectief", "v": "super", "nl": "super", "zin": "C'est super !", "zinNl": "Dat is super!" },
+      { "t": "formidable", "soort": "adjectief", "v": "formidable", "nl": "geweldig", "zin": "Adam est un ami formidable.", "zinNl": "Adam is een geweldige vriend." }
+    ] },
+    { "id": "boek-3", "naam": "Naam, stad en land", "kaarten": [
+      { "t": "(à) Bruxelles", "nl": "(in) Brussel", "zin": "J'habite à Bruxelles.", "zinNl": "Ik woon in Brussel." },
+      { "t": "un pays", "g": "m", "nl": "een land", "zin": "La Belgique est un pays.", "zinNl": "België is een land." },
+      { "t": "un homme", "g": "m", "nl": "een man", "zin": "Mauro est un homme.", "zinNl": "Mauro is een man." },
+      { "t": "un nom", "g": "m", "nl": "een naam", "zin": "Je suis Elias Dion. Dion est mon nom.", "zinNl": "Ik ben Elias Dion. Dion is mijn naam." },
+      { "t": "un prénom", "g": "m", "nl": "een voornaam", "zin": "Je suis Elias Dion. Elias est mon prénom.", "zinNl": "Ik ben Elias Dion. Elias is mijn voornaam." },
+      { "t": "un âge", "g": "m", "nl": "een leeftijd", "zin": "Tu as quel âge ?", "zinNl": "Hoe oud ben je?" },
+      { "t": "une ville", "g": "v", "nl": "een stad", "zin": "Anvers est une ville.", "zinNl": "Antwerpen is een stad." }
+    ] },
+    { "id": "boek-4", "naam": "Mensen en België", "kaarten": [
+      { "t": "une femme", "g": "v", "nl": "een vrouw", "zin": "Yasmine est une femme.", "zinNl": "Yasmine is een vrouw." },
+      { "t": "une photo", "g": "v", "nl": "een foto", "zin": "C'est une photo de mon amie.", "zinNl": "Het is een foto van mijn vriendin." },
+      { "t": "la Flandre", "g": "v", "nl": "Vlaanderen", "zin": "La Flandre est en Belgique.", "zinNl": "Vlaanderen ligt in België." },
+      { "t": "la Wallonie", "g": "v", "nl": "Wallonië", "zin": "La Wallonie est en Belgique.", "zinNl": "Wallonië ligt in België." },
+      { "t": "la Belgique", "g": "v", "nl": "België", "zin": "La Belgique est un pays.", "zinNl": "België is een land." },
+      { "t": "fort", "soort": "adjectief", "v": "forte", "nl": "sterk", "zin": "Younes est fort. Khady est forte.", "zinNl": "Younes is sterk. Khady is sterk." },
+      { "t": "gentil", "soort": "adjectief", "v": "gentille", "nl": "lief, vriendelijk", "zin": "Arun est gentil. Nina est gentille.", "zinNl": "Arun is lief. Nina is lief." }
+    ] }
+  ]
+}

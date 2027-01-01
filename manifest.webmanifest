@@ -1,0 +1,2 @@
+{ "name": "Woordenvanger", "short_name": "Woordenvanger", "lang": "nl", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait", "background_color": "#1d2433", "theme_color": "#c8102e",
+  "icons": [ { "src": "img/icoon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" }, { "src": "img/icoon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }, { "src": "img/icoon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" } ] }
