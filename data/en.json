@@ -1,0 +1,104 @@
+{
+  "taal": "en",
+  "lijsten": [
+    { "id": "en-1", "naam": "Eerste woorden", "kaarten": [
+      {"t": "hello", "nl": "hallo", "zin": "Hello, I am Tom.", "zinNl": "Hallo, ik ben Tom."},
+      {"t": "goodbye", "nl": "tot ziens", "zin": "Goodbye, see you tomorrow!", "zinNl": "Tot ziens, tot morgen!"},
+      {"t": "yes", "nl": "ja", "zin": "Yes, I like pizza.", "zinNl": "Ja, ik hou van pizza."},
+      {"t": "no", "nl": "nee", "zin": "No, that is not my bag.", "zinNl": "Nee, dat is mijn tas niet."},
+      {"t": "please", "nl": "alsjeblieft (als je iets vraagt)", "zin": "Can I have some water, please?", "zinNl": "Mag ik wat water, alsjeblieft?"},
+      {"t": "thank you", "nl": "dank je wel", "zin": "Thank you for the present!", "zinNl": "Dank je wel voor het cadeau!"},
+      {"t": "sorry", "nl": "sorry", "zin": "Sorry, I am late.", "zinNl": "Sorry, ik ben te laat."},
+      {"t": "my name is", "nl": "mijn naam is", "zin": "My name is Emma.", "zinNl": "Mijn naam is Emma."}
+    ] },
+    { "id": "en-2", "naam": "Zijn, hebben en kunnen", "kaarten": [
+      {"t": "to be", "nl": "zijn", "zin": "I am nine years old.", "zinNl": "Ik ben negen jaar.", "soort": "werkwoord", "vervoeging": [["I am", "ik ben"], ["you are", "jij bent"], ["he is", "hij is"], ["she is", "zij is (één meisje)"], ["we are", "wij zijn"], ["they are", "zij zijn (meer personen)"]]},
+      {"t": "to have", "nl": "hebben", "zin": "She has a new bike.", "zinNl": "Zij heeft een nieuwe fiets.", "soort": "werkwoord", "vervoeging": [["I have", "ik heb"], ["you have", "jij hebt"], ["he has", "hij heeft"], ["she has", "zij heeft (één meisje)"], ["we have", "wij hebben"], ["they have", "zij hebben (meer personen)"]]},
+      {"t": "can", "nl": "kunnen", "zin": "I can swim.", "zinNl": "Ik kan zwemmen.", "soort": "werkwoord", "vervoeging": [["I can", "ik kan"], ["he can", "hij kan"], ["we can", "wij kunnen"], ["I cannot / I can't", "ik kan niet"]]}
+    ] },
+    { "id": "en-3", "naam": "Familie en vrienden", "kaarten": [
+      {"t": "a mother", "nl": "een moeder", "zin": "My mother is at home.", "zinNl": "Mijn moeder is thuis."},
+      {"t": "a father", "nl": "een vader", "zin": "My father is tall.", "zinNl": "Mijn vader is groot."},
+      {"t": "a brother", "nl": "een broer", "zin": "I have one brother.", "zinNl": "Ik heb één broer.", "meervoud": ["brothers", "broers"]},
+      {"t": "a sister", "nl": "een zus", "zin": "Her sister is six.", "zinNl": "Haar zus is zes.", "meervoud": ["sisters", "zussen"]},
+      {"t": "a friend", "nl": "een vriend", "zin": "Sam is my best friend.", "zinNl": "Sam is mijn beste vriend.", "meervoud": ["friends", "vrienden"]},
+      {"t": "a boy", "nl": "een jongen", "zin": "The boy is playing outside.", "zinNl": "De jongen speelt buiten.", "meervoud": ["boys", "jongens"]},
+      {"t": "a girl", "nl": "een meisje", "zin": "The girl has a red hat.", "zinNl": "Het meisje heeft een rode hoed.", "meervoud": ["girls", "meisjes"]},
+      {"t": "a child", "nl": "een kind", "zin": "The child is happy.", "zinNl": "Het kind is blij.", "meervoud": ["children", "kinderen"]}
+    ] },
+    { "id": "en-4", "naam": "Tellen", "kaarten": [
+      {"t": "one", "nl": "één", "zin": "I have one nose.", "zinNl": "Ik heb één neus."},
+      {"t": "two", "nl": "twee", "zin": "I have two hands.", "zinNl": "Ik heb twee handen."},
+      {"t": "three", "nl": "drie", "zin": "Three little pigs.", "zinNl": "Drie kleine varkentjes."},
+      {"t": "four", "nl": "vier", "zin": "The table has four legs.", "zinNl": "De tafel heeft vier poten."},
+      {"t": "five", "nl": "vijf", "zin": "I have five fingers.", "zinNl": "Ik heb vijf vingers."},
+      {"t": "six", "nl": "zes", "zin": "There are six eggs.", "zinNl": "Er zijn zes eieren."},
+      {"t": "seven", "nl": "zeven", "zin": "A week has seven days.", "zinNl": "Een week heeft zeven dagen."},
+      {"t": "eight", "nl": "acht", "zin": "A spider has eight legs.", "zinNl": "Een spin heeft acht poten."},
+      {"t": "nine", "nl": "negen", "zin": "He is nine years old.", "zinNl": "Hij is negen jaar."},
+      {"t": "ten", "nl": "tien", "zin": "Count to ten!", "zinNl": "Tel tot tien!"}
+    ] },
+    { "id": "en-5", "naam": "Dieren", "kaarten": [
+      {"t": "a dog", "nl": "een hond", "zin": "The dog is fast.", "zinNl": "De hond is snel.", "meervoud": ["dogs", "honden"]},
+      {"t": "a cat", "nl": "een kat", "zin": "The cat is sleeping.", "zinNl": "De kat slaapt.", "meervoud": ["cats", "katten"]},
+      {"t": "a bird", "nl": "een vogel", "zin": "The bird can sing.", "zinNl": "De vogel kan zingen.", "meervoud": ["birds", "vogels"]},
+      {"t": "a horse", "nl": "een paard", "zin": "The horse is brown.", "zinNl": "Het paard is bruin.", "meervoud": ["horses", "paarden"]},
+      {"t": "a cow", "nl": "een koe", "zin": "The cow eats grass.", "zinNl": "De koe eet gras.", "meervoud": ["cows", "koeien"]},
+      {"t": "a mouse", "nl": "een muis", "zin": "The mouse is very small.", "zinNl": "De muis is heel klein.", "meervoud": ["mice", "muizen"]},
+      {"t": "a fish", "nl": "een vis", "zin": "The fish is in the water.", "zinNl": "De vis zit in het water."},
+      {"t": "a spider", "nl": "een spin", "zin": "There is a spider in my room!", "zinNl": "Er zit een spin in mijn kamer!", "meervoud": ["spiders", "spinnen"]}
+    ] },
+    { "id": "en-6", "naam": "Kleuren", "kaarten": [
+      {"t": "red", "nl": "rood", "zin": "The apple is red.", "zinNl": "De appel is rood."},
+      {"t": "blue", "nl": "blauw", "zin": "The sky is blue.", "zinNl": "De lucht is blauw."},
+      {"t": "green", "nl": "groen", "zin": "The tree is green.", "zinNl": "De boom is groen."},
+      {"t": "yellow", "nl": "geel", "zin": "The sun is yellow.", "zinNl": "De zon is geel."},
+      {"t": "black", "nl": "zwart", "zin": "The cat is black.", "zinNl": "De kat is zwart."},
+      {"t": "white", "nl": "wit", "zin": "The snow is white.", "zinNl": "De sneeuw is wit."}
+    ] },
+    { "id": "en-7", "naam": "Hoe ben je?", "kaarten": [
+      {"t": "big", "nl": "groot", "zin": "An elephant is big.", "zinNl": "Een olifant is groot."},
+      {"t": "small", "nl": "klein", "zin": "A mouse is small.", "zinNl": "Een muis is klein."},
+      {"t": "happy", "nl": "blij", "zin": "I am happy today.", "zinNl": "Ik ben blij vandaag."},
+      {"t": "sad", "nl": "droevig", "zin": "Why are you sad?", "zinNl": "Waarom ben je droevig?"},
+      {"t": "strong", "nl": "sterk", "zin": "My father is strong.", "zinNl": "Mijn vader is sterk."},
+      {"t": "fast", "nl": "snel", "zin": "This car is fast.", "zinNl": "Deze auto is snel."},
+      {"t": "young", "nl": "jong", "zin": "My cousin is young.", "zinNl": "Mijn neefje is jong."},
+      {"t": "tired", "nl": "moe", "zin": "We are tired.", "zinNl": "Wij zijn moe."}
+    ] },
+    { "id": "en-8", "naam": "Eten en drinken", "kaarten": [
+      {"t": "an apple", "nl": "een appel", "zin": "I eat an apple every day.", "zinNl": "Ik eet elke dag een appel.", "meervoud": ["apples", "appels"]},
+      {"t": "an egg", "nl": "een ei", "zin": "He has an egg for breakfast.", "zinNl": "Hij eet een ei als ontbijt.", "meervoud": ["eggs", "eieren"]},
+      {"t": "a biscuit", "nl": "een koekje", "zin": "Can I have a biscuit?", "zinNl": "Mag ik een koekje?", "meervoud": ["biscuits", "koekjes"]},
+      {"t": "bread", "nl": "brood", "zin": "I eat bread with cheese.", "zinNl": "Ik eet brood met kaas."},
+      {"t": "cheese", "nl": "kaas", "zin": "Mice like cheese.", "zinNl": "Muizen houden van kaas."},
+      {"t": "water", "nl": "water", "zin": "The water is cold.", "zinNl": "Het water is koud."},
+      {"t": "milk", "nl": "melk", "zin": "She drinks milk.", "zinNl": "Zij drinkt melk."}
+    ] },
+    { "id": "en-9", "naam": "Wat doe je?", "kaarten": [
+      {"t": "to play", "nl": "spelen", "zin": "We play football.", "zinNl": "Wij spelen voetbal.", "soort": "werkwoord", "vervoeging": [["I play", "ik speel"], ["you play", "jij speelt"], ["he plays", "hij speelt"], ["she plays", "zij speelt (één meisje)"], ["we play", "wij spelen"], ["they play", "zij spelen (meer personen)"]]},
+      {"t": "to like", "nl": "leuk vinden", "zin": "I like this game.", "zinNl": "Ik vind dit spel leuk.", "soort": "werkwoord", "vervoeging": [["I like", "ik vind leuk"], ["you like", "jij vindt leuk"], ["he likes", "hij vindt leuk"], ["she likes", "zij vindt leuk (één meisje)"], ["we like", "wij vinden leuk"], ["they like", "zij vinden leuk (meer personen)"]]},
+      {"t": "to eat", "nl": "eten", "zin": "The dog eats my sandwich!", "zinNl": "De hond eet mijn boterham op!", "soort": "werkwoord", "vervoeging": [["I eat", "ik eet"], ["you eat", "jij eet"], ["he eats", "hij eet"], ["she eats", "zij eet (één meisje)"], ["we eat", "wij eten"], ["they eat", "zij eten (meer personen)"]]},
+      {"t": "to go", "nl": "gaan", "zin": "I go to school.", "zinNl": "Ik ga naar school.", "soort": "werkwoord", "vervoeging": [["I go", "ik ga"], ["you go", "jij gaat"], ["he goes", "hij gaat"], ["she goes", "zij gaat (één meisje)"], ["we go", "wij gaan"], ["they go", "zij gaan (meer personen)"]]},
+      {"t": "to live (in)", "nl": "wonen (in)", "zin": "They live in Belgium.", "zinNl": "Zij wonen in België.", "soort": "werkwoord", "vervoeging": [["I live", "ik woon"], ["you live", "jij woont"], ["he lives", "hij woont"], ["she lives", "zij woont (één meisje)"], ["we live", "wij wonen"], ["they live", "zij wonen (meer personen)"]]}
+    ] },
+    { "id": "en-10", "naam": "Vragen stellen", "kaarten": [
+      {"t": "what", "nl": "wat", "zin": "What is your name?", "zinNl": "Wat is jouw naam?"},
+      {"t": "who", "nl": "wie", "zin": "Who is that girl?", "zinNl": "Wie is dat meisje?"},
+      {"t": "where", "nl": "waar", "zin": "Where is my book?", "zinNl": "Waar is mijn boek?"},
+      {"t": "when", "nl": "wanneer", "zin": "When is your birthday?", "zinNl": "Wanneer is jouw verjaardag?"},
+      {"t": "why", "nl": "waarom", "zin": "Why are you here?", "zinNl": "Waarom ben je hier?"},
+      {"t": "how", "nl": "hoe", "zin": "How old are you?", "zinNl": "Hoe oud ben je?"}
+    ] },
+    { "id": "en-11", "naam": "Gamewoorden", "kaarten": [
+      {"t": "a game", "nl": "een spel", "zin": "This is a fun game.", "zinNl": "Dit is een leuk spel.", "meervoud": ["games", "spellen"]},
+      {"t": "a sword", "nl": "een zwaard", "zin": "The knight has a sword.", "zinNl": "De ridder heeft een zwaard.", "meervoud": ["swords", "zwaarden"]},
+      {"t": "a monster", "nl": "een monster", "zin": "There is a monster in the cave!", "zinNl": "Er zit een monster in de grot!", "meervoud": ["monsters", "monsters (meer dan één)"]},
+      {"t": "a treasure", "nl": "een schat", "zin": "The treasure is under the tree.", "zinNl": "De schat ligt onder de boom."},
+      {"t": "to build", "nl": "bouwen", "zin": "We build a big house.", "zinNl": "Wij bouwen een groot huis.", "soort": "werkwoord", "vervoeging": [["I build", "ik bouw"], ["you build", "jij bouwt"], ["he builds", "hij bouwt"], ["she builds", "zij bouwt (één meisje)"], ["we build", "wij bouwen"], ["they build", "zij bouwen (meer personen)"]]},
+      {"t": "to jump", "nl": "springen", "zin": "The frog jumps into the water.", "zinNl": "De kikker springt in het water.", "soort": "werkwoord", "vervoeging": [["I jump", "ik spring"], ["you jump", "jij springt"], ["he jumps", "hij springt"], ["she jumps", "zij springt (één meisje)"], ["we jump", "wij springen"], ["they jump", "zij springen (meer personen)"]]},
+      {"t": "to catch", "nl": "vangen", "zin": "I catch the ball.", "zinNl": "Ik vang de bal.", "soort": "werkwoord", "vervoeging": [["I catch", "ik vang"], ["you catch", "jij vangt"], ["he catches", "hij vangt"], ["she catches", "zij vangt (één meisje)"], ["we catch", "wij vangen"], ["they catch", "zij vangen (meer personen)"]]},
+      {"t": "to win", "nl": "winnen", "zin": "You win!", "zinNl": "Jij wint!", "soort": "werkwoord", "vervoeging": [["I win", "ik win"], ["you win", "jij wint"], ["he wins", "hij wint"], ["she wins", "zij wint (één meisje)"], ["we win", "wij winnen"], ["they win", "zij winnen (meer personen)"]]}
+    ] }
+  ]
+}

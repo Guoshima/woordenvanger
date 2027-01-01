@@ -138,3 +138,6 @@ summary { list-style: none; display: grid; gap: 8px; } summary::-webkit-details-
 @media (prefers-reduced-motion: reduce) { *, ::after { animation: none !important; transition: none !important; } }
 /* Toetsenbord open: alleen de vraag en het antwoord tonen */
 @media (max-height: 560px) { #app:has(.typ) :is(header, nav, .teller) { display: none; } #app:has(.typ) .kaart { flex: 0 0 140px; } #app:has(.typ) .zijde { padding: 12px; gap: 4px; } main { padding: 10px 16px; } }
+/* Taalkeuze */
+.talen { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 3px solid var(--rand); border-radius: var(--rond); overflow: hidden; background: #fff; }
+.talen button { min-height: 46px; border: 0; background: none; color: #1d2433; font-weight: 700; } .talen [aria-pressed=true] { background: var(--rand); color: #fff; }

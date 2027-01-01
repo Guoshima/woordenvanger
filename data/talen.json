@@ -1,3 +1,4 @@
 [
-  { "id": "fr", "naam": "Frans", "stem": "fr-FR", "toetsen": "éèêàâçùîôœ'", "lidwoorden": ["le ", "la ", "l'", "les ", "un ", "une "], "lidwoordTip": "Kijk nog eens naar het lidwoord: un of une, le of la?" }
+  {"id": "fr", "naam": "Frans", "stem": "fr-FR", "toetsen": "éèêàâçùîôœ'", "lidwoorden": ["le ", "la ", "l'", "les ", "un ", "une "], "lidwoordTip": "Kijk nog eens naar het lidwoord: un of une, le of la?", "lof": ["Super !", "Bravo !", "Très bien !", "Génial !"]},
+  {"id": "en", "naam": "Engels", "stem": "en-GB", "toetsen": "", "lidwoorden": ["the ", "a ", "an "], "lidwoordTip": "Kijk nog eens naar het lidwoord: a, an of the?", "lof": ["Great!", "Well done!", "Awesome!", "Super!"]}
 ]

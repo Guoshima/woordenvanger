@@ -25,8 +25,9 @@ const bewaar = () => localStorage.setItem(SLEUTEL, JSON.stringify(S));
 const [talen, poke, mc] = await Promise.all(['data/talen.json', 'data/pokemon.json', 'data/minecraft.json'].map(haal));
 const T = () => talen.find((t) => t.id === S.taal) ?? talen[0];
 const woorden = {};
-const laadTaal = async () => { woorden[S.taal] ??= await haal(`data/${S.taal}.json`); };
-await laadTaal();
+const laadTaal = async (t) => { woorden[t] ??= await haal(`data/${t}.json`); };
+S.taal = T().id;
+await laadTaal(S.taal);
 
 const POKE_IMG = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/';
 const MC_IMG = 'https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.20.4/assets/minecraft/textures/';
@@ -70,6 +71,7 @@ function alleKaarten(lijst) {
       // Vervoegingen en vrouwelijke vormen komen pas als het basiswoord goed gaat.
       if (vak(k) < 3) continue;
       if (k.vervoeging) for (const [t, nl] of k.vervoeging) uit.push({ t, nl, van: k.t, kleur: 'w', lijst: l.id, zin: '', zinNl: '', tip: `van ${k.t}` });
+      if (k.meervoud) uit.push({ t: k.meervoud[0], nl: k.meervoud[1], van: k.t, kleur: '', lijst: l.id, zin: '', zinNl: '', tip: `meervoud van ${k.t}` });
       if (k.soort === 'adjectief' && k.v !== k.t) uit.push({ t: k.v, nl: `${k.nl} (voor een meisje)`, van: k.t, kleur: 'v', lijst: l.id, zin: k.zin, zinNl: k.zinNl, tip: `vrouwelijk van ${k.t}` });
     }
   }
@@ -146,8 +148,8 @@ function toon(html, nu) {
 
 function kiesWereld() {
   toon(`<main class="start"><h1>Woordenvanger</h1><p>In welke wereld wil je starten? Je kan altijd wisselen.</p>
-    <button class="poort p" data-wereld="poke"><img crossorigin="anonymous" src="${WERELD.poke.img(25, true)}" alt=""><span>Pokémon</span><small>Vang ze met Franse woorden</small></button>
-    <button class="poort m" data-wereld="mc"><img crossorigin="anonymous" src="${WERELD.mc.img('diamond_pickaxe')}" alt=""><span>Minecraft</span><small>Ontdek recepten met Franse woorden</small></button></main>`);
+    <button class="poort p" data-wereld="poke"><img crossorigin="anonymous" src="${WERELD.poke.img(25, true)}" alt=""><span>Pokémon</span><small>Vang ze met nieuwe woorden</small></button>
+    <button class="poort m" data-wereld="mc"><img crossorigin="anonymous" src="${WERELD.mc.img('diamond_pickaxe')}" alt=""><span>Minecraft</span><small>Ontdek recepten met nieuwe woorden</small></button></main>`);
 }
 
 function thuis() {
@@ -155,9 +157,9 @@ function thuis() {
   const g = openGroepen().at(-1), s = stand(g), nodig = Math.ceil(s.op * DREMPEL) - s.heb;
   toon(`<section class="held">${maat ? `<button class="kaal" data-item="${maat}" aria-label="${esc(W().naam(maat))}">${plaat(maat, { groot: true })}</button><p class="maatnaam">${esc(W().naam(maat, S.taal))}</p>` : S.wereld === 'poke' ? '<div class="pokebal groot"></div><p class="maatnaam">Vang je eerste Pokémon!</p>' : `${`<span class="plaat"><img crossorigin="anonymous" src="${W().img('crafting_table')}" alt=""></span>`}<p class="maatnaam">Ontdek je eerste recept!</p>`}</section>
     ${teller()}<p class="uitleg">${S.reeks >= PER_BONUS ? 'Je bonus staat klaar!' : `Nog ${PER_BONUS - S.reeks} juist tot je bonus`}</p>
-    <a class="knop hoofd" href="#${S.reeks >= PER_BONUS ? 'bonus' : 'oefen'}">${S.reeks >= PER_BONUS ? 'Naar de bonus' : 'Start'}</a>
-    ${talen.length > 1 ? `<label class="veld">Taal<select data-zet="taal">${talen.map((t) => `<option value="${t.id}" ${t.id === S.taal ? 'selected' : ''}>${esc(t.naam)}</option>`).join('')}</select></label>` : ''}
-    <label class="veld">Welke woorden?<select data-zet="lijst"><option value="alles">Alles door elkaar</option>${lijsten.map((l) => `<option value="${esc(l.id)}" ${l.id === nu ? 'selected' : ''}>${esc(l.naam)}</option>`).join('')}</select></label>
+    ${talen.length > 1 ? `<div class="talen" role="group" aria-label="Taal">${talen.map((t) => `<button data-taal="${t.id}" aria-pressed="${t.id === S.taal}">${esc(t.naam)}</button>`).join('')}</div>` : ''}
+    <a class="knop hoofd" href="#${S.reeks >= PER_BONUS ? 'bonus' : 'oefen'}">${S.reeks >= PER_BONUS ? 'Naar de bonus' : `Oefen ${T().naam}`}</a>
+    <label class="veld">Welke woorden?<select data-zet="lijst"><option value="alles">Alle woorden ${T().naam}</option>${lijsten.map((l) => `<option value="${esc(l.id)}" ${l.id === nu ? 'selected' : ''}>${esc(l.naam)}</option>`).join('')}</select></label>
     <section class="paneel"><div class="rij"><b>${esc(g.naam)}</b><span>${s.heb} / ${s.op}</span></div>${balk(s.heb, s.op)}
       ${magKiezen() ? `<button class="knop" data-doe="kies">Kies een nieuwe ${W().groepNaam === 'receptenboek' ? 'reeks recepten' : 'generatie'}</button>` : nodig > 0 && openGroepen().length < W().groepen.length ? `<p>Nog ${nodig} ${W().stuks} en je mag ${S.wereld === 'poke' ? 'een nieuwe generatie' : 'nieuwe recepten'} kiezen.</p>` : ''}</section>`, '');
 }
@@ -191,7 +193,7 @@ function oefen() {
     onder = `<div class="keuzes">${schud([k[veld], ...afleiders(k, veld)]).map((x) => `<button class="knop keuze" data-antwoord="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
   } else if (soort === 'typen') {
     onder = `<form class="typ"><input name="a" lang="${S.taal}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Jouw antwoord" placeholder="Typ hier"><p class="hint" role="status"></p>
-      <div class="toetsen">${[...T().toetsen].map((c) => `<button type="button" data-toets="${c}">${c}</button>`).join('')}</div><button class="knop hoofd">Controleer</button></form>`;
+      ${T().toetsen ? `<div class="toetsen">${[...T().toetsen].map((c) => `<button type="button" data-toets="${c}">${c}</button>`).join('')}</div>` : ''}<button class="knop hoofd">Controleer</button></form>`;
   }
   toon(`${teller()}<div class="kaart" ${soort === 'nieuw' ? 'data-doe="draai" role="button" tabindex="0"' : ''}><div class="binnen"><div class="zijde voor">${voor}</div><div class="zijde achter" inert>${achterkant(k)}</div></div></div><div class="onder">${onder}</div>`, '');
   if (soort === 'nieuw' || soort === 'naarNl') spreek(k.t);
@@ -214,7 +216,7 @@ function antwoord(goed, tip, gekozen) {
   setTimeout(() => {
     if (!vraag.klaar || vraag.k !== k || !$('.kaart')) return;
     draai(); spreek(k.t);
-    $('.onder').innerHTML = `<p class="oordeel ${goed ? 'ok' : 'nok'}" role="status">${goed ? tip ?? willekeurig(['Super !', 'Bravo !', 'Très bien !', 'Génial !']) : `${gekozen ? `Jij ${soort === 'typen' ? 'schreef' : 'koos'}: ${esc(gekozen)}. ` : ''}Dit woord komt straks terug.`}</p>
+    $('.onder').innerHTML = `<p class="oordeel ${goed ? 'ok' : 'nok'}" role="status">${goed ? tip ?? willekeurig(T().lof) : `${gekozen ? `Jij ${soort === 'typen' ? 'schreef' : 'koos'}: ${esc(gekozen)}. ` : ''}Dit woord komt straks terug.`}</p>
       <button class="knop hoofd" data-doe="verder">${S.reeks >= PER_BONUS ? 'Naar de bonus' : 'Verder'}</button>`;
     $('.onder .hoofd').focus({ preventScroll: true });
   }, soort === 'typen' ? 0 : 650);
@@ -259,7 +261,7 @@ function bonusAntwoord(x) {
   const titel = S.wereld === 'poke' ? (goed ? (eerste ? 'Gevangen!' : 'Juist!') : 'Ontsnapt!') : goed ? (eerste ? 'Recept ontdekt!' : 'Juist!') : 'Mislukt!';
   if (S.wereld === 'mc') $('.tafel').outerHTML = `${rooster(recepten[b.id])}<img crossorigin="anonymous" src="${w.img(b.id)}" alt=""></span></div>`;
   $('main h1').textContent = titel;
-  $('main .uitleg').innerHTML = `${esc(w.naam(b.id))} is in het ${T().naam} ${vr(b.id)}`;
+  $('main .uitleg').innerHTML = w.naam(b.id) === w.naam(b.id, S.taal) ? (S.taal === w.bekend ? `Dit is ${vr(b.id)}` : `In het ${T().naam} is het ook ${vr(b.id)}`) : `${esc(w.naam(b.id))} is in het ${T().naam} ${vr(b.id)}`;
   spreek(w.naam(b.id, S.taal));
   $('.onder').innerHTML = `<p class="oordeel ${goed ? 'ok' : 'nok'}" role="status">${goed ? `+${PUNTEN.bonus} punten` : b.mist ? `Het was ${esc(w.naam(b.mist, S.taal))}. Je krijgt later een nieuwe kans.` : 'Je komt elkaar nog wel tegen.'}</p>
     <div class="luister"><button class="knop klein" data-zeg="${esc(w.naam(b.id, S.taal))}">Luister</button></div>
@@ -293,7 +295,7 @@ function kies() {
 
 /* Woorden */
 function woordenScherm() {
-  toon(`<h1>Mijn woorden</h1><p class="uitleg">Tik op een woord om het te horen.</p><div class="legende"><span class="g-m">mannelijk</span><span class="g-v">vrouwelijk</span><span class="g-w">werkwoord</span></div>${woorden[S.taal].lijsten.map((l) => {
+  toon(`<h1>Mijn woorden</h1><p class="uitleg">Tik op een woord om het te horen.</p><div class="legende">${woorden[S.taal].lijsten.some((l) => l.kaarten.some((k) => k.g)) ? '<span class="g-m">mannelijk</span><span class="g-v">vrouwelijk</span>' : ''}<span class="g-w">werkwoord</span></div>${woorden[S.taal].lijsten.map((l) => {
     const ken = l.kaarten.filter((k) => vak(k) >= 3).length;
     return `<details class="paneel" ${woorden[S.taal].lijsten.length < 3 ? 'open' : ''}><summary><div class="rij"><b>${esc(l.naam)}</b><span>${ken} / ${l.kaarten.length} gekend</span></div>${balk(ken, l.kaarten.length)}</summary><ul class="lijst">${l.kaarten.map((k) => `<li><button data-zeg="${esc(k.t)}"><b class="${k.soort === 'werkwoord' ? 'g-w' : k.g ? 'g-' + k.g : ''}">${esc(k.t)}${k.soort === 'adjectief' ? `, ${esc(k.v)}` : ''}</b><span>${esc(k.nl)}</span><i class="${vak(k) >= 3 ? 'vol' : vak(k) ? 'half' : ''}" role="img" aria-label="${vak(k) >= 3 ? 'gekend' : vak(k) ? 'bezig' : 'nieuw'}"></i></button></li>`).join('')}</ul></details>`;
   }).join('')}<button class="knop" data-doe="ouders">Voor mama en papa</button>`, 'woorden');
@@ -327,7 +329,7 @@ const doe = {
   },
 };
 document.addEventListener('click', (e) => {
-  const el = e.target.closest('[data-zeg],[data-antwoord],[data-bonus],[data-item],[data-maat],[data-speciaal],[data-open],[data-tab],[data-toets],[data-wereld]:not(html),[data-doe]');
+  const el = e.target.closest('[data-zeg],[data-antwoord],[data-bonus],[data-item],[data-maat],[data-speciaal],[data-open],[data-tab],[data-toets],[data-taal],[data-wereld]:not(html),[data-doe]');
   if (!el) return; const d = el.dataset;
   if (d.zeg) spreek(d.zeg);
   else if (d.antwoord) antwoord(d.antwoord === (vraag.soort === 'naarNl' ? vraag.k.nl : vraag.k.t), null, d.antwoord === (vraag.soort === 'naarNl' ? vraag.k.nl : vraag.k.t) ? null : d.antwoord);
@@ -338,6 +340,7 @@ document.addEventListener('click', (e) => {
   else if (d.open) { if (magKiezen()) { V().open.push(d.open); tab[S.wereld] = d.open; volgende = null; bewaar(); piep(FEEST); venster.close(); if (location.hash === '#album') album(); else location.hash = 'album'; } }
   else if (d.tab) { tab[S.wereld] = d.tab; album(); }
   else if (d.toets) { const i = $('.typ input'); i.setRangeText(d.toets, i.selectionStart, i.selectionEnd, 'end'); i.focus(); }
+  else if (d.taal) laadTaal(d.taal).then(() => { S.taal = d.taal; laatste = []; bewaar(); thuis(); }, () => alert('Deze taal kan nu niet geladen worden. Is er internet?'));
   else if (d.wereld) { S.wereld = d.wereld; bewaar(); navigator.storage?.persist?.(); route(); }
   else if (d.doe) { e.preventDefault(); doe[d.doe](); }
 });
@@ -348,12 +351,11 @@ document.addEventListener('submit', (e) => {
   if (r.bijna && !vraag.kans++) { $('.hint').textContent = r.bijna; return; }
   antwoord(!!r.goed, r.tip, r.goed ? null : a.trim());
 });
-document.addEventListener('change', async (e) => {
+document.addEventListener('change', (e) => {
   const z = e.target.dataset.zet; if (!z) return;
   if (z === 'lijst') S.lijst[S.taal] = e.target.value;
-  else if (z === 'taal') { S.taal = e.target.value; await laadTaal(); laatste = []; }
   else S[z] = e.target.checked;
-  bewaar(); if (z === 'taal') thuis();
+  bewaar();
 });
 addEventListener('hashchange', route);
 // Nieuwe woordjes ophalen als de app na een tijd weer geopend wordt

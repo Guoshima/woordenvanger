@@ -1,6 +1,6 @@
 # Woordenvanger
 
-Oefen-app (statische website, geen build) voor een kind dat net begint met Frans. Twee werelden: Pokémon en Minecraft. Gebruikers spreken Nederlands (Vlaanderen).
+Oefen-app Frans en Engels (statische website, geen build) voor een kind dat net begint. Twee werelden: Pokémon en Minecraft. Gebruikers spreken Nederlands (Vlaanderen).
 
 ## Woordjes toevoegen (meestal vanaf een foto van het boekje)
 1. Zet ze in `data/fr.json`, standaard als nieuwe lijst per bladzijde (`id` uniek, `naam` kort en herkenbaar).
@@ -12,7 +12,9 @@ Oefen-app (statische website, geen build) voor een kind dat net begint met Frans
 3. Verander nooit de `t` van een bestaande kaart zonder reden: de voortgang hangt eraan vast.
 4. Draai `node tools/controleer.mjs`, toon de gelezen woorden aan de ouder en publiceer pas daarna.
 
-## Taal toevoegen (bv. Engels)
+Engels (`data/en.json`) werkt hetzelfde, zonder `g` en zonder `soort: adjectief`. Meervoud: `"meervoud": ["mice", "muizen"]`. Vervoegingen en meervouden moeten uniek zijn binnen een taal (dus "you are" maar één keer).
+
+## Nog een taal toevoegen
 Regel in `data/talen.json` + `data/en.json` in hetzelfde formaat + dat bestand in `BASIS` in `sw.js`. Het taalmenu verschijnt vanzelf bij twee talen.
 
 ## Verder

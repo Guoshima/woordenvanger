@@ -12,8 +12,10 @@ for (const { id: taal } of JSON.parse(readFileSync('data/talen.json', 'utf8'))) 
       if (gezien.has(k.t)) meld(`"${k.t}" staat in ${gezien.get(k.t)} en in ${l.id}`);
       gezien.set(k.t, l.id);
       if (k.g && !["m", "v"].includes(k.g)) meld(`"${k.t}": g moet m of v zijn`);
-      if (/^(un|une|le|la) /.test(k.t) && !k.g) meld(`"${k.t}" mist g (m of v)`);
+      if (/^(un|une|le|la) /.test(k.t) && taal === 'fr' && !k.g) meld(`"${k.t}" mist g (m of v)`);
       if (k.soort && !['werkwoord', 'adjectief'].includes(k.soort)) meld(`"${k.t}": onbekende soort ${k.soort}`);
+      if (k.meervoud && !(k.meervoud.length === 2 && k.meervoud[0] && k.meervoud[1])) meld(`"${k.t}": meervoud klopt niet`);
+      for (const x of [...(k.vervoeging ?? []), ...(k.meervoud ? [k.meervoud] : [])].map((x) => x[0])) { if (gezien.has(x)) meld(`"${x}" komt twee keer voor`); gezien.set(x, l.id); }
       if (k.soort === 'adjectief' && !k.v) meld(`"${k.t}" mist v (vrouwelijke vorm)`);
       if (k.soort === 'werkwoord' && !(k.vervoeging?.length && k.vervoeging.every((x) => x.length === 2 && x[0] && x[1]))) meld(`"${k.t}": vervoeging klopt niet`);
     }
