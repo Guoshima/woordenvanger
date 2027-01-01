@@ -8,18 +8,20 @@ for (const { id: taal } of JSON.parse(readFileSync('data/talen.json', 'utf8'))) 
     ids.add(l.id);
     for (const k of l.kaarten) {
       n++;
-      for (const v of ['t', 'nl', 'zin', 'zinNl']) if (typeof k[v] !== 'string' || !k[v].trim()) meld(`${l.id}: "${k.t}" mist ${v}`);
+      for (const v of k.soort === 'zin' ? ['t', 'nl', 'paar'] : ['t', 'nl', 'zin', 'zinNl']) if (typeof k[v] !== 'string' || !k[v].trim()) meld(`${l.id}: "${k.t}" mist ${v}`);
       if (gezien.has(k.t)) meld(`"${k.t}" staat in ${gezien.get(k.t)} en in ${l.id}`);
       gezien.set(k.t, l.id);
       if (k.g && !["m", "v"].includes(k.g)) meld(`"${k.t}": g moet m of v zijn`);
       if (/^(un|une|le|la) /.test(k.t) && taal === 'fr' && !k.g) meld(`"${k.t}" mist g (m of v)`);
-      if (k.soort && !['werkwoord', 'adjectief'].includes(k.soort)) meld(`"${k.t}": onbekende soort ${k.soort}`);
+      if (k.soort && !['werkwoord', 'adjectief', 'zin'].includes(k.soort)) meld(`"${k.t}": onbekende soort ${k.soort}`);
       if (k.meervoud && !(k.meervoud.length === 2 && k.meervoud[0] && k.meervoud[1])) meld(`"${k.t}": meervoud klopt niet`);
       for (const x of [...(k.vervoeging ?? []), ...(k.meervoud ? [k.meervoud] : [])].map((x) => x[0])) { if (gezien.has(x)) meld(`"${x}" komt twee keer voor`); gezien.set(x, l.id); }
       if (k.soort === 'adjectief' && !k.v) meld(`"${k.t}" mist v (vrouwelijke vorm)`);
       if (k.soort === 'werkwoord' && !(k.vervoeging?.length && k.vervoeging.every((x) => x.length === 2 && x[0] && x[1]))) meld(`"${k.t}": vervoeging klopt niet`);
     }
   }
+  for (const k of d.lijsten.flatMap((l) => l.kaarten)) if (k.paar && !gezien.has(k.paar)) meld(`"${k.t}": paar "${k.paar}" bestaat niet`);
+  const nls = new Map(); for (const k of d.lijsten.flatMap((l) => l.kaarten)) { if (nls.has(k.nl)) meld(`zelfde vertaling "${k.nl}" bij "${nls.get(k.nl)}" en "${k.t}"`); nls.set(k.nl, k.t); }
   console.log(`${taal}: ${d.lijsten.length} lijsten, ${n} kaarten`);
 }
 process.exit(fout ? 1 : 0);

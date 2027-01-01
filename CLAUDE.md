@@ -9,8 +9,10 @@ Oefen-app Frans en Engels (statische website, geen build) voor een kind dat net 
    - Werkwoord (rood): `"soort": "werkwoord"` + `vervoeging` als `[["j'ai", "ik heb"], ...]`.
    - Adjectief: `"soort": "adjectief"` + `"v"` = vrouwelijke vorm.
    - `"habiter (à)"` en `"voici / voilà"` mogen zo: de app aanvaardt elke variant.
+   - Optioneel: `klank` (uitspraaktip op de achterkant), `direct: true` bij een werkwoord (vormen meteen oefenen), `soort: "zin"` + `paar` (mededeling/vraag, altijd meerkeuze). Grammaticaregels staan in `spiekbrief`.
+   - Lijsten staan in de volgorde waarin nieuwe woorden komen. Elke vertaling (`nl`) moet uniek zijn.
 3. Verander nooit de `t` van een bestaande kaart zonder reden: de voortgang hangt eraan vast.
-4. Draai `node tools/controleer.mjs`, toon de gelezen woorden aan de ouder en publiceer pas daarna.
+4. Draai `node tools/controleer.mjs`, publiceer (push) en toon de ouder wat je gelezen hebt. Publiceer pas na overleg als een foto onduidelijk is.
 
 Engels (`data/en.json`) werkt hetzelfde, zonder `g` en zonder `soort: adjectief`. Meervoud: `"meervoud": ["mice", "muizen"]`. Vervoegingen en meervouden moeten uniek zijn binnen een taal (dus "you are" maar één keer).
 

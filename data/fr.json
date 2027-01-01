@@ -1,43 +1,118 @@
 {
   "taal": "fr",
+  "spiekbrief": [
+    {"titel": "Un of une?", "uitleg": "Mannelijke woorden krijgen un, vrouwelijke woorden une. In het Nederlands is het allebei 'een'.", "rijen": [["un garçon", "een jongen", "m"], ["une fille", "een meisje", "v"]]},
+    {"titel": "Het werkwoord être", "uitleg": "Être betekent zijn.", "rijen": [["je suis", "ik ben"], ["tu es", "jij bent"], ["il est", "hij is"], ["elle est", "zij is"], ["c'est", "het is"]]},
+    {"titel": "Een vraag stellen", "uitleg": "De woorden blijven in dezelfde volgorde staan. Je stem gaat op het einde omhoog.", "rijen": [["Ça va.", "Het gaat."], ["Ça va ?", "Gaat het?"], ["C'est un stylo.", "Het is een pen."], ["C'est un stylo ?", "Is het een pen?"]]},
+    {"titel": "Hoe klinkt het?", "uitleg": "De klemtoon ligt in het Frans altijd achteraan het woord.", "rijen": [["bonjour", "'ou' klinkt als 'oe'"], ["au revoir", "'oi' klinkt als 'wa'"], ["un jour", "'j' klinkt als 'zj'"], ["ça va", "'ç' klinkt als 's'"], ["une école", "'é' klinkt als 'ee'"], ["un élève", "'è' klinkt als 'ei'"]]}
+  ],
   "lijsten": [
-    { "id": "boek-1", "naam": "Vrienden", "kaarten": [
-      { "t": "un ami", "g": "m", "nl": "een vriend", "zin": "Mario est un ami.", "zinNl": "Mario is een vriend." },
-      { "t": "un an", "g": "m", "nl": "een jaar", "zin": "Elle a un an.", "zinNl": "Ze is één jaar." },
-      { "t": "un vlog", "g": "m", "nl": "een vlog", "zin": "Regarde le vlog d'Alice.", "zinNl": "Kijk naar de vlog van Alice." },
-      { "t": "une amie", "g": "v", "nl": "een vriendin", "zin": "Lucie est une amie.", "zinNl": "Lucie is een vriendin." },
-      { "t": "habiter (à)", "soort": "werkwoord", "nl": "wonen (in)", "zin": "Margot habite à Louvain.", "zinNl": "Margot woont in Leuven.",
-        "vervoeging": [["j'habite", "ik woon"], ["tu habites", "jij woont"], ["il habite", "hij woont"], ["nous habitons", "wij wonen"], ["vous habitez", "jullie wonen"], ["elles habitent", "zij wonen (meisjes)"]] },
-      { "t": "avoir", "soort": "werkwoord", "nl": "hebben", "zin": "Manuel a neuf ans.", "zinNl": "Manuel is negen jaar.",
-        "vervoeging": [["j'ai", "ik heb"], ["tu as", "jij hebt"], ["il a", "hij heeft"], ["nous avons", "wij hebben"], ["vous avez", "jullie hebben"], ["elles ont", "zij hebben (meisjes)"]] },
-      { "t": "voici / voilà", "nl": "ziehier / ziedaar", "zin": "Voici mon amie Marie.", "zinNl": "Ziehier mijn vriendin Marie." }
+    { "id": "b1-1", "naam": "Boekje 1: Hallo!", "kaarten": [
+      {"t": "bonjour", "nl": "(goeden)dag", "zin": "Bonjour, je suis Adam.", "zinNl": "Goedendag, ik ben Adam.", "klank": "'ou' klinkt als 'oe'"},
+      {"t": "merci", "nl": "bedankt, dank u", "zin": "Merci, Nora.", "zinNl": "Bedankt, Nora."},
+      {"t": "oui", "nl": "ja", "zin": "Oui, c'est un stylo.", "zinNl": "Ja, het is een pen."},
+      {"t": "non", "nl": "nee", "zin": "C'est un livre ? Non, c'est un cahier.", "zinNl": "Is het een boek? Nee, het is een schrift."},
+      {"t": "au revoir", "nl": "tot (weer)ziens", "zin": "Au revoir, Céline !", "zinNl": "Tot ziens, Céline!", "klank": "'oi' klinkt als 'wa'"},
+      {"t": "pour", "nl": "voor, om te", "zin": "C'est un cadeau pour Sophie ?", "zinNl": "Is het een cadeau voor Sophie?", "klank": "'ou' klinkt als 'oe'"},
+      {"t": "toi", "nl": "jou, jij", "zin": "C'est un cadeau pour toi.", "zinNl": "Het is een cadeau voor jou.", "klank": "'oi' klinkt als 'wa'"}
     ] },
-    { "id": "boek-2", "naam": "Hoe ben je?", "kaarten": [
-      { "t": "ici", "nl": "hier", "zin": "Tu es ici ?", "zinNl": "Ben je hier?" },
-      { "t": "grand", "soort": "adjectief", "v": "grande", "nl": "groot", "zin": "Lucas est grand. Emilie est grande.", "zinNl": "Lucas is groot. Emilie is groot." },
-      { "t": "petit", "soort": "adjectief", "v": "petite", "nl": "klein", "zin": "Jonas est petit. Nicole est petite.", "zinNl": "Jonas is klein. Nicole is klein." },
-      { "t": "jeune", "soort": "adjectief", "v": "jeune", "nl": "jong", "zin": "Hassan est jeune.", "zinNl": "Hassan is jong." },
-      { "t": "sympa", "soort": "adjectief", "v": "sympa", "nl": "sympathiek", "zin": "Louis est sympa.", "zinNl": "Louis is sympathiek." },
-      { "t": "super", "soort": "adjectief", "v": "super", "nl": "super", "zin": "C'est super !", "zinNl": "Dat is super!" },
-      { "t": "formidable", "soort": "adjectief", "v": "formidable", "nl": "geweldig", "zin": "Adam est un ami formidable.", "zinNl": "Adam is een geweldige vriend." }
+    { "id": "b1-2", "naam": "Boekje 1: Ik en de klas", "kaarten": [
+      {"t": "moi", "nl": "mij, ik", "zin": "C'est un cadeau pour moi.", "zinNl": "Het is een cadeau voor mij.", "klank": "'oi' klinkt als 'wa'"},
+      {"t": "le français", "g": "m", "nl": "het Frans", "zin": "C'est un livre de français.", "zinNl": "Het is een boek Frans.", "klank": "'ç' klinkt als 's'"},
+      {"t": "le néerlandais", "g": "m", "nl": "het Nederlands", "zin": "C'est un cahier de néerlandais.", "zinNl": "Het is een schrift Nederlands.", "klank": "'é' klinkt als 'ee'"},
+      {"t": "un prof", "g": "m", "nl": "een leraar", "zin": "Jean est un prof.", "zinNl": "Jean is een leraar."},
+      {"t": "un élève", "g": "m", "nl": "een leerling", "zin": "Léo est un élève.", "zinNl": "Léo is een leerling.", "klank": "'è' klinkt als 'ei'"},
+      {"t": "un garçon", "g": "m", "nl": "een jongen", "zin": "Maurice est un garçon.", "zinNl": "Maurice is een jongen.", "klank": "'ç' klinkt als 's'"},
+      {"t": "un crayon", "g": "m", "nl": "een potlood", "zin": "C'est un crayon.", "zinNl": "Het is een potlood."}
     ] },
-    { "id": "boek-3", "naam": "Naam, stad en land", "kaarten": [
-      { "t": "(à) Bruxelles", "nl": "(in) Brussel", "zin": "J'habite à Bruxelles.", "zinNl": "Ik woon in Brussel." },
-      { "t": "un pays", "g": "m", "nl": "een land", "zin": "La Belgique est un pays.", "zinNl": "België is een land." },
-      { "t": "un homme", "g": "m", "nl": "een man", "zin": "Mauro est un homme.", "zinNl": "Mauro is een man." },
-      { "t": "un nom", "g": "m", "nl": "een naam", "zin": "Je suis Elias Dion. Dion est mon nom.", "zinNl": "Ik ben Elias Dion. Dion is mijn naam." },
-      { "t": "un prénom", "g": "m", "nl": "een voornaam", "zin": "Je suis Elias Dion. Elias est mon prénom.", "zinNl": "Ik ben Elias Dion. Elias is mijn voornaam." },
-      { "t": "un âge", "g": "m", "nl": "een leeftijd", "zin": "Tu as quel âge ?", "zinNl": "Hoe oud ben je?" },
-      { "t": "une ville", "g": "v", "nl": "een stad", "zin": "Anvers est une ville.", "zinNl": "Antwerpen is een stad." }
+    { "id": "b1-3", "naam": "Boekje 1: Schoolspullen", "kaarten": [
+      {"t": "un stylo", "g": "m", "nl": "een pen", "zin": "C'est un stylo.", "zinNl": "Het is een pen."},
+      {"t": "un livre", "g": "m", "nl": "een boek", "zin": "C'est un livre de français.", "zinNl": "Het is een boek Frans."},
+      {"t": "un cahier", "g": "m", "nl": "een schrift", "zin": "C'est un cahier de néerlandais.", "zinNl": "Het is een schrift Nederlands."},
+      {"t": "un bureau", "g": "m", "nl": "een bureau", "zin": "C'est un bureau.", "zinNl": "Het is een bureau."},
+      {"t": "un banc", "g": "m", "nl": "een bank", "zin": "C'est un banc.", "zinNl": "Het is een bank."},
+      {"t": "un tableau", "g": "m", "nl": "een schoolbord", "zin": "Regardez le tableau.", "zinNl": "Kijk naar het bord."},
+      {"t": "un mot", "g": "m", "nl": "een woord", "zin": "Cherche le mot dans le dictionnaire.", "zinNl": "Zoek het woord in het woordenboek."}
     ] },
-    { "id": "boek-4", "naam": "Mensen en België", "kaarten": [
-      { "t": "une femme", "g": "v", "nl": "een vrouw", "zin": "Yasmine est une femme.", "zinNl": "Yasmine is een vrouw." },
-      { "t": "une photo", "g": "v", "nl": "een foto", "zin": "C'est une photo de mon amie.", "zinNl": "Het is een foto van mijn vriendin." },
-      { "t": "la Flandre", "g": "v", "nl": "Vlaanderen", "zin": "La Flandre est en Belgique.", "zinNl": "Vlaanderen ligt in België." },
-      { "t": "la Wallonie", "g": "v", "nl": "Wallonië", "zin": "La Wallonie est en Belgique.", "zinNl": "Wallonië ligt in België." },
-      { "t": "la Belgique", "g": "v", "nl": "België", "zin": "La Belgique est un pays.", "zinNl": "België is een land." },
-      { "t": "fort", "soort": "adjectief", "v": "forte", "nl": "sterk", "zin": "Younes est fort. Khady est forte.", "zinNl": "Younes is sterk. Khady is sterk." },
-      { "t": "gentil", "soort": "adjectief", "v": "gentille", "nl": "lief, vriendelijk", "zin": "Arun est gentil. Nina est gentille.", "zinNl": "Arun is lief. Nina is lief." }
+    { "id": "b1-4", "naam": "Boekje 1: Op school", "kaarten": [
+      {"t": "une classe", "g": "v", "nl": "een klas", "zin": "C'est une classe.", "zinNl": "Het is een klas."},
+      {"t": "une école", "g": "v", "nl": "een school", "zin": "Ici, c'est une école.", "zinNl": "Hier is een school.", "klank": "'é' klinkt als 'ee'"},
+      {"t": "une prof", "g": "v", "nl": "een lerares", "zin": "Marie est une prof.", "zinNl": "Marie is een lerares."},
+      {"t": "une élève", "g": "v", "nl": "een leerlinge", "zin": "Alice est une élève.", "zinNl": "Alice is een leerlinge.", "klank": "'è' klinkt als 'ei'"},
+      {"t": "une fille", "g": "v", "nl": "een meisje", "zin": "Nicole est une fille.", "zinNl": "Nicole is een meisje."},
+      {"t": "une gomme", "g": "v", "nl": "een gom", "zin": "C'est une gomme pour toi.", "zinNl": "Het is een gom voor jou."},
+      {"t": "une page", "g": "v", "nl": "een bladzijde", "zin": "Prenez votre livre à la page cinq.", "zinNl": "Neem jullie boek op bladzijde vijf."}
+    ] },
+    { "id": "b1-5", "naam": "Boekje 1: Meester, juf en meubels", "kaarten": [
+      {"t": "une feuille", "g": "v", "nl": "een blad (papier)", "zin": "C'est une feuille.", "zinNl": "Het is een blad papier."},
+      {"t": "une armoire", "g": "v", "nl": "een kast", "zin": "C'est une armoire.", "zinNl": "Het is een kast."},
+      {"t": "une chaise", "g": "v", "nl": "een stoel", "zin": "C'est une chaise.", "zinNl": "Het is een stoel."},
+      {"t": "Monsieur (Leo)", "nl": "Meester (Leo)", "zin": "C'est Monsieur Leo.", "zinNl": "Het is meester Leo."},
+      {"t": "Madame (Leen)", "nl": "Juf (Leen)", "zin": "C'est Madame Leen.", "zinNl": "Het is juf Leen."}
+    ] },
+    { "id": "b1-6", "naam": "Boekje 1: Zinnetjes", "kaarten": [
+      {"t": "Comment ça va ?", "nl": "Hoe gaat het?", "zin": "Bonjour Nora, comment ça va ?", "zinNl": "Dag Nora, hoe gaat het?", "klank": "'ç' klinkt als 's'"},
+      {"t": "Ça va bien.", "nl": "Het gaat goed.", "zin": "Ça va bien, merci.", "zinNl": "Het gaat goed, bedankt.", "klank": "'ç' klinkt als 's'"},
+      {"t": "C'est quoi ?", "nl": "Wat is het?", "zin": "C'est quoi ? C'est un stylo.", "zinNl": "Wat is het? Het is een pen."},
+      {"t": "Je ne comprends pas.", "nl": "Ik begrijp het niet.", "zin": "Madame, je ne comprends pas.", "zinNl": "Juf, ik begrijp het niet.", "klank": "'j' klinkt als 'zj'"}
+    ] },
+    { "id": "b1-7", "naam": "Boekje 1: Het werkwoord être", "kaarten": [
+      {"t": "être", "soort": "werkwoord", "direct": true, "nl": "zijn", "zin": "C'est Gaston. Il est un garçon.", "zinNl": "Het is Gaston. Hij is een jongen.", "vervoeging": [["je suis", "ik ben"], ["tu es", "jij bent"], ["il est", "hij is"], ["elle est", "zij is"], ["c'est", "het is"]]}
+    ] },
+    { "id": "b1-8", "naam": "Boekje 1: Klanken", "kaarten": [
+      {"t": "sous", "nl": "onder", "zin": "Le chat est sous la table.", "zinNl": "De kat zit onder de tafel.", "klank": "'ou' klinkt als 'oe'"},
+      {"t": "un bisou", "g": "m", "nl": "een kus", "zin": "Un bisou pour maman !", "zinNl": "Een kus voor mama!", "klank": "'ou' klinkt als 'oe'"},
+      {"t": "une cour", "g": "v", "nl": "een speelplaats", "zin": "L'école a une grande cour.", "zinNl": "De school heeft een grote speelplaats.", "klank": "'ou' klinkt als 'oe'"},
+      {"t": "un soir", "g": "m", "nl": "een avond", "zin": "C'est un beau soir.", "zinNl": "Het is een mooie avond.", "klank": "'oi' klinkt als 'wa'"},
+      {"t": "un jour", "g": "m", "nl": "een dag", "zin": "Lundi est un jour.", "zinNl": "Maandag is een dag.", "klank": "'j' klinkt als 'zj'"},
+      {"t": "un frère", "g": "m", "nl": "een broer", "zin": "J'ai un frère.", "zinNl": "Ik heb een broer.", "klank": "'è' klinkt als 'ei'"},
+      {"t": "Écoutez bien.", "nl": "Luister goed.", "zin": "Écoutez bien la prof.", "zinNl": "Luister goed naar de lerares.", "klank": "'é' klinkt als 'ee'"}
+    ] },
+    { "id": "b1-9", "naam": "Boekje 1: Vraag of geen vraag?", "kaarten": [
+      {"t": "Ça va.", "soort": "zin", "paar": "Ça va ?", "nl": "Het gaat."},
+      {"t": "Ça va ?", "soort": "zin", "paar": "Ça va.", "nl": "Gaat het?"},
+      {"t": "C'est une fille.", "soort": "zin", "paar": "C'est une fille ?", "nl": "Het is een meisje."},
+      {"t": "C'est une fille ?", "soort": "zin", "paar": "C'est une fille.", "nl": "Is het een meisje?"},
+      {"t": "C'est un stylo.", "soort": "zin", "paar": "C'est un stylo ?", "nl": "Het is een pen."},
+      {"t": "C'est un stylo ?", "soort": "zin", "paar": "C'est un stylo.", "nl": "Is het een pen?"},
+      {"t": "Louis est un garçon.", "soort": "zin", "paar": "Louis est un garçon ?", "nl": "Louis is een jongen."},
+      {"t": "Louis est un garçon ?", "soort": "zin", "paar": "Louis est un garçon.", "nl": "Is Louis een jongen?"}
+    ] },
+    { "id": "boek-1", "naam": "Boekje 2: Vrienden", "kaarten": [
+      {"t": "un ami", "g": "m", "nl": "een vriend", "zin": "Mario est un ami.", "zinNl": "Mario is een vriend."},
+      {"t": "un an", "g": "m", "nl": "een jaar", "zin": "Elle a un an.", "zinNl": "Ze is één jaar."},
+      {"t": "un vlog", "g": "m", "nl": "een vlog", "zin": "Regarde le vlog d'Alice.", "zinNl": "Kijk naar de vlog van Alice."},
+      {"t": "une amie", "g": "v", "nl": "een vriendin", "zin": "Lucie est une amie.", "zinNl": "Lucie is een vriendin."},
+      {"t": "habiter (à)", "soort": "werkwoord", "nl": "wonen (in)", "zin": "Margot habite à Louvain.", "zinNl": "Margot woont in Leuven.", "vervoeging": [["j'habite", "ik woon"], ["tu habites", "jij woont"], ["il habite", "hij woont"], ["nous habitons", "wij wonen"], ["vous habitez", "jullie wonen"], ["elles habitent", "zij wonen (meisjes)"]]},
+      {"t": "avoir", "soort": "werkwoord", "nl": "hebben", "zin": "Manuel a neuf ans.", "zinNl": "Manuel is negen jaar.", "vervoeging": [["j'ai", "ik heb"], ["tu as", "jij hebt"], ["il a", "hij heeft"], ["nous avons", "wij hebben"], ["vous avez", "jullie hebben"], ["elles ont", "zij hebben (meisjes)"]]},
+      {"t": "voici / voilà", "nl": "ziehier / ziedaar", "zin": "Voici mon amie Marie.", "zinNl": "Ziehier mijn vriendin Marie."}
+    ] },
+    { "id": "boek-2", "naam": "Boekje 2: Hoe ben je?", "kaarten": [
+      {"t": "ici", "nl": "hier", "zin": "Tu es ici ?", "zinNl": "Ben je hier?"},
+      {"t": "grand", "soort": "adjectief", "v": "grande", "nl": "groot", "zin": "Lucas est grand. Emilie est grande.", "zinNl": "Lucas is groot. Emilie is groot."},
+      {"t": "petit", "soort": "adjectief", "v": "petite", "nl": "klein", "zin": "Jonas est petit. Nicole est petite.", "zinNl": "Jonas is klein. Nicole is klein."},
+      {"t": "jeune", "soort": "adjectief", "v": "jeune", "nl": "jong", "zin": "Hassan est jeune.", "zinNl": "Hassan is jong."},
+      {"t": "sympa", "soort": "adjectief", "v": "sympa", "nl": "sympathiek", "zin": "Louis est sympa.", "zinNl": "Louis is sympathiek."},
+      {"t": "super", "soort": "adjectief", "v": "super", "nl": "super", "zin": "C'est super !", "zinNl": "Dat is super!"},
+      {"t": "formidable", "soort": "adjectief", "v": "formidable", "nl": "geweldig", "zin": "Adam est un ami formidable.", "zinNl": "Adam is een geweldige vriend."}
+    ] },
+    { "id": "boek-3", "naam": "Boekje 2: Naam, stad en land", "kaarten": [
+      {"t": "(à) Bruxelles", "nl": "(in) Brussel", "zin": "J'habite à Bruxelles.", "zinNl": "Ik woon in Brussel."},
+      {"t": "un pays", "g": "m", "nl": "een land", "zin": "La Belgique est un pays.", "zinNl": "België is een land."},
+      {"t": "un homme", "g": "m", "nl": "een man", "zin": "Mauro est un homme.", "zinNl": "Mauro is een man."},
+      {"t": "un nom", "g": "m", "nl": "een naam", "zin": "Je suis Elias Dion. Dion est mon nom.", "zinNl": "Ik ben Elias Dion. Dion is mijn naam."},
+      {"t": "un prénom", "g": "m", "nl": "een voornaam", "zin": "Je suis Elias Dion. Elias est mon prénom.", "zinNl": "Ik ben Elias Dion. Elias is mijn voornaam."},
+      {"t": "un âge", "g": "m", "nl": "een leeftijd", "zin": "Tu as quel âge ?", "zinNl": "Hoe oud ben je?"},
+      {"t": "une ville", "g": "v", "nl": "een stad", "zin": "Anvers est une ville.", "zinNl": "Antwerpen is een stad."}
+    ] },
+    { "id": "boek-4", "naam": "Boekje 2: Mensen en België", "kaarten": [
+      {"t": "une femme", "g": "v", "nl": "een vrouw", "zin": "Yasmine est une femme.", "zinNl": "Yasmine is een vrouw."},
+      {"t": "une photo", "g": "v", "nl": "een foto", "zin": "C'est une photo de mon amie.", "zinNl": "Het is een foto van mijn vriendin."},
+      {"t": "la Flandre", "g": "v", "nl": "Vlaanderen", "zin": "La Flandre est en Belgique.", "zinNl": "Vlaanderen ligt in België."},
+      {"t": "la Wallonie", "g": "v", "nl": "Wallonië", "zin": "La Wallonie est en Belgique.", "zinNl": "Wallonië ligt in België."},
+      {"t": "la Belgique", "g": "v", "nl": "België", "zin": "La Belgique est un pays.", "zinNl": "België is een land."},
+      {"t": "fort", "soort": "adjectief", "v": "forte", "nl": "sterk", "zin": "Younes est fort. Khady est forte.", "zinNl": "Younes is sterk. Khady is sterk."},
+      {"t": "gentil", "soort": "adjectief", "v": "gentille", "nl": "lief, vriendelijk", "zin": "Arun est gentil. Nina est gentille.", "zinNl": "Arun is lief. Nina is lief."}
     ] }
   ]
 }

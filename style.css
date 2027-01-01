@@ -141,3 +141,5 @@ summary { list-style: none; display: grid; gap: 8px; } summary::-webkit-details-
 /* Taalkeuze */
 .talen { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 3px solid var(--rand); border-radius: var(--rond); overflow: hidden; background: #fff; }
 .talen button { min-height: 46px; border: 0; background: none; color: #1d2433; font-weight: 700; } .talen [aria-pressed=true] { background: var(--rand); color: #fff; }
+/* Spiekbriefje */
+.spiek { background: #fff6cf; } .spiek summary { font-size: 19px; } .spiek section { margin-top: 14px; } .spiek .lijst button { grid-template-columns: 1fr 1fr; }
