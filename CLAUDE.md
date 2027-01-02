@@ -25,6 +25,8 @@ Regel in `data/talen.json` + `data/en.json` in hetzelfde formaat + dat bestand i
 - Per kaart: `b` vakje, `d` wanneer terug, `m` nog zo vaak juist tot niet meer moeilijk, `f` fouten. `S.dagen` en `S.gram` voeden het overzicht (`#overzicht`); foutenronde is `#fouten`.
 - Vraagsoorten staan in `stel()`: ook `invul` (typen vanaf vakje 3) en `bouw` (voorbeeldzin van 3 tot 8 woorden in volgorde leggen, zie `zinDelen`). Toets (`#toets`) verandert geen vakjes, enkel `m`/`f` bij fouten. Winkel (`#winkel`): artikelen in `WINKEL`, hulp bij de bonus in `PRIJS`.
 - Afgesproken met de ouder: een weekdoel mag enkel een extraatje zijn, nooit druk of straf. Uitspraak later.
+- Pokémon-info (types, stats, 4 aanvallen, evolutie): `data/pokemon-info.json`, gemaakt met `tools/maak-pokemon-info.mjs`. `van[id]`: 1 gewoon, 2 shiny getoond, 3 heeft shiny maar toont gewone.
+- Idee van de ouder, nog NIET bouwen: een gevecht met Pokémon waarbij je eerst een taalvraag juist moet hebben voor je mag aanvallen. De ouder werkt dit eerst zelf verder uit.
 - Recepten of generaties: pas `tools/maak-beloningen.mjs` aan en draai het. Afbeeldingen worden van GitHub geladen (PokeAPI, InventivetalentDev), niet meegeleverd.
 - Voortgang staat enkel in localStorage op de telefoon. Houd het formaat van `S` in `app.js` achterwaarts compatibel.
 - Zet nooit de naam of andere gegevens van het kind in dit project: de site is openbaar.

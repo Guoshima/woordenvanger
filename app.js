@@ -3,7 +3,7 @@ const PER_BONUS = 5;        // zoveel juiste antwoorden voor een bonusronde
 const DREMPEL = 0.5;        // deel van een groep dat je moet hebben om een nieuwe te kiezen
 const PUNTEN = { kiezen: 10, typen: 20, bonus: 25 };
 const TERUG = 0.25;         // deel van de gekende woorden dat omgekeerd gevraagd wordt (de helft daarvan als luistervraag)
-const PRIJS_SPECIAAL = 1000; // shiny Pokémon of betoverd voorwerp
+const PRIJS_SPECIAAL = 250;  // shiny Pokémon of betoverd voorwerp
 const BOUW = 0.2;           // deel van de vragen waarbij hij de voorbeeldzin moet bouwen
 const PRIJS = { hint: 50, kans: 100 }; // hulp bij de bonus
 const TOETS_MAX = 20;       // zoveel vragen hoogstens in een toets
@@ -71,6 +71,7 @@ const WERELD = {
 };
 const W = () => WERELD[S.wereld];
 const V = () => S[S.wereld];
+// van[id]: 1 = gewoon, 2 = shiny of betoverd, 3 = heeft de shiny, maar toont de gewone
 const plaat = (id, { groot = false, sp = V().van[id] === 2, cls = '', alt = '' } = {}) =>
   `<span class="plaat ${cls} ${sp && S.wereld === 'mc' ? 'glans' : ''}"${sp && S.wereld === 'mc' ? ` style="--m:url('${W().img(id)}')"` : ''}><img crossorigin="anonymous" loading="${groot ? 'eager' : 'lazy'}" src="${W().img(id, groot, sp)}" alt="${esc(alt)}"></span>`;
 const stand = (g) => { const ids = W().ids(g); return { heb: ids.filter((i) => V().van[i]).length, op: ids.length }; };
@@ -485,13 +486,40 @@ function album() {
   $('.tabs [aria-pressed=true]').scrollIntoView({ inline: 'center', block: 'nearest' });
 }
 const sluitknop = '<button class="knop" data-doe="sluit">Sluiten</button>';
+/* Info per Pokémon: woorden in de taal die hij oefent, met Nederlands erbij */
+let info;
+const STATS = { nl: ['Levens', 'Aanval', 'Verdediging', 'Speciale aanval', 'Speciale verdediging', 'Snelheid'], fr: ['Points de vie', 'Attaque', 'Défense', 'Attaque spéciale', 'Défense spéciale', 'Vitesse'], en: ['Health', 'Attack', 'Defence', 'Special attack', 'Special defence', 'Speed'] };
+const MATEN = {
+  nl: (h, w) => [`Het is ${h} m groot.`, `Het weegt ${w} kg.`],
+  fr: (h, w) => [`Il mesure ${h} m.`, `Il pèse ${w} kg.`],
+  en: (h, w) => [`It is ${h} m tall.`, `It weighs ${w} kg.`],
+};
+async function pokeInfo(id) {
+  const vak = $('#info');
+  try { info ??= await haal('data/pokemon-info.json'); } catch { vak.innerHTML = '<p>De info kan nu niet geladen worden. Is er internet?</p>'; return; }
+  if (!vak.isConnected) return;
+  const t = STATS[S.taal] ? S.taal : 'en', [h, w, types, stats, vorige, aanvallen, fr, en] = info.pokemon[id - 1];
+  const soort = (x) => `<button class="type" style="background: ${info.types[x].kleur}" data-zeg="${esc(info.types[x][t])}"><b>${esc(info.types[x][t])}</b>${info.types[x][t] === info.types[x].nl ? '' : `<small>${info.types[x].nl}</small>`}</button>`;
+  const getal = (x, l) => (x / 10).toLocaleString(l === 'en' ? 'en-GB' : 'fr-BE', { useGrouping: false });
+  const zinnen = MATEN[t](getal(h, t), getal(w, t)), nl = MATEN.nl(getal(h, 'nl'), getal(w, 'nl'));
+  const familie = [vorige, ...info.pokemon.flatMap((p, i) => (p[4] === +id ? [i + 1] : []))].map(String), lid = (x) => V().van[x] ? `<button class="cel heb" data-item="${x}">${plaat(x)}<small>${esc(W().naam(x, S.taal))}</small></button>` : `<span class="cel">${plaat(x, { cls: 'schim', sp: false })}<small>nr. ${x}</small></span>`;
+  const na = familie.slice(1);
+  vak.innerHTML = `<p class="genus">${esc(t === 'fr' ? fr : en)}</p><div class="types">${types.map(soort).join('')}</div>
+    <ul class="lijst maten">${zinnen.map((z, i) => `<li><button data-zeg="${esc(z)}"><b>${z}</b><span>${nl[i]}</span></button></li>`).join('')}</ul>
+    <h3>Stats</h3><ul class="stat">${stats.map((s, i) => `<li><button data-zeg="${STATS[t][i]}"><b>${STATS[t][i]}</b><small>${STATS.nl[i]}</small></button><div class="balk"><b style="width:${Math.min(100, s / 1.8)}%"></b></div><span>${s}</span></li>`).join('')}</ul>
+    <h3>Aanvallen</h3><ul class="aanval">${aanvallen.map((m) => { const [f, e, ty, kracht] = info.moves[m], naam = t === 'fr' ? f : e; return `<li style="--t: ${info.types[ty].kleur}"><button data-zeg="${esc(naam)}"><b>${esc(naam)}</b><small>${naam === e ? '' : `${esc(e)}, `}${info.types[ty].nl.toLowerCase()}</small></button><span>${kracht ? `${kracht}<small>kracht</small>` : ''}</span></li>`; }).join('')}</ul>
+    ${vorige || na.length ? `<h3>Evolutie</h3>${vorige ? `<p>Komt van</p><div class="familie">${lid(familie[0])}</div>` : ''}${na.length ? `<p>Kan worden</p><div class="familie">${na.map(lid).join('')}</div>` : ''}` : ''}`;
+}
+const hertekenItem = (id) => { const t = $('main').scrollTop; route(); $('main').scrollTop = t; item(id); };
 function item(id) {
-  const sp = V().van[id] === 2, n = W().naam(id, S.taal);
+  const sp = V().van[id] === 2, heeftSp = V().van[id] >= 2, n = W().naam(id, S.taal);
   venster.innerHTML = `${plaat(id, { groot: true })}<h2>${esc(n)}</h2><p>${esc(W().naam(id))}${sp ? ` · ${W().speciaal}` : ''}</p>${S.wereld === 'mc' ? `${rooster(recepten[id])}<img crossorigin="anonymous" src="${W().img(id)}" alt=""></span></div><ul class="delen">${[...new Set(recepten[id].rooster.filter(Boolean))].map((x) => `<li><button class="kaal" data-zeg="${esc(W().naam(x, S.taal))}"><b>${esc(W().naam(x, S.taal))}</b> ${esc(W().naam(x))}</button></li>`).join('')}</ul>` : ''}
+    ${heeftSp ? `<div class="talen" role="group" aria-label="Uiterlijk"><button data-vorm="3" data-van="${id}" aria-pressed="${!sp}">Gewoon</button><button data-vorm="2" data-van="${id}" aria-pressed="${sp}">${W().speciaal}</button></div>` : ''}
     <button class="knop" data-zeg="${esc(n)}">Luister</button>
     ${V().maat === id ? '<p class="tip">Staat op je startscherm</p>' : `<button class="knop" data-maat="${id}">Zet op mijn startscherm</button>`}
-    ${sp ? '' : `<button class="knop hoofd" data-speciaal="${id}" ${S.punten < PRIJS_SPECIAAL ? 'disabled' : ''}>Maak ${W().speciaal.toLowerCase()} (${PRIJS_SPECIAAL} punten)</button>${S.punten < PRIJS_SPECIAAL ? `<p class="tip">Nog ${PRIJS_SPECIAAL - S.punten} punten te gaan</p>` : ''}`}${sluitknop}`;
+    ${heeftSp ? '' : `<button class="knop hoofd" data-speciaal="${id}" ${S.punten < PRIJS_SPECIAAL ? 'disabled' : ''}>Maak ${W().speciaal.toLowerCase()} (${PRIJS_SPECIAAL} punten)</button>${S.punten < PRIJS_SPECIAAL ? `<p class="tip">Nog ${PRIJS_SPECIAAL - S.punten} punten te gaan</p>` : ''}`}${S.wereld === 'poke' ? '<div id="info"></div>' : ''}<div class="vast">${sluitknop}</div>`;
   if (!venster.open) venster.showModal();
+  if (S.wereld === 'poke') pokeInfo(id);
 }
 function kies() {
   venster.innerHTML = `<h2>Wat wil je openen?</h2><div class="keuzes een">${W().groepen.filter((g) => !V().open.includes(g.id)).map((g) => `<button class="knop keuze" data-open="${g.id}"><span>${esc(g.naam)}</span><small>${esc(g.sub)}</small></button>`).join('')}</div>${sluitknop}`;
@@ -609,14 +637,15 @@ const doe = {
   },
 };
 document.addEventListener('click', (e) => {
-  const el = e.target.closest('[data-zeg],[data-antwoord],[data-bonus],[data-item],[data-maat],[data-speciaal],[data-open],[data-tab],[data-toets],[data-toets-start],[data-koop],[data-leg],[data-terug],[data-taal],[data-wereld]:not(html),[data-doe]');
+  const el = e.target.closest('[data-zeg],[data-antwoord],[data-bonus],[data-item],[data-maat],[data-speciaal],[data-vorm],[data-open],[data-tab],[data-toets],[data-toets-start],[data-koop],[data-leg],[data-terug],[data-taal],[data-wereld]:not(html),[data-doe]');
   if (!el) return; const d = el.dataset;
   if (d.zeg) spreek(d.zeg);
   else if (d.antwoord) antwoord(d.antwoord === vraag.juist, null, d.antwoord === vraag.juist ? null : d.antwoord);
   else if (d.bonus) bonusAntwoord(d.bonus);
-  else if (d.item) item(d.item);
+  else if (d.item) { item(d.item); venster.scrollTop = 0; }
   else if (d.maat) { V().maat = d.maat; bewaar(); item(d.maat); }
-  else if (d.speciaal) { if (S.punten >= PRIJS_SPECIAAL) { S.punten -= PRIJS_SPECIAAL; V().van[d.speciaal] = 2; bewaar(); piep(FEEST); route(); item(d.speciaal); } }
+  else if (d.speciaal) { if (S.punten >= PRIJS_SPECIAAL) { S.punten -= PRIJS_SPECIAAL; V().van[d.speciaal] = 2; bewaar(); piep(FEEST); hertekenItem(d.speciaal); } }
+  else if (d.vorm) { if (V().van[d.van] >= 2) { V().van[d.van] = +d.vorm; bewaar(); hertekenItem(d.van); } }
   else if (d.open) { if (magKiezen()) { V().open.push(d.open); tab[S.wereld] = d.open; volgende = null; bewaar(); piep(FEEST); venster.close(); if (location.hash === '#album') album(); else location.hash = 'album'; } }
   else if (d.tab) { tab[S.wereld] = d.tab; album(); }
   else if (d.toets) { const i = $('.typ input'); i.setRangeText(d.toets, i.selectionStart, i.selectionEnd, 'end'); i.focus(); }

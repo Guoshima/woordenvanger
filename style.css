@@ -177,3 +177,12 @@ html[data-kaart] .kaart .zijde { background: var(--kaart); border: 9px solid tra
 @media (max-height: 560px) { .zinvak { font-size: 22px; } }
 @media print { html[data-achter] body { background: #fff; } }
 @media (max-height: 560px) { #app:has(.typ) .kaart:not(.om) .achter { display: none; } }
+/* Info per Pokémon */
+#info, dialog .talen { width: 100%; } #info { display: grid; gap: 12px; } #info h3 { margin-top: 10px; } #info :is(ul) { list-style: none; padding: 0; margin: 0; }
+.vast { position: sticky; bottom: -20px; width: calc(100% + 40px); margin: 0 -20px -20px; padding: 10px 20px 20px; background: var(--vlak); border-top: 2px solid #1d243322; z-index: 1; }
+.genus { font-weight: 700; } .types { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.type { min-height: 48px; padding: 4px 18px; color: #fff; border: 3px solid var(--rand); border-radius: var(--rond); line-height: 1.2; } .type small { display: block; font-size: 14px; }
+#info .maten button { grid-template-columns: 1fr 1fr; }
+.stat li { display: grid; grid-template-columns: 1fr 88px 34px; gap: 10px; align-items: center; min-height: 48px; } .stat button, .aanval button { min-height: 48px; padding: 0; text-align: left; background: none; border: 0; line-height: 1.2; } .stat small, .aanval small { display: block; font-size: 14px; color: var(--zacht); } .stat span { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.aanval { display: grid; gap: 8px; } .aanval li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 4px 12px; border: 3px solid var(--rand); border-left: 12px solid var(--t); border-radius: var(--rond); } .aanval span { text-align: center; font-weight: 700; line-height: 1.1; }
+.familie { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; } .familie .cel { width: 104px; }
