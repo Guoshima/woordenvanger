@@ -2,6 +2,7 @@
 const PER_BONUS = 5;        // zoveel juiste antwoorden voor een bonusronde
 const DREMPEL = 0.5;        // deel van een groep dat je moet hebben om een nieuwe te kiezen
 const PUNTEN = { kiezen: 10, typen: 20, bonus: 25 };
+const TERUG = 0.25;         // deel van de gekende woorden dat omgekeerd gevraagd wordt (de helft daarvan als luistervraag)
 const PRIJS_SPECIAAL = 200; // shiny Pokémon of betoverd voorwerp
 const MIN = 60e3, DAG = 864e5;
 const WACHT = [0, 20e3, 3 * MIN, 1 * DAG, 3 * DAG, 7 * DAG, 16 * DAG]; // rusttijd per vakje
@@ -14,7 +15,7 @@ const schud = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const haal = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(u); return r.json(); };
 
 /* ---------- Bewaren ---------- */
-const LEEG = () => ({ v: 1, wereld: null, taal: 'fr', lijst: {}, punten: 0, totaal: 0, reeks: 0, kaarten: {}, typen: true, geluid: true,
+const LEEG = () => ({ v: 1, wereld: null, taal: 'fr', lijst: {}, punten: 0, totaal: 0, reeks: 0, kaarten: {}, typen: true, geluid: true, stil: false, dagen: {}, gram: {},
   poke: { open: ['gen1'], van: {}, maat: null }, mc: { open: ['hout'], van: {}, maat: null } });
 const geldig = (o) => o && o.v === 1 && ['poke', 'mc'].every((w) => Array.isArray(o[w]?.open) && o[w].van && typeof o[w].van === 'object') && o.kaarten && typeof o.kaarten === 'object' && Number.isFinite(o.punten);
 let S = LEEG();
@@ -62,6 +63,12 @@ const magKiezen = () => openGroepen().length < W().groepen.length && openGroepen
 /* ---------- Kaarten ---------- */
 const sl = (t) => `${S.taal}:${t}`;
 const vak = (k) => S.kaarten[sl(k.t)]?.b ?? 0;
+function vormen(k) {
+  const uit = (k.vervoeging ?? []).map(([t, nl]) => ({ t, nl, van: k.t, kleur: 'w', zin: '', zinNl: '', tip: `van ${k.t}` }));
+  if (k.meervoud) uit.push({ t: k.meervoud[0], nl: k.meervoud[1], van: k.t, kleur: '', zin: '', zinNl: '', tip: `meervoud van ${k.t}` });
+  if (k.soort === 'adjectief' && k.v !== k.t) uit.push({ t: k.v, nl: `${k.nl} (voor een meisje)`, van: k.t, kleur: 'v', zin: k.zin, zinNl: k.zinNl, tip: `vrouwelijk van ${k.t}` });
+  return uit;
+}
 function alleKaarten(lijst) {
   const uit = [];
   for (const l of woorden[S.taal].lijsten) {
@@ -70,9 +77,7 @@ function alleKaarten(lijst) {
       uit.push({ ...k, lijst: l.id, kleur: k.soort === 'werkwoord' ? 'w' : k.g ?? '' });
       // Vervoegingen en vrouwelijke vormen komen pas als het basiswoord goed gaat.
       if (vak(k) < 3 && !(k.direct && vak(k))) continue;
-      if (k.vervoeging) for (const [t, nl] of k.vervoeging) uit.push({ t, nl, van: k.t, kleur: 'w', lijst: l.id, zin: '', zinNl: '', tip: `van ${k.t}` });
-      if (k.meervoud) uit.push({ t: k.meervoud[0], nl: k.meervoud[1], van: k.t, kleur: '', lijst: l.id, zin: '', zinNl: '', tip: `meervoud van ${k.t}` });
-      if (k.soort === 'adjectief' && k.v !== k.t) uit.push({ t: k.v, nl: `${k.nl} (voor een meisje)`, van: k.t, kleur: 'v', lijst: l.id, zin: k.zin, zinNl: k.zinNl, tip: `vrouwelijk van ${k.t}` });
+      uit.push(...vormen(k).map((x) => ({ ...x, lijst: l.id })));
     }
   }
   return uit;
@@ -90,6 +95,24 @@ function volgendeKaart() {
   else { const r = pool.filter(st).sort((a, b) => st(a).b - st(b).b); k = willekeurig(r.slice(0, 6)); }
   laatste = [...laatste, k.t].slice(-3);
   return k;
+}
+// Na een fout blijft een woord "moeilijk" (m) tot het twee keer juist was; f telt alle fouten.
+const moeilijk = () => alleKaarten('alles').filter((k) => S.kaarten[sl(k.t)]?.m > 0);
+function moeilijkeKaart() {
+  const vorige = laatste.slice(-2), vers = (k) => !vorige.includes(k.t), lastig = moeilijk();
+  // Blijven er maar een paar over, dan komen er gekende woorden tussen
+  const pool = [lastig.filter(vers), alleKaarten('alles').filter((k) => vak(k) && vers(k)), lastig].find((p) => p.length);
+  const k = willekeurig(pool);
+  laatste = [...laatste, k.t].slice(-3);
+  return k;
+}
+const dagSleutel = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function onthoud(s, soort, goed) {
+  const dagen = (S.dagen[S.taal] ??= {}), d = (dagen[dagSleutel()] ??= [0, 0]);
+  d[0] += goed ? 1 : 0; d[1]++;
+  for (const oud of Object.keys(dagen).sort().slice(0, -60)) delete dagen[oud];
+  if (soort === 'lidwoord') S.gram[S.taal] = [...(S.gram[S.taal] ?? []), goed ? 1 : 0].slice(-20);
+  if (goed) { if (s.m) s.m--; } else { s.m = 2; s.f = (s.f ?? 0) + 1; }
 }
 const norm = (s) => s.toLowerCase().replace(/[’‘`´]/g, "'").replace(/[.!?,]+/g, ' ').replace(/\s+/g, ' ').trim();
 const kaal = (s) => norm(s).replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -111,17 +134,25 @@ function beoordeel(tekst, k) {
 }
 
 /* ---------- Geluid ---------- */
+const stem = () => { const alle = window.speechSynthesis?.getVoices() ?? [], t = (x) => x.lang.replace('_', '-'); return alle.find((x) => t(x) === T().stem) ?? alle.find((x) => t(x).startsWith(S.taal)); };
+stem(); // Chrome laadt de stemmen pas na de eerste vraag
+function zetStil(stil) {
+  S.stil = stil; bewaar(); if (stil) window.speechSynthesis?.cancel();
+  document.documentElement.toggleAttribute('data-stil', stil);
+  const b = $('.geluid'); if (b) b.outerHTML = geluidKnop();
+  if (stil && vraag?.soort === 'luister' && !vraag.klaar) { vraag.soort = 'naarNl'; $('.voor').innerHTML = voorNl(vraag.k); }
+}
 function spreek(tekst) {
-  if (!('speechSynthesis' in window)) return;
+  if (S.stil || !('speechSynthesis' in window)) return;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(tekst.replace(/[()]/g, '').replace(/ \/ /g, ', '));
   u.lang = T().stem; u.rate = 0.85;
-  const st = speechSynthesis.getVoices().find((x) => x.lang.replace('_', '-') === T().stem); if (st) u.voice = st;
+  const st = stem(); if (st) u.voice = st;
   speechSynthesis.speak(u);
 }
 let ac;
 function piep(noten) {
-  if (!S.geluid) return;
+  if (S.stil || !S.geluid) return;
   try {
     ac ??= new AudioContext();
     noten.forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * 0.09; o.type = S.wereld === 'mc' ? 'triangle' : 'square'; o.frequency.value = f; g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + 0.17); });
@@ -136,8 +167,9 @@ const verdien = (n) => { S.punten += n; S.totaal += n; };
 const teller = () => `<div class="teller" role="img" aria-label="${Math.min(S.reeks, PER_BONUS)} van ${PER_BONUS} tot de bonus">${Array.from({ length: PER_BONUS }, (_, i) => `<i class="${i < S.reeks ? 'vol' : ''}"></i>`).join('')}</div>`;
 const balk = (heb, op) => `<div class="balk"><b style="width:${(100 * heb) / op}%"></b></div>`;
 const toonPunten = () => { $('.stand').innerHTML = `<b>Niveau ${niveau()}</b><span>${S.punten} punten</span>`; };
+const geluidKnop = () => `<button class="geluid" data-doe="stil" aria-pressed="${S.stil}" aria-label="Stille modus"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path d="${S.stil ? 'M15.5 9.5l5 5m0-5l-5 5' : 'M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11'}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`;
 const kop = () => `<header><div class="lens" aria-hidden="true"></div><div class="stand"><b>Niveau ${niveau()}</b><span>${S.punten} punten</span></div>
-  <button class="wissel" data-doe="wissel">${S.wereld === 'poke' ? 'Naar Minecraft' : 'Naar Pokémon'}</button></header>`;
+  ${geluidKnop()}<button class="wissel" data-doe="wissel">${S.wereld === 'poke' ? 'Naar Minecraft' : 'Naar Pokémon'}</button></header>`;
 const nav = (nu) => `<nav>${[['', 'Spelen'], ['album', W().album], ['woorden', 'Woorden']].map(([h, n]) => `<a href="#${h}" ${nu === h ? 'aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;
 function toon(html, nu) {
   document.documentElement.dataset.wereld = S.wereld ?? 'start';
@@ -152,6 +184,7 @@ function kiesWereld() {
     <button class="poort m" data-wereld="mc"><img crossorigin="anonymous" src="${WERELD.mc.img('diamond_pickaxe')}" alt=""><span>Minecraft</span><small>Ontdek recepten met nieuwe woorden</small></button></main>`);
 }
 
+const foutKnop = () => { const n = moeilijk().length; return n ? `<a class="knop" href="#fouten">Oefen ${n === 1 ? '1 moeilijk woord' : `${n} moeilijke woorden`}</a>` : ''; };
 function thuis() {
   const maat = V().maat, lijsten = woorden[S.taal].lijsten, nu = S.lijst[S.taal] ?? 'alles';
   const g = openGroepen().at(-1), s = stand(g), nodig = Math.ceil(s.op * DREMPEL) - s.heb;
@@ -159,6 +192,7 @@ function thuis() {
     ${teller()}<p class="uitleg">${S.reeks >= PER_BONUS ? 'Je bonus staat klaar!' : `Nog ${PER_BONUS - S.reeks} juist tot je bonus`}</p>
     ${talen.length > 1 ? `<div class="talen" role="group" aria-label="Taal">${talen.map((t) => `<button data-taal="${t.id}" aria-pressed="${t.id === S.taal}">${esc(t.naam)}</button>`).join('')}</div>` : ''}
     <a class="knop hoofd" href="#${S.reeks >= PER_BONUS ? 'bonus' : 'oefen'}">${S.reeks >= PER_BONUS ? 'Naar de bonus' : `Oefen ${T().naam}`}</a>
+    ${foutKnop()}
     <label class="veld">Welke woorden?<select data-zet="lijst"><option value="alles">Alle woorden ${T().naam}</option>${lijsten.map((l) => `<option value="${esc(l.id)}" ${l.id === nu ? 'selected' : ''}>${esc(l.naam)}</option>`).join('')}</select></label>
     <section class="paneel"><div class="rij"><b>${esc(g.naam)}</b><span>${s.heb} / ${s.op}</span></div>${balk(s.heb, s.op)}
       ${magKiezen() ? `<button class="knop" data-doe="kies">Kies een nieuwe ${W().groepNaam === 'receptenboek' ? 'reeks recepten' : 'generatie'}</button>` : nodig > 0 && openGroepen().length < W().groepen.length ? `<p>Nog ${nodig} ${W().stuks} en je mag ${S.wereld === 'poke' ? 'een nieuwe generatie' : 'nieuwe recepten'} kiezen.</p>` : ''}</section>`, '');
@@ -179,19 +213,34 @@ function afleiders(k, veld) {
   const uit = []; for (const x of rang) { if (uit.length === 3) break; if (x[veld] !== k[veld] && !uit.includes(x[veld])) uit.push(x[veld]); }
   return uit;
 }
+const voorNl = (k) => `<p class="label">Wat betekent dit?</p><p class="groot-woord ${klas(k)}">${esc(k.t)}</p><button class="knop klein" data-zeg="${esc(k.t)}">Luister</button>`;
+let ronde = 'oefen'; // of 'fouten'
+function fouten() {
+  ronde = 'fouten'; if (S.reeks >= PER_BONUS) return bonus();
+  if (moeilijk().length) return stel(moeilijkeKaart());
+  vraag = null;
+  toon('<h1>Alles weggewerkt!</h1><p class="uitleg">Je hebt nu geen moeilijke woorden meer.</p><a class="knop hoofd" href="#oefen">Gewoon verder oefenen</a><a class="knop" href="#overzicht">Hoe ver sta ik?</a>', '');
+}
 function oefen() {
-  if (S.reeks >= PER_BONUS) return bonus();
-  const k = volgendeKaart(), b = vak(k);
-  const soort = b === 0 ? 'nieuw' : b === 1 ? 'naarNl' : /^une? /.test(k.t) && k.g && Math.random() < 0.3 ? 'lidwoord' : b === 2 || !S.typen || k.paar ? 'naarVreemd' : 'typen';
-  vraag = { k, soort, klaar: false, kans: 0, juist: soort === 'naarNl' ? k.nl : soort === 'lidwoord' ? k.t.split(' ')[0] : k.t };
+  ronde = 'oefen'; if (S.reeks >= PER_BONUS) return bonus();
+  stel(volgendeKaart());
+}
+function stel(k) {
+  const b = vak(k), nog = ronde === 'fouten' ? moeilijk().length : 0;
+  let soort = b === 0 ? 'nieuw' : b === 1 ? 'naarNl' : /^une? /.test(k.t) && k.g && Math.random() < 0.3 ? 'lidwoord' : b === 2 || !S.typen || k.paar ? 'naarVreemd' : 'typen';
+  // Gekende woorden ook eens omgekeerd. Luisteren enkel bij hele woorden: vormen als "il joue" en "ils jouent" klinken gelijk.
+  if (b >= 3 && soort !== 'lidwoord' && Math.random() < TERUG) soort = !S.stil && stem() && !k.van && !k.paar && Math.random() < 0.5 ? 'luister' : 'naarNl';
+  const extra = soort === 'lidwoord' || soort === 'luister' || (soort === 'naarNl' && b > 1), isNl = soort === 'naarNl' || soort === 'luister';
+  vraag = { k, soort, extra, klaar: false, kans: 0, juist: isNl ? k.nl : soort === 'lidwoord' ? k.t.split(' ')[0] : k.t };
   const taal = T().naam;
   const voor = soort === 'nieuw' ? `<p class="label">Nieuw woord</p><p class="groot-woord ${klas(k)}">${esc(k.t)}</p><p class="tip">Tik om te draaien</p>`
-    : soort === 'naarNl' ? `<p class="label">Wat betekent dit?</p><p class="groot-woord ${klas(k)}">${esc(k.t)}</p><button class="knop klein" data-zeg="${esc(k.t)}">Luister</button>`
+    : soort === 'naarNl' ? voorNl(k)
+    : soort === 'luister' ? `<p class="label">Luister. Wat betekent dit?</p><button class="knop hoofd klein" data-zeg="${esc(k.t)}">Nog eens luisteren</button><button class="knop klein" data-doe="stil">Ik kan nu niet luisteren</button>`
     : soort === 'lidwoord' ? `<p class="label">Un of une?</p><p class="groot-woord">… ${esc(k.t.replace(/^une? /, ''))}</p><p class="tip">${esc(k.nl)}</p>`
     : `<p class="label">${soort === 'typen' ? `Schrijf in het ${taal}` : `Hoe zeg je dit in het ${taal}?`}</p><p class="groot-woord">${esc(k.nl)}</p>${k.tip ? `<p class="tip">${esc(k.tip)}</p>` : ''}`;
   let onder = '';
-  if (soort === 'naarNl' || soort === 'naarVreemd') {
-    const veld = soort === 'naarNl' ? 'nl' : 't';
+  if (isNl || soort === 'naarVreemd') {
+    const veld = isNl ? 'nl' : 't';
     onder = `<div class="keuzes">${schud([k[veld], ...afleiders(k, veld)]).map((x) => `<button class="knop keuze" data-antwoord="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
   } else if (soort === 'lidwoord') {
     onder = '<div class="keuzes poke"><button class="knop keuze" data-antwoord="un">un</button><button class="knop keuze" data-antwoord="une">une</button></div>';
@@ -199,8 +248,8 @@ function oefen() {
     onder = `<form class="typ"><input name="a" lang="${S.taal}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Jouw antwoord" placeholder="Typ hier"><p class="hint" role="status"></p>
       ${T().toetsen ? `<div class="toetsen">${[...T().toetsen].map((c) => `<button type="button" data-toets="${c}">${c}</button>`).join('')}</div>` : ''}<button class="knop hoofd">Controleer</button></form>`;
   }
-  toon(`${teller()}<div class="kaart" ${soort === 'nieuw' ? 'data-doe="draai" role="button" tabindex="0"' : ''}><div class="binnen"><div class="zijde voor">${voor}</div><div class="zijde achter" inert>${achterkant(k)}</div></div></div><div class="onder">${onder}</div>`, '');
-  if (soort === 'nieuw' || soort === 'naarNl') spreek(k.t);
+  toon(`${teller()}${nog ? `<p class="uitleg">Nog ${nog} moeilijk${nog === 1 ? ' woord' : 'e woorden'}</p>` : ''}<div class="kaart" ${soort === 'nieuw' ? 'data-doe="draai" role="button" tabindex="0"' : ''}><div class="binnen"><div class="zijde voor">${voor}</div><div class="zijde achter" inert>${achterkant(k)}</div></div></div><div class="onder">${onder}</div>`, '');
+  if (soort === 'nieuw' || isNl) spreek(k.t);
 }
 function draai() { $('.kaart').classList.add('om'); $('.achter').inert = false; $('.voor').inert = true; }
 function toonNieuw() {
@@ -210,10 +259,11 @@ function toonNieuw() {
 }
 function antwoord(goed, tip, gekozen) {
   if (vraag.klaar) return; vraag.klaar = true;
-  const { k, soort } = vraag, s = S.kaarten[sl(k.t)], nu = Date.now();
-  if (soort === 'lidwoord') { // telt mee voor de bonus, maar het woord zelf moet hij daarna nog tonen
+  const { k, soort, extra } = vraag, s = S.kaarten[sl(k.t)], nu = Date.now();
+  onthoud(s, soort, goed);
+  if (extra) { // telt mee voor de bonus, maar het woord zelf moet hij daarna nog tonen
     if (goed) { S.reeks++; verdien(PUNTEN.kiezen); } else s.b = Math.max(1, s.b - 1);
-    s.d = nu + (goed ? MIN : WACHT[1]);
+    s.d = goed ? Math.max(s.d, nu + MIN) : nu + WACHT[1];
   } else if (goed) { if (s.d <= nu) s.b = Math.min(s.b + 1, WACHT.length - 1); s.d = Math.max(s.d, nu + WACHT[s.b]); S.reeks++; verdien(soort === 'typen' ? PUNTEN.typen : PUNTEN.kiezen); }
   else { s.b = Math.max(1, s.b - 2); s.d = nu + WACHT[1]; }
   bewaar(); piep(goed ? GOED : FOUT);
@@ -247,7 +297,7 @@ function maakBonus() {
 }
 const rooster = (r, mist) => `<div class="tafel"><div class="rooster">${r.rooster.map((x) => `<span class="vakje">${!x ? '' : x === mist ? '<b class="vraagteken">?</b>' : `<img crossorigin="anonymous" src="${WERELD.mc.img(x)}" alt="${esc(WERELD.mc.naam(x))}">`}</span>`).join('')}</div><span class="pijl" aria-hidden="true"></span><span class="vakje uit">`;
 function bonus() {
-  if (S.reeks < PER_BONUS) return void (location.hash = 'oefen');
+  if (S.reeks < PER_BONUS) return void (location.hash = ronde);
   const b = maakBonus(), w = W(); vraag = null; b.klaar = false;
   const beeld = S.wereld === 'poke'
     ? `<div class="gras"><span class="plaat silhouet"><img crossorigin="anonymous" src="${w.img(b.id, true)}" alt="Silhouet van een Pokémon"></span></div>`
@@ -303,11 +353,68 @@ function kies() {
 /* Woorden */
 const spiekbrief = () => !woorden[S.taal].spiekbrief ? '' : `<details class="paneel spiek"><summary><b>Spiekbriefje</b></summary>${woorden[S.taal].spiekbrief.map((r) => `<section><h3>${esc(r.titel)}</h3><p>${esc(r.uitleg)}</p><ul class="lijst">${r.rijen.map(([t, n, g]) => `<li><button data-zeg="${esc(t)}"><b class="${g ? 'g-' + g : ''}">${esc(t)}</b><span>${esc(n)}</span></button></li>`).join('')}</ul></section>`).join('')}</details>`;
 function woordenScherm() {
-  toon(`<h1>Mijn woorden</h1><p class="uitleg">Tik op een woord om het te horen.</p><div class="legende">${woorden[S.taal].lijsten.some((l) => l.kaarten.some((k) => k.g)) ? '<span class="g-m">mannelijk</span><span class="g-v">vrouwelijk</span>' : ''}<span class="g-w">werkwoord</span></div>${spiekbrief()}${woorden[S.taal].lijsten.map((l) => {
+  toon(`<h1>Mijn woorden</h1><a class="knop hoofd" href="#overzicht">Hoe ver sta ik?</a><p class="uitleg">${S.stil ? 'Het geluid staat uit.' : 'Tik op een woord om het te horen.'}</p><div class="legende">${woorden[S.taal].lijsten.some((l) => l.kaarten.some((k) => k.g)) ? '<span class="g-m">mannelijk</span><span class="g-v">vrouwelijk</span>' : ''}<span class="g-w">werkwoord</span></div>${spiekbrief()}${woorden[S.taal].lijsten.map((l) => {
     const ken = l.kaarten.filter((k) => vak(k) >= 3).length;
     return `<details class="paneel" ${woorden[S.taal].lijsten.length < 3 ? 'open' : ''}><summary><div class="rij"><b>${esc(l.naam)}</b><span>${ken} / ${l.kaarten.length} gekend</span></div>${balk(ken, l.kaarten.length)}</summary><ul class="lijst">${l.kaarten.map((k) => `<li><button data-zeg="${esc(k.t)}"><b class="${k.soort === 'werkwoord' ? 'g-w' : k.g ? 'g-' + k.g : ''}">${esc(k.t)}${k.soort === 'adjectief' ? `, ${esc(k.v)}` : ''}</b><span>${esc(k.nl)}</span><i class="${vak(k) >= 3 ? 'vol' : vak(k) ? 'half' : ''}" role="img" aria-label="${vak(k) >= 3 ? 'gekend' : vak(k) ? 'bezig' : 'nieuw'}"></i></button></li>`).join('')}</ul></details>`;
   }).join('')}<button class="knop" data-doe="ouders">Voor mama en papa</button>`, 'woorden');
 }
+
+/* Overzicht */
+const graad = (k) => (vak(k) >= 3 ? 'gekend' : vak(k) ? 'bezig' : 'nieuw');
+const bol = (k) => `<i class="${{ gekend: 'vol', bezig: 'half', nieuw: '' }[graad(k)]}" role="img" aria-label="${graad(k)}"></i>`;
+const tel = (ks) => ks.reduce((n, k) => { n[graad(k)]++; return n; }, { gekend: 0, bezig: 0, nieuw: 0 });
+function cijfers() {
+  const lijsten = woorden[S.taal].lijsten, kaarten = lijsten.flatMap((l) => l.kaarten);
+  const dagen = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); const [goed, tot] = S.dagen[S.taal]?.[dagSleutel(d)] ?? [0, 0]; return { naam: ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'][d.getDay()], goed: +goed, tot: +tot }; });
+  const van = (f) => kaarten.filter(f).flatMap(vormen);
+  const grammatica = [
+    ['Werkwoordsvormen', van((k) => k.vervoeging)],
+    ['Meervouden', van((k) => k.meervoud)],
+    ['Vrouwelijke vormen', van((k) => k.soort === 'adjectief')],
+    ['Zinnen en vragen', kaarten.filter((k) => k.soort === 'zin')],
+  ].filter(([, ks]) => ks.length);
+  const lid = S.gram[S.taal] ?? [];
+  return {
+    lijsten, kaarten, dagen, grammatica, tot: tel(kaarten),
+    week: { dagen: dagen.filter((d) => d.tot).length, tot: dagen.reduce((n, d) => n + d.tot, 0), goed: dagen.reduce((n, d) => n + d.goed, 0) },
+    lidwoord: kaarten.some((k) => k.g) ? (lid.length ? `${lid.filter(Boolean).length} van de laatste ${lid.length} juist` : 'nog niet geoefend') : null,
+    lastig: moeilijk().sort((a, b) => S.kaarten[sl(b.t)].f - S.kaarten[sl(a.t)].f).slice(0, 8),
+  };
+}
+const meervoud = (n, een, meer) => `${n} ${n === 1 ? een : meer}`;
+const weekTekst = (w) => (w.tot ? `${meervoud(w.dagen, 'dag', 'dagen')} geoefend, ${w.goed} van de ${meervoud(w.tot, 'vraag', 'vragen')} juist` : 'Nog niets geoefend in de laatste 7 dagen');
+function overzicht() {
+  const c = cijfers(), top = Math.max(1, ...c.dagen.map((d) => d.tot)), deel = (n) => (100 * n) / c.kaarten.length;
+  const rij = (k) => `<li><button data-zeg="${esc(k.t)}"><b class="${klas(k)}">${esc(k.t)}</b><span>${esc(k.nl)}</span>${bol(k)}</button></li>`;
+  toon(`<h1>Hoe ver sta ik?</h1>
+    ${talen.length > 1 ? `<div class="talen" role="group" aria-label="Taal">${talen.map((t) => `<button data-taal="${t.id}" aria-pressed="${t.id === S.taal}">${esc(t.naam)}</button>`).join('')}</div>` : ''}
+    <section class="paneel"><h3>Woorden en zinnetjes</h3><div class="balk drie"><b style="width:${deel(c.tot.gekend)}%"></b><b class="half" style="width:${deel(c.tot.bezig)}%"></b></div>
+      <div class="stats"><p><b>${c.tot.gekend}</b>gekend</p><p><b>${c.tot.bezig}</b>bezig</p><p><b>${c.tot.nieuw}</b>nieuw</p></div></section>
+    <section class="paneel"><h3>Laatste 7 dagen</h3><div class="week" aria-hidden="true">${c.dagen.map((d) => `<div><small>${d.tot || ''}</small><i style="height:${(56 * d.tot) / top}px"></i><span>${d.naam}</span></div>`).join('')}</div><p>${weekTekst(c.week)}</p></section>
+    <section class="paneel"><h3>Grammatica</h3>${c.lidwoord ? `<div class="rij"><b>Un of une</b><span>${c.lidwoord}</span></div>` : ''}${c.grammatica.map(([naam, ks]) => { const n = tel(ks).gekend; return `<details><summary><div class="rij"><b>${naam}</b><span>${n} / ${ks.length} gekend</span></div>${balk(n, ks.length)}</summary><ul class="lijst">${ks.map(rij).join('')}</ul></details>`; }).join('')}</section>
+    <section class="paneel"><h3>Moeilijke woorden</h3>${c.lastig.length ? `<ul class="lijst">${c.lastig.map(rij).join('')}</ul>${foutKnop()}` : '<p>Er zijn nu geen moeilijke woorden.</p>'}</section>
+    <a class="knop" href="#woorden">Bekijk alle woorden</a><button class="knop" data-doe="deel">Deel een samenvatting</button><button class="knop" data-doe="druk">Druk de woordenlijst af</button><p class="uitleg" role="status" id="melding"></p>`, 'woorden');
+}
+function samenvatting() {
+  const c = cijfers();
+  return [`Woordenvanger ${T().naam}, ${new Date().toLocaleDateString('nl-BE')}`, '', `Woorden en zinnetjes: ${c.tot.gekend} gekend, ${c.tot.bezig} bezig, ${c.tot.nieuw} nieuw`, `Laatste 7 dagen: ${weekTekst(c.week)}`, '',
+    'Grammatica (gekend):', ...(c.lidwoord ? [`- Un of une: ${c.lidwoord}`] : []), ...c.grammatica.map(([n, ks]) => `- ${n}: ${tel(ks).gekend} / ${ks.length}`), '',
+    'Lijsten (gekend):', ...c.lijsten.map((l) => `- ${l.naam}: ${tel(l.kaarten).gekend} / ${l.kaarten.length}`),
+    ...(c.lastig.length ? ['', 'Moeilijke woorden:', ...c.lastig.map((k) => `- ${k.t} = ${k.nl}`)] : [])].join('\n');
+}
+async function deel() {
+  const text = samenvatting();
+  try {
+    if (navigator.share) return await navigator.share({ text });
+    await navigator.clipboard.writeText(text); $('#melding').textContent = 'Gekopieerd! Plak het in een bericht.';
+  } catch (e) { if (e.name !== 'AbortError') $('#melding').textContent = 'Delen lukt niet op dit toestel.'; }
+}
+function druk() {
+  const c = cijfers();
+  $('#druk').innerHTML = `<h1>Woordenvanger ${esc(T().naam)}</h1><p>${new Date().toLocaleDateString('nl-BE')}: ${c.tot.gekend} gekend, ${c.tot.bezig} bezig, ${c.tot.nieuw} nieuw</p>${c.lijsten.map((l) => `<section><h2>${esc(l.naam)}</h2><table>${l.kaarten.flatMap((k) => [k, ...vormen(k)]).map((k) => `<tr><td>${k.van ? '&emsp;' : ''}${esc(k.t)}</td><td>${esc(k.nl)}</td><td>${graad(k)}</td></tr>`).join('')}</table></section>`).join('')}`;
+  window.print();
+}
+
 function ouders(melding = '') {
   venster.innerHTML = `<h2>Voor mama en papa</h2><label class="vink"><input type="checkbox" data-zet="typen" ${S.typen ? 'checked' : ''}> Gekende woorden laten typen</label><label class="vink"><input type="checkbox" data-zet="geluid" ${S.geluid ? 'checked' : ''}> Piepjes bij juist en fout</label>
     <h3>Reservecode</h3><p>Zijn voortgang staat enkel op deze telefoon. Bewaar deze code af en toe ergens anders, bijvoorbeeld in een mailtje.</p><button class="knop" data-doe="kopieer">Kopieer reservecode</button>
@@ -321,12 +428,14 @@ const uitpakken = (c) => JSON.parse(new TextDecoder().decode(Uint8Array.from(ato
 function route() {
   if (venster.open) venster.close();
   if (!S.wereld) return kiesWereld();
-  ({ oefen, bonus, album, woorden: woordenScherm })[location.hash.slice(1)]?.() ?? (['oefen', 'bonus', 'album', 'woorden'].includes(location.hash.slice(1)) || thuis());
+  const scherm = { oefen, fouten, bonus, album, woorden: woordenScherm, overzicht }[location.hash.slice(1)] ?? thuis;
+  scherm();
 }
 const doe = {
-  wissel() { S.wereld = S.wereld === 'poke' ? 'mc' : 'poke'; bewaar(); if (['#oefen', '#bonus'].includes(location.hash)) location.hash = ''; else route(); },
+  wissel() { S.wereld = S.wereld === 'poke' ? 'mc' : 'poke'; bewaar(); if (['#oefen', '#fouten', '#bonus'].includes(location.hash)) location.hash = ''; else route(); },
   draai: toonNieuw, kies, ouders, bonus,
-  verder() { if (location.hash !== '#oefen') location.hash = 'oefen'; else oefen(); },
+  verder() { if (location.hash !== `#${ronde}`) location.hash = ronde; else route(); },
+  stil() { zetStil(!S.stil); }, deel, druk,
   sluit() { venster.close(); },
   async kopieer() { try { await navigator.clipboard.writeText(inpakken()); ouders('Gekopieerd!'); } catch { ouders('Kopiëren lukt niet. De code staat in het vak hieronder.'); $('#code').value = inpakken(); } },
   herstel() {
@@ -348,7 +457,7 @@ document.addEventListener('click', (e) => {
   else if (d.open) { if (magKiezen()) { V().open.push(d.open); tab[S.wereld] = d.open; volgende = null; bewaar(); piep(FEEST); venster.close(); if (location.hash === '#album') album(); else location.hash = 'album'; } }
   else if (d.tab) { tab[S.wereld] = d.tab; album(); }
   else if (d.toets) { const i = $('.typ input'); i.setRangeText(d.toets, i.selectionStart, i.selectionEnd, 'end'); i.focus(); }
-  else if (d.taal) laadTaal(d.taal).then(() => { S.taal = d.taal; laatste = []; bewaar(); thuis(); }, () => alert('Deze taal kan nu niet geladen worden. Is er internet?'));
+  else if (d.taal) laadTaal(d.taal).then(() => { S.taal = d.taal; laatste = []; bewaar(); route(); }, () => alert('Deze taal kan nu niet geladen worden. Is er internet?'));
   else if (d.wereld) { S.wereld = d.wereld; bewaar(); navigator.storage?.persist?.(); route(); }
   else if (d.doe) { e.preventDefault(); doe[d.doe](); }
 });
@@ -365,6 +474,7 @@ document.addEventListener('change', (e) => {
   else S[z] = e.target.checked;
   bewaar();
 });
+document.documentElement.toggleAttribute('data-stil', S.stil);
 addEventListener('hashchange', route);
 // Nieuwe woordjes ophalen als de app na een tijd weer geopend wordt
 let weg = 0;

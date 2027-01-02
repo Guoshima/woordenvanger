@@ -21,6 +21,9 @@ Regel in `data/talen.json` + `data/en.json` in hetzelfde formaat + dat bestand i
 
 ## Verder
 - Spelregels (5 juist per bonus, 50% voor een nieuwe generatie, prijzen) staan bovenaan `app.js`.
+- Gekende woorden worden soms omgekeerd of als luistervraag gevraagd (`TERUG`); die vragen tellen voor de bonus maar verhogen het vakje niet. `S.stil` = alles stil, `S.geluid` = piepjes.
+- Per kaart: `b` vakje, `d` wanneer terug, `m` nog zo vaak juist tot niet meer moeilijk, `f` fouten. `S.dagen` en `S.gram` voeden het overzicht (`#overzicht`); foutenronde is `#fouten`.
+- Afgesproken met de ouder, nog te bouwen: zinnen bouwen en toetsmodus. Een weekdoel mag enkel een extraatje zijn, nooit druk of straf. Uitspraak later.
 - Recepten of generaties: pas `tools/maak-beloningen.mjs` aan en draai het. Afbeeldingen worden van GitHub geladen (PokeAPI, InventivetalentDev), niet meegeleverd.
 - Voortgang staat enkel in localStorage op de telefoon. Houd het formaat van `S` in `app.js` achterwaarts compatibel.
 - Zet nooit de naam of andere gegevens van het kind in dit project: de site is openbaar.
