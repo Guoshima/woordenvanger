@@ -44,3 +44,6 @@ Regel in `data/talen.json` + `data/en.json` in hetzelfde formaat + dat bestand i
 - `noten.js`: sol- en fasleutel, `#noten` (overzicht) en `#notenspel`. Nieuwe noten per stap staan in `SLEUTEL[..].stappen`. Kleuren per noot zijn door de ouder gekozen (`KLEUR`).
 - Niveau per noot 0-8 in `S.noten[sleutel].n`: onder 2 kleur op noot en knoppen, onder 4 enkel op de noot, daarna zwart. Alle open noten op 6 = volgende stap. Fout = 2 lager.
 - Noten tellen mee voor punten en bonus, niet voor het taaloverzicht.
+- Hij speelt piano. Klavier (`data-piano`, reageert op `pointerdown`) toont alle open noten, minstens één octaaf; puntje = centrale do. Zwarte toetsen klinken, maar worden nog niet gevraagd.
+- Snelheidsronde `#notenrace`: instellingen in `RACE`, records in `S.noten.race["sol-piano"]`. Medaillepunten één keer per sleutel en speelwijze; verandert niets aan het niveau van de noten. Enkel tegen zijn eigen record.
+- Ideeën: liedjes spelen (rechtenvrije kinderliedjes), nootduur, kruisen en mollen.
