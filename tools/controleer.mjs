@@ -16,8 +16,9 @@ for (const { id: taal } of JSON.parse(readFileSync('data/talen.json', 'utf8'))) 
       if (k.soort && !['werkwoord', 'adjectief', 'zin'].includes(k.soort)) meld(`"${k.t}": onbekende soort ${k.soort}`);
       if (k.meervoud && !(k.meervoud.length === 2 && k.meervoud[0] && k.meervoud[1])) meld(`"${k.t}": meervoud klopt niet`);
       for (const x of [...(k.vervoeging ?? []), ...(k.meervoud ? [k.meervoud] : [])].map((x) => x[0])) { if (gezien.has(x)) meld(`"${x}" komt twee keer voor`); gezien.set(x, l.id); }
+      for (const [t, , gat] of k.vervoeging ?? []) if (gat) { const wie = t.match(/^(?:[^\s']+'|\S+\s)/)?.[0] ?? '?'; if (gat.split('___').length !== 2 || !gat.toLowerCase().startsWith(wie.toLowerCase() + '___')) meld(`"${t}": invulzin "${gat}" klopt niet`); }
       if (k.soort === 'adjectief' && !k.v) meld(`"${k.t}" mist v (vrouwelijke vorm)`);
-      if (k.soort === 'werkwoord' && !(k.vervoeging?.length && k.vervoeging.every((x) => x.length === 2 && x[0] && x[1]))) meld(`"${k.t}": vervoeging klopt niet`);
+      if (k.soort === 'werkwoord' && !(k.vervoeging?.length && k.vervoeging.every((x) => [2, 4].includes(x.length) && x.every(Boolean)))) meld(`"${k.t}": vervoeging klopt niet`);
     }
   }
   for (const k of d.lijsten.flatMap((l) => l.kaarten)) if (k.paar && !gezien.has(k.paar)) meld(`"${k.t}": paar "${k.paar}" bestaat niet`);

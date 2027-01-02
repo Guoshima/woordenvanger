@@ -57,7 +57,7 @@
       {"t": "Je ne comprends pas.", "nl": "Ik begrijp het niet.", "zin": "Madame, je ne comprends pas.", "zinNl": "Juf, ik begrijp het niet.", "klank": "'j' klinkt als 'zj'"}
     ] },
     { "id": "b1-7", "naam": "Boekje 1: Het werkwoord être", "kaarten": [
-      {"t": "être", "soort": "werkwoord", "direct": true, "nl": "zijn", "zin": "C'est Gaston. Il est un garçon.", "zinNl": "Het is Gaston. Hij is een jongen.", "vervoeging": [["je suis", "ik ben"], ["tu es", "jij bent"], ["il est", "hij is"], ["elle est", "zij is"], ["c'est", "het is"]]}
+      {"t": "être", "soort": "werkwoord", "direct": true, "nl": "zijn", "zin": "C'est Gaston. Il est un garçon.", "zinNl": "Het is Gaston. Hij is een jongen.", "vervoeging": [["je suis", "ik ben", "Je ___ un élève.", "Ik ben een leerling."], ["tu es", "jij bent", "Tu ___ un garçon.", "Jij bent een jongen."], ["il est", "hij is", "Il ___ un prof.", "Hij is een leraar."], ["elle est", "zij is", "Elle ___ une fille.", "Zij is een meisje."], ["c'est", "het is", "C'___ un crayon.", "Het is een potlood."]]}
     ] },
     { "id": "b1-8", "naam": "Boekje 1: Klanken", "kaarten": [
       {"t": "sous", "nl": "onder", "zin": "Le chat est sous la table.", "zinNl": "De kat zit onder de tafel.", "klank": "'ou' klinkt als 'oe'"},
@@ -83,8 +83,8 @@
       {"t": "un an", "g": "m", "nl": "een jaar", "zin": "Elle a un an.", "zinNl": "Ze is één jaar."},
       {"t": "un vlog", "g": "m", "nl": "een vlog", "zin": "Regarde le vlog d'Alice.", "zinNl": "Kijk naar de vlog van Alice."},
       {"t": "une amie", "g": "v", "nl": "een vriendin", "zin": "Lucie est une amie.", "zinNl": "Lucie is een vriendin."},
-      {"t": "habiter (à)", "soort": "werkwoord", "nl": "wonen (in)", "zin": "Margot habite à Louvain.", "zinNl": "Margot woont in Leuven.", "vervoeging": [["j'habite", "ik woon"], ["tu habites", "jij woont"], ["il habite", "hij woont"], ["nous habitons", "wij wonen"], ["vous habitez", "jullie wonen"], ["elles habitent", "zij wonen (meisjes)"]]},
-      {"t": "avoir", "soort": "werkwoord", "nl": "hebben", "zin": "Manuel a neuf ans.", "zinNl": "Manuel is negen jaar.", "vervoeging": [["j'ai", "ik heb"], ["tu as", "jij hebt"], ["il a", "hij heeft"], ["nous avons", "wij hebben"], ["vous avez", "jullie hebben"], ["elles ont", "zij hebben (meisjes)"]]},
+      {"t": "habiter (à)", "soort": "werkwoord", "nl": "wonen (in)", "zin": "Margot habite à Louvain.", "zinNl": "Margot woont in Leuven.", "vervoeging": [["j'habite", "ik woon", "J'___ à Bruxelles.", "Ik woon in Brussel."], ["tu habites", "jij woont", "Tu ___ à Louvain.", "Jij woont in Leuven."], ["il habite", "hij woont", "Il ___ à Bruxelles.", "Hij woont in Brussel."], ["nous habitons", "wij wonen", "Nous ___ en Belgique.", "Wij wonen in België."], ["vous habitez", "jullie wonen", "Vous ___ en Flandre.", "Jullie wonen in Vlaanderen."], ["elles habitent", "zij wonen (meisjes)", "Elles ___ en Wallonie.", "Zij wonen in Wallonië."]]},
+      {"t": "avoir", "soort": "werkwoord", "nl": "hebben", "zin": "Manuel a neuf ans.", "zinNl": "Manuel is negen jaar.", "vervoeging": [["j'ai", "ik heb", "J'___ un frère.", "Ik heb een broer."], ["tu as", "jij hebt", "Tu ___ un stylo.", "Jij hebt een pen."], ["il a", "hij heeft", "Il ___ neuf ans.", "Hij is negen jaar."], ["nous avons", "wij hebben", "Nous ___ un livre.", "Wij hebben een boek."], ["vous avez", "jullie hebben", "Vous ___ une gomme.", "Jullie hebben een gom."], ["elles ont", "zij hebben (meisjes)", "Elles ___ une amie.", "Zij hebben een vriendin."]]},
       {"t": "voici / voilà", "nl": "ziehier / ziedaar", "zin": "Voici mon amie Marie.", "zinNl": "Ziehier mijn vriendin Marie."}
     ] },
     { "id": "boek-2", "naam": "Boekje 2: Hoe ben je?", "kaarten": [

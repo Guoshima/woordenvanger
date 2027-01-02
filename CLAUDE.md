@@ -6,7 +6,7 @@ Oefen-app Frans en Engels (statische website, geen build) voor een kind dat net 
 1. Zet ze in `data/fr.json`, standaard als nieuwe lijst per bladzijde (`id` uniek, `naam` kort en herkenbaar).
 2. Neem lidwoord, vertaling en voorbeeldzin over uit het boek en vertaal de zin in `zinNl`.
    - Zelfstandig naamwoord: `"g": "m"` of `"v"` (boek: blauw = mannelijk, groen = vrouwelijk).
-   - Werkwoord (rood): `"soort": "werkwoord"` + `vervoeging` als `[["j'ai", "ik heb"], ...]`.
+   - Werkwoord (rood): `"soort": "werkwoord"` + `vervoeging` als `[["j'ai", "ik heb", "J'___ un frère.", "Ik heb een broer."], ...]`. De laatste twee (invulzin met `___` en vertaling) zijn optioneel: daarmee kiest hij de juiste vorm in een zin.
    - Adjectief: `"soort": "adjectief"` + `"v"` = vrouwelijke vorm.
    - `"habiter (à)"` en `"voici / voilà"` mogen zo: de app aanvaardt elke variant.
    - Optioneel: `klank` (uitspraaktip op de achterkant), `direct: true` bij een werkwoord (vormen meteen oefenen), `soort: "zin"` + `paar` (mededeling/vraag, altijd meerkeuze). Grammaticaregels staan in `spiekbrief`.

@@ -3,7 +3,7 @@ const PER_BONUS = 5;        // zoveel juiste antwoorden voor een bonusronde
 const DREMPEL = 0.5;        // deel van een groep dat je moet hebben om een nieuwe te kiezen
 const PUNTEN = { kiezen: 10, typen: 20, bonus: 25 };
 const TERUG = 0.25;         // deel van de gekende woorden dat omgekeerd gevraagd wordt (de helft daarvan als luistervraag)
-const PRIJS_SPECIAAL = 200; // shiny Pokémon of betoverd voorwerp
+const PRIJS_SPECIAAL = 1000; // shiny Pokémon of betoverd voorwerp
 const MIN = 60e3, DAG = 864e5;
 const WACHT = [0, 20e3, 3 * MIN, 1 * DAG, 3 * DAG, 7 * DAG, 16 * DAG]; // rusttijd per vakje
 const SLEUTEL = 'woordenvanger';
@@ -63,8 +63,10 @@ const magKiezen = () => openGroepen().length < W().groepen.length && openGroepen
 /* ---------- Kaarten ---------- */
 const sl = (t) => `${S.taal}:${t}`;
 const vak = (k) => S.kaarten[sl(k.t)]?.b ?? 0;
+// "tu as" → "as", "j'ai" → "ai"
+const werkwoord = (t) => t.replace(/^(?:[^\s']+'|\S+\s)/, '');
 function vormen(k) {
-  const uit = (k.vervoeging ?? []).map(([t, nl]) => ({ t, nl, van: k.t, kleur: 'w', zin: '', zinNl: '', tip: `van ${k.t}` }));
+  const uit = (k.vervoeging ?? []).map(([t, nl, gat = '', zinNl = '']) => ({ t, nl, van: k.t, kleur: 'w', gat, zin: gat.replace('___', werkwoord(t)), zinNl, tip: `van ${k.t}` }));
   if (k.meervoud) uit.push({ t: k.meervoud[0], nl: k.meervoud[1], van: k.t, kleur: '', zin: '', zinNl: '', tip: `meervoud van ${k.t}` });
   if (k.soort === 'adjectief' && k.v !== k.t) uit.push({ t: k.v, nl: `${k.nl} (voor een meisje)`, van: k.t, kleur: 'v', zin: k.zin, zinNl: k.zinNl, tip: `vrouwelijk van ${k.t}` });
   return uit;
@@ -203,6 +205,7 @@ let vraag;
 const klas = (k) => (k.kleur ? `g-${k.kleur}` : '');
 const achterkant = (k) => `<p class="groot-woord ${klas(k)}">${esc(k.t)}</p><p class="nl">${esc(k.nl)}</p>${k.tip || k.klank ? `<p class="tip">${esc(k.tip ?? k.klank)}</p>` : ''}${k.zin ? `<div class="zin"><p>${esc(k.zin)}</p><p>${esc(k.zinNl)}</p></div>` : ''}
   <div class="luister"><button class="knop klein" data-zeg="${esc(k.t)}">Luister</button>${k.zin ? `<button class="knop klein" data-zeg="${esc(k.zin)}">Hele zin</button>` : ''}</div>`;
+const alleVormen = (t) => (woorden[S.taal].lijsten.flatMap((l) => l.kaarten).find((x) => x.t === t)?.vervoeging ?? []).map((x) => x[0]);
 function afleiders(k, veld) {
   const nl = (x) => x.nl.toLowerCase(), alle = alleKaarten('alles').filter((x) => x.t !== k.t && nl(x) !== nl(k) && (x.soort === 'zin') === (k.soort === 'zin'));
   const broers = k.van ? [...(woorden[S.taal].lijsten.flatMap((l) => l.kaarten).find((x) => x.t === k.van)?.vervoeging ?? [])].map(([t, n]) => ({ t, nl: n })).filter((x) => x.t !== k.t) : [];
@@ -230,18 +233,24 @@ function stel(k) {
   let soort = b === 0 ? 'nieuw' : b === 1 ? 'naarNl' : /^une? /.test(k.t) && k.g && Math.random() < 0.3 ? 'lidwoord' : b === 2 || !S.typen || k.paar ? 'naarVreemd' : 'typen';
   // Gekende woorden ook eens omgekeerd. Luisteren enkel bij hele woorden: vormen als "il joue" en "ils jouent" klinken gelijk.
   if (b >= 3 && soort !== 'lidwoord' && Math.random() < TERUG) soort = !S.stil && stem() && !k.van && !k.paar && Math.random() < 0.5 ? 'luister' : 'naarNl';
+  // De helft van de werkwoordsvormen in een zin laten invullen
+  if (k.gat && b >= 2 && Math.random() < 0.5) soort = 'invul';
   const extra = soort === 'lidwoord' || soort === 'luister' || (soort === 'naarNl' && b > 1), isNl = soort === 'naarNl' || soort === 'luister';
-  vraag = { k, soort, extra, klaar: false, kans: 0, juist: isNl ? k.nl : soort === 'lidwoord' ? k.t.split(' ')[0] : k.t };
+  vraag = { k, soort, extra, klaar: false, kans: 0, juist: isNl ? k.nl : soort === 'lidwoord' ? k.t.split(' ')[0] : soort === 'invul' ? werkwoord(k.t) : k.t };
   const taal = T().naam;
   const voor = soort === 'nieuw' ? `<p class="label">Nieuw woord</p><p class="groot-woord ${klas(k)}">${esc(k.t)}</p><p class="tip">Tik om te draaien</p>`
     : soort === 'naarNl' ? voorNl(k)
     : soort === 'luister' ? `<p class="label">Luister. Wat betekent dit?</p><button class="knop hoofd klein" data-zeg="${esc(k.t)}">Nog eens luisteren</button><button class="knop klein" data-doe="stil">Ik kan nu niet luisteren</button>`
+    : soort === 'invul' ? `<p class="label">Vul het werkwoord in: ${esc(k.van)}</p><p class="groot-woord">${esc(k.gat.replace('___', '____'))}</p><p class="tip">${esc(k.zinNl)}</p>`
     : soort === 'lidwoord' ? `<p class="label">Un of une?</p><p class="groot-woord">… ${esc(k.t.replace(/^une? /, ''))}</p><p class="tip">${esc(k.nl)}</p>`
     : `<p class="label">${soort === 'typen' ? `Schrijf in het ${taal}` : `Hoe zeg je dit in het ${taal}?`}</p><p class="groot-woord">${esc(k.nl)}</p>${k.tip ? `<p class="tip">${esc(k.tip)}</p>` : ''}`;
   let onder = '';
   if (isNl || soort === 'naarVreemd') {
     const veld = isNl ? 'nl' : 't';
     onder = `<div class="keuzes">${schud([k[veld], ...afleiders(k, veld)]).map((x) => `<button class="knop keuze" data-antwoord="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
+  } else if (soort === 'invul') {
+    const andere = [...new Set(alleVormen(k.van).map(werkwoord))].filter((x) => x !== vraag.juist);
+    onder = `<div class="keuzes poke">${schud([vraag.juist, ...schud(andere).slice(0, 3)]).map((x) => `<button class="knop keuze" data-antwoord="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
   } else if (soort === 'lidwoord') {
     onder = '<div class="keuzes poke"><button class="knop keuze" data-antwoord="un">un</button><button class="knop keuze" data-antwoord="une">une</button></div>';
   } else if (soort === 'typen') {
@@ -272,7 +281,7 @@ function antwoord(goed, tip, gekozen) {
   $('.teller').outerHTML = teller(); toonPunten();
   setTimeout(() => {
     if (!vraag.klaar || vraag.k !== k || !$('.kaart')) return;
-    draai(); spreek(k.t);
+    draai(); spreek(soort === 'invul' ? k.zin : k.t);
     $('.onder').innerHTML = `<p class="oordeel ${goed ? 'ok' : 'nok'}" role="status">${goed ? tip ?? willekeurig(T().lof) : `${gekozen ? `Jij ${soort === 'typen' ? 'schreef' : 'koos'}: ${esc(gekozen)}. ` : ''}Dit woord komt straks terug.`}</p>
       <button class="knop hoofd" data-doe="verder">${S.reeks >= PER_BONUS ? 'Naar de bonus' : 'Verder'}</button>`;
     $('.onder .hoofd').focus({ preventScroll: true });
