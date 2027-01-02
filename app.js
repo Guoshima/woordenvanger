@@ -1,9 +1,9 @@
 // Woordenvanger. Instellingen om mee te spelen:
 const PER_BONUS = 5;        // zoveel juiste antwoorden voor een bonusronde
 const DREMPEL = 0.5;        // deel van een groep dat je moet hebben om een nieuwe te kiezen
-const PUNTEN = { kiezen: 10, typen: 20, bonus: 25 };
+const PUNTEN = { kiezen: 10, typen: 20, bouw: 30, bonus: 25 };
 const TERUG = 0.25;         // deel van de gekende woorden dat omgekeerd gevraagd wordt (de helft daarvan als luistervraag)
-const PRIJS_SPECIAAL = 250;  // shiny Pokémon of betoverd voorwerp
+const PRIJS_SPECIAAL = 200;  // shiny Pokémon of betoverd voorwerp
 const BOUW = 0.2;           // deel van de vragen waarbij hij de voorbeeldzin moet bouwen
 const PRIJS = { hint: 50, kans: 100 }; // hulp bij de bonus
 const TOETS_MAX = 20;       // zoveel vragen hoogstens in een toets
@@ -32,7 +32,7 @@ const schud = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const haal = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(u); return r.json(); };
 
 /* ---------- Bewaren ---------- */
-const LEEG = () => ({ v: 1, wereld: null, taal: 'fr', lijst: {}, punten: 0, totaal: 0, reeks: 0, kaarten: {}, typen: true, geluid: true, stil: false, dagen: {}, gram: {}, toets: {}, winkel: { heb: [], aan: {} },
+const LEEG = () => ({ v: 1, wereld: null, taal: 'fr', lijst: {}, punten: 0, totaal: 0, reeks: 0, kaarten: {}, typen: true, betaaldeKans: false, geluid: true, stil: false, dagen: {}, gram: {}, toets: {}, winkel: { heb: [], aan: {} },
   poke: { open: ['gen1'], van: {}, maat: null }, mc: { open: ['hout'], van: {}, maat: null } });
 const geldig = (o) => o && o.v === 1 && ['poke', 'mc'].every((w) => Array.isArray(o[w]?.open) && o[w].van && typeof o[w].van === 'object') && o.kaarten && typeof o.kaarten === 'object' && Number.isFinite(o.punten);
 let S = LEEG();
@@ -332,7 +332,7 @@ function antwoord(goed, tip, gekozen) {
   const { k, soort, extra, typ } = vraag, s = S.kaarten[sl(k.t)], nu = Date.now();
   onthoud(s, soort, goed);
   if (extra) { // telt mee voor de bonus, maar het woord zelf moet hij daarna nog tonen
-    if (goed) { S.reeks++; verdien(PUNTEN.kiezen); } else s.b = Math.max(1, s.b - 1);
+    if (goed) { S.reeks++; verdien(PUNTEN[soort] ?? PUNTEN.kiezen); } else s.b = Math.max(1, s.b - 1);
     s.d = goed ? Math.max(s.d, nu + MIN) : nu + WACHT[1];
   } else if (goed) { if (s.d <= nu) s.b = Math.min(s.b + 1, WACHT.length - 1); s.d = Math.max(s.d, nu + WACHT[s.b]); S.reeks++; verdien(typ ? PUNTEN.typen : PUNTEN.kiezen); }
   else { s.b = Math.max(1, s.b - 2); s.d = nu + WACHT[1]; }
@@ -373,7 +373,7 @@ function bonus() {
     ? `<div class="gras"><span class="plaat silhouet"><img crossorigin="anonymous" src="${w.img(b.id, true)}" alt="Silhouet van een Pokémon"></span></div>`
     : `${rooster(recepten[b.id], b.mist)}${b.mist ? `<img crossorigin="anonymous" src="${w.img(b.id)}" alt="${esc(w.naam(b.id))}">` : '<b class="vraagteken">?</b>'}</span></div>`;
   const mag = (x) => !b.weg?.includes(x) && x !== b.mis;
-  const hulp = b.aanbod ? `<p class="oordeel nok" role="status">Dat is het niet!</p><button class="knop hoofd" data-doe="kans">Tweede kans (${PRIJS.kans} punten)</button><button class="knop" data-doe="laat">${S.wereld === 'poke' ? 'Laat maar gaan' : 'Laat maar'}</button>`
+  const hulp = b.aanbod ? `<p class="oordeel nok" role="status">Dat is het niet!</p><button class="knop hoofd" data-doe="kans">Tweede kans${kansPrijs() ? ` (${kansPrijs()} punten)` : ''}</button><button class="knop" data-doe="laat">${S.wereld === 'poke' ? 'Laat maar gaan' : 'Laat maar'}</button>`
     : !b.weg && !b.mis && S.punten >= PRIJS.hint ? `<button class="knop klein" data-doe="hint">Hint: 2 foute weg (${PRIJS.hint} punten)</button>` : '';
   const keuze = (x) => S.wereld === 'poke' ? esc(w.naam(x)) : `<img crossorigin="anonymous" src="${w.img(x)}" alt=""><span>${esc(w.naam(x, S.taal))}</span>`;
   toon(`<h1>${w.bonus}</h1><p class="uitleg">${S.wereld === 'poke' ? 'Welke Pokémon is dit?' : b.mist ? 'Wat ontbreekt er?' : 'Wat maak je hiermee?'}</p>${beeld}<div class="onder"><div class="keuzes ${S.wereld}">${b.keuzes.map((x) => `<button class="knop keuze ${x === b.mis ? 'mis' : ''}" data-bonus="${x}" ${mag(x) && !b.aanbod ? '' : 'disabled'}>${keuze(x)}</button>`).join('')}</div>${hulp}</div>`, '');
@@ -382,15 +382,17 @@ function bonus() {
 }
 function bonusAntwoord(x) {
   const b = volgende; if (!b || b.klaar || b.aanbod) return;
-  if (x !== b.antwoord && !b.mis && S.punten >= PRIJS.kans) { b.mis = x; b.aanbod = true; piep(FOUT); return bonus(); }
+  if (x !== b.antwoord && !b.mis && S.punten >= kansPrijs()) { b.mis = x; b.aanbod = true; piep(FOUT); return bonus(); }
   bonusKlaar(x === b.antwoord);
 }
+// Een fout kost standaard niets; ouders kunnen de tweede kans betalend maken
+const kansPrijs = () => (S.betaaldeKans ? PRIJS.kans : 0);
 const betaal = (n) => { if (S.punten < n) return false; S.punten -= n; bewaar(); toonPunten(); return true; };
 function hint() {
   const b = volgende; if (!b || b.klaar || b.weg || b.mis || !betaal(PRIJS.hint)) return;
   b.weg = schud(b.keuzes.filter((x) => x !== b.antwoord)).slice(0, 2); bonus();
 }
-function kans() { const b = volgende; if (b?.aanbod && betaal(PRIJS.kans)) { b.aanbod = false; bonus(); } }
+function kans() { const b = volgende; if (b?.aanbod && betaal(kansPrijs())) { b.aanbod = false; bonus(); } }
 function laat() { if (volgende?.aanbod) bonusKlaar(false); }
 function bonusKlaar(goed) {
   const b = volgende; b.klaar = true;
@@ -464,7 +466,7 @@ function winkel() {
     return `<li><span class="staal ${soort === 'kaart' ? 'k' : ''}" style="background: ${esc(x.css)}"></span><b>${x.naam}</b><button class="knop klein ${heb ? '' : 'hoofd'}" data-koop="${x.id}" ${heb || S.punten >= x.prijs ? '' : 'disabled'} ${heb ? `aria-pressed="${aan}"` : ''}>${aan ? 'Zet uit' : heb ? 'Zet aan' : `${x.prijs} punten`}</button></li>`;
   }).join('')}</ul></section>`;
   toon(`<h1>Puntenwinkel</h1><p class="uitleg">Je hebt ${S.punten} punten.</p>${rek('kaart', 'Kaarten')}${rek(S.wereld, `Achtergronden voor ${S.wereld === 'poke' ? 'Pokémon' : 'Minecraft'}`)}
-    <section class="paneel"><h3>Ook met punten</h3><p><b>Hint bij een bonus</b>: ${PRIJS.hint} punten</p><p><b>Tweede kans bij een bonus</b>: ${PRIJS.kans} punten</p><p><b>${W().speciaal} maken</b>: ${PRIJS_SPECIAAL} punten</p><a class="knop" href="#album">Naar ${S.wereld === 'poke' ? 'de Pokédex' : 'de recepten'}</a></section>`, '');
+    <section class="paneel"><h3>Ook met punten</h3><p><b>Hint bij een bonus</b>: ${PRIJS.hint} punten</p><p><b>Tweede kans bij een bonus</b>: ${kansPrijs() ? `${kansPrijs()} punten` : 'gratis'}</p><p><b>${W().speciaal} maken</b>: ${PRIJS_SPECIAAL} punten</p><a class="knop" href="#album">Naar ${S.wereld === 'poke' ? 'de Pokédex' : 'de recepten'}</a></section>`, '');
 }
 function koop(id) {
   const x = WINKEL.find((w) => w.id === id), top = $('main').scrollTop;
@@ -604,7 +606,7 @@ function druk() {
 }
 
 function ouders(melding = '') {
-  venster.innerHTML = `<h2>Voor mama en papa</h2><label class="vink"><input type="checkbox" data-zet="typen" ${S.typen ? 'checked' : ''}> Gekende woorden laten typen</label><label class="vink"><input type="checkbox" data-zet="geluid" ${S.geluid ? 'checked' : ''}> Piepjes bij juist en fout</label>
+  venster.innerHTML = `<h2>Voor mama en papa</h2><label class="vink"><input type="checkbox" data-zet="typen" ${S.typen ? 'checked' : ''}> Gekende woorden laten typen</label><label class="vink"><input type="checkbox" data-zet="betaaldeKans" ${S.betaaldeKans ? 'checked' : ''}> Tweede kans na een fout bij de bonus kost ${PRIJS.kans} punten</label><label class="vink"><input type="checkbox" data-zet="geluid" ${S.geluid ? 'checked' : ''}> Piepjes bij juist en fout</label>
     <h3>Reservecode</h3><p>Zijn voortgang staat enkel op deze telefoon. Bewaar deze code af en toe ergens anders, bijvoorbeeld in een mailtje.</p><button class="knop" data-doe="kopieer">Kopieer reservecode</button>
     <label class="veld">Code terugzetten<textarea rows="3" id="code" placeholder="Plak hier de code"></textarea></label><button class="knop" data-doe="herstel">Terugzetten</button><p role="status"><b>${esc(melding)}</b></p>${sluitknop}`;
   if (!venster.open) venster.showModal();
