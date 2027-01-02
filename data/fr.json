@@ -1,118 +1,1064 @@
 {
   "taal": "fr",
+  "delen": [
+    {"id":"5-1","groep":"5de leerjaar","naam":"Module 1","info":"Begroeten en de klas","bron":"boek","aan":true},
+    {"id":"5-2","groep":"5de leerjaar","naam":"Module 2","info":"Jezelf en een vriend voorstellen","bron":"boek","aan":true},
+    {"id":"5-3","groep":"5de leerjaar","naam":"Module 3","info":"Getallen tot 31, wat doe je graag","bron":"deels"},
+    {"id":"5-4","groep":"5de leerjaar","naam":"Module 4","info":"Familie, maanden en verjaardag","bron":"deels"},
+    {"id":"5-5","groep":"5de leerjaar","naam":"Module 5","info":"Eten en kopen","bron":"deels"},
+    {"id":"5-6","groep":"5de leerjaar","naam":"Module 6","info":"Dieren, kleuren en plaats","bron":"deels"},
+    {"id":"5-7","groep":"5de leerjaar","naam":"Module 7","info":"Dagen en dagindeling","bron":"gok"},
+    {"id":"5-8","groep":"5de leerjaar","naam":"Module 8","info":"Gevoelens en verhalen","bron":"gok"},
+    {"id":"6-1","groep":"6de leerjaar","naam":"6de, module 1","info":"Talen en lessen, getallen tot 1000","bron":"gok"},
+    {"id":"6-2","groep":"6de leerjaar","naam":"6de, module 2","info":"Kleren","bron":"deels"},
+    {"id":"6-3","groep":"6de leerjaar","naam":"6de, module 3","info":"Lichaam en gezondheid","bron":"deels"},
+    {"id":"6-4","groep":"6de leerjaar","naam":"6de, module 4","info":"Wonen","bron":"deels"},
+    {"id":"6-5","groep":"6de leerjaar","naam":"6de, module 5","info":"Vervoer en de weg","bron":"deels"},
+    {"id":"6-6","groep":"6de leerjaar","naam":"6de, module 6","info":"Maaltijden","bron":"deels"},
+    {"id":"6-7","groep":"6de leerjaar","naam":"6de, module 7","info":"Reizen, weer en verleden tijd","bron":"gok"},
+    {"id":"6-8","groep":"6de leerjaar","naam":"6de, module 8","info":"Toekomst, uitstap en berichten","bron":"gok"},
+    {"id":"d-1","groep":"Officiële doelen","naam":"Doel 1","info":"Groeten en wie ben ik","bron":"lijst"},
+    {"id":"d-2","groep":"Officiële doelen","naam":"Doel 2","info":"Getallen, kleuren, de en het","bron":"lijst"},
+    {"id":"d-3","groep":"Officiële doelen","naam":"Doel 3","info":"Familie en mensen","bron":"lijst"},
+    {"id":"d-4","groep":"Officiële doelen","naam":"Doel 4","info":"School en taal","bron":"lijst"},
+    {"id":"d-5","groep":"Officiële doelen","naam":"Doel 5","info":"Dieren, natuur en plaats","bron":"lijst"},
+    {"id":"d-6","groep":"Officiële doelen","naam":"Doel 6","info":"Tijd","bron":"lijst"},
+    {"id":"d-7","groep":"Officiële doelen","naam":"Doel 7","info":"Lichaam en elke dag","bron":"lijst"},
+    {"id":"d-8","groep":"Officiële doelen","naam":"Doel 8","info":"Huis en adres","bron":"lijst"},
+    {"id":"d-9","groep":"Officiële doelen","naam":"Doel 9","info":"Eten en drinken","bron":"lijst"},
+    {"id":"d-10","groep":"Officiële doelen","naam":"Doel 10","info":"Kleren en winkelen","bron":"lijst"},
+    {"id":"d-11","groep":"Officiële doelen","naam":"Doel 11","info":"Vrije tijd","bron":"lijst"},
+    {"id":"d-12","groep":"Officiële doelen","naam":"Doel 12","info":"Vervoer en de weg","bron":"lijst"},
+    {"id":"d-13","groep":"Officiële doelen","naam":"Doel 13","info":"Weer, vakantie en berichten","bron":"lijst"},
+    {"id":"d-14","groep":"Officiële doelen","naam":"Doel 14","info":"Vragen en kleine woorden","bron":"lijst"}
+  ],
   "spiekbrief": [
-    {"titel": "Un of une?", "uitleg": "Mannelijke woorden krijgen un, vrouwelijke woorden une. In het Nederlands is het allebei 'een'.", "rijen": [["un garçon", "een jongen", "m"], ["une fille", "een meisje", "v"]]},
-    {"titel": "Het werkwoord être", "uitleg": "Être betekent zijn.", "rijen": [["je suis", "ik ben"], ["tu es", "jij bent"], ["il est", "hij is"], ["elle est", "zij is"], ["c'est", "het is"]]},
-    {"titel": "Een vraag stellen", "uitleg": "De woorden blijven in dezelfde volgorde staan. Je stem gaat op het einde omhoog.", "rijen": [["Ça va.", "Het gaat."], ["Ça va ?", "Gaat het?"], ["C'est un stylo.", "Het is een pen."], ["C'est un stylo ?", "Is het een pen?"]]},
-    {"titel": "Hoe klinkt het?", "uitleg": "De klemtoon ligt in het Frans altijd achteraan het woord.", "rijen": [["bonjour", "'ou' klinkt als 'oe'"], ["au revoir", "'oi' klinkt als 'wa'"], ["un jour", "'j' klinkt als 'zj'"], ["ça va", "'ç' klinkt als 's'"], ["une école", "'é' klinkt als 'ee'"], ["un élève", "'è' klinkt als 'ei'"]]}
+    {"titel":"Un of une?","uitleg":"Mannelijke woorden krijgen un, vrouwelijke woorden une. In het Nederlands is het allebei 'een'.","rijen":[["un garçon","een jongen","m"],["une fille","een meisje","v"]]},
+    {"titel":"Het werkwoord être","uitleg":"Être betekent zijn.","rijen":[["je suis","ik ben"],["tu es","jij bent"],["il est","hij is"],["elle est","zij is"],["c'est","het is"]]},
+    {"titel":"Een vraag stellen","uitleg":"De woorden blijven in dezelfde volgorde staan. Je stem gaat op het einde omhoog.","rijen":[["Ça va.","Het gaat."],["Ça va ?","Gaat het?"],["C'est un stylo.","Het is een pen."],["C'est un stylo ?","Is het een pen?"]]},
+    {"titel":"Hoe klinkt het?","uitleg":"De klemtoon ligt in het Frans altijd achteraan het woord.","rijen":[["bonjour","'ou' klinkt als 'oe'"],["au revoir","'oi' klinkt als 'wa'"],["un jour","'j' klinkt als 'zj'"],["ça va","'ç' klinkt als 's'"],["une école","'é' klinkt als 'ee'"],["un élève","'è' klinkt als 'ei'"]]},
+    {"deel":["5-3","d-2"],"titel":"Le, la, l’ of les?","uitleg":"Le, la, l' en les betekenen de of het. Voor een klinker schrijf je l'.","rijen":[["le garçon","de jongen","m"],["la fille","het meisje","v"],["l'ami","de vriend"],["les amis","de vrienden"]]},
+    {"deel":["5-3","d-2"],"titel":"Wij, jullie en zij zijn","uitleg":"Zo gaat être verder in het meervoud.","rijen":[["nous sommes","wij zijn"],["vous êtes","jullie zijn"],["ils sont","zij zijn"],["elles sont","zij zijn (meisjes)"]]},
+    {"deel":["5-3","d-11"],"titel":"Werkwoorden op -er","uitleg":"Haal -er weg en zet de juiste uitgang erbij.","rijen":[["je joue","ik speel: -e"],["tu joues","jij speelt: -es"],["il joue","hij speelt: -e"],["nous jouons","wij spelen: -ons"],["vous jouez","jullie spelen: -ez"],["ils jouent","zij spelen: -ent"]]},
+    {"deel":["5-4","d-3"],"titel":"Van wie is het?","uitleg":"Kijk naar het woord erachter: mannelijk, vrouwelijk of meervoud. Voor een klinker gebruik je altijd mon, ton of son.","rijen":[["mon père","mijn vader","m"],["ma mère","mijn moeder","v"],["mes parents","mijn ouders"],["ton frère","jouw broer","m"],["sa sœur","zijn of haar zus","v"]]},
+    {"deel":["5-5","d-2"],"titel":"Meer dan één","uitleg":"Un en une worden des. Het woord krijgt meestal een s die je niet hoort.","rijen":[["une pomme","een appel","v"],["des pommes","appels"],["un œuf","een ei","m"],["des œufs","eieren"]]},
+    {"deel":["5-5","d-9"],"titel":"Een beetje van iets","uitleg":"Bij eten en drinken zeg je du, de la of de l’. In het Nederlands zeg je dan niets.","rijen":[["du pain","brood","m"],["de la confiture","confituur","v"],["de l'eau","water"]]},
+    {"deel":["5-5","d-5"],"titel":"Niet en geen","uitleg":"Zet ne en pas rond het werkwoord. Voor een klinker wordt ne n'.","rijen":[["J'aime le fromage.","Ik hou van kaas."],["Je n'aime pas le fromage.","Ik hou niet van kaas."]]},
+    {"deel":["5-6","d-5"],"titel":"Deze en die","uitleg":"Cet gebruik je voor een mannelijk woord dat met een klinker begint.","rijen":[["ce chien","deze hond","m"],["cet oiseau","deze vogel","m"],["cette vache","deze koe","v"],["ces animaux","deze dieren"]]},
+    {"deel":["5-6","d-2"],"titel":"Kleuren passen zich aan","uitleg":"Een kleur staat achter het woord. Bij een vrouwelijk woord komt er meestal een e bij.","rijen":[["un chat noir","een zwarte kat","m"],["une vache noire","een zwarte koe","v"],["un lapin blanc","een wit konijn","m"],["une poule blanche","een witte kip","v"]]},
+    {"deel":["6-2","d-10"],"titel":"Welk of welke?","uitleg":"Je hoort geen verschil, maar je schrijft het wel.","rijen":[["quel pull","welke trui","m"],["quelle robe","welke jurk","v"],["quels livres","welke boeken","m"],["quelles bottes","welke laarzen","v"]]},
+    {"deel":["6-3","6-5","d-7","d-12"],"titel":"Au, à la, à l’ of aux?","uitleg":"À en le worden samen au. À en les worden samen aux.","rijen":[["au bras","aan de arm","m"],["à la main","aan de hand","v"],["à l'école","naar school"],["aux pieds","aan de voeten"]]},
+    {"deel":["6-7","d-13"],"titel":"Gisteren","uitleg":"Neem avoir en het voltooid deelwoord. Bij werkwoorden op -er eindigt dat op é.","rijen":[["j'ai joué","ik heb gespeeld"],["tu as mangé","jij hebt gegeten"],["nous avons dansé","wij hebben gedanst"]]},
+    {"deel":["6-8","d-13"],"titel":"Straks","uitleg":"Neem aller en daarna het hele werkwoord.","rijen":[["je vais jouer","ik ga spelen"],["tu vas nager","jij gaat zwemmen"],["nous allons manger","wij gaan eten"]]}
   ],
   "lijsten": [
-    { "id": "b1-1", "naam": "Boekje 1: Hallo!", "kaarten": [
-      {"t": "bonjour", "nl": "(goeden)dag", "zin": "Bonjour, je suis Adam.", "zinNl": "Goedendag, ik ben Adam.", "klank": "'ou' klinkt als 'oe'"},
-      {"t": "merci", "nl": "bedankt, dank u", "zin": "Merci, Nora.", "zinNl": "Bedankt, Nora."},
-      {"t": "oui", "nl": "ja", "zin": "Oui, c'est un stylo.", "zinNl": "Ja, het is een pen."},
-      {"t": "non", "nl": "nee", "zin": "C'est un livre ? Non, c'est un cahier.", "zinNl": "Is het een boek? Nee, het is een schrift."},
-      {"t": "au revoir", "nl": "tot (weer)ziens", "zin": "Au revoir, Céline !", "zinNl": "Tot ziens, Céline!", "klank": "'oi' klinkt als 'wa'"},
-      {"t": "pour", "nl": "voor, om te", "zin": "C'est un cadeau pour Sophie ?", "zinNl": "Is het een cadeau voor Sophie?", "klank": "'ou' klinkt als 'oe'"},
-      {"t": "toi", "nl": "jou, jij", "zin": "C'est un cadeau pour toi.", "zinNl": "Het is een cadeau voor jou.", "klank": "'oi' klinkt als 'wa'"}
-    ] },
-    { "id": "b1-2", "naam": "Boekje 1: Ik en de klas", "kaarten": [
-      {"t": "moi", "nl": "mij, ik", "zin": "C'est un cadeau pour moi.", "zinNl": "Het is een cadeau voor mij.", "klank": "'oi' klinkt als 'wa'"},
-      {"t": "le français", "g": "m", "nl": "het Frans", "zin": "C'est un livre de français.", "zinNl": "Het is een boek Frans.", "klank": "'ç' klinkt als 's'"},
-      {"t": "le néerlandais", "g": "m", "nl": "het Nederlands", "zin": "C'est un cahier de néerlandais.", "zinNl": "Het is een schrift Nederlands.", "klank": "'é' klinkt als 'ee'"},
-      {"t": "un prof", "g": "m", "nl": "een leraar", "zin": "Jean est un prof.", "zinNl": "Jean is een leraar."},
-      {"t": "un élève", "g": "m", "nl": "een leerling", "zin": "Léo est un élève.", "zinNl": "Léo is een leerling.", "klank": "'è' klinkt als 'ei'"},
-      {"t": "un garçon", "g": "m", "nl": "een jongen", "zin": "Maurice est un garçon.", "zinNl": "Maurice is een jongen.", "klank": "'ç' klinkt als 's'"},
-      {"t": "un crayon", "g": "m", "nl": "een potlood", "zin": "C'est un crayon.", "zinNl": "Het is een potlood."}
-    ] },
-    { "id": "b1-3", "naam": "Boekje 1: Schoolspullen", "kaarten": [
-      {"t": "un stylo", "g": "m", "nl": "een pen", "zin": "C'est un stylo.", "zinNl": "Het is een pen."},
-      {"t": "un livre", "g": "m", "nl": "een boek", "zin": "C'est un livre de français.", "zinNl": "Het is een boek Frans."},
-      {"t": "un cahier", "g": "m", "nl": "een schrift", "zin": "C'est un cahier de néerlandais.", "zinNl": "Het is een schrift Nederlands."},
-      {"t": "un bureau", "g": "m", "nl": "een bureau", "zin": "C'est un bureau.", "zinNl": "Het is een bureau."},
-      {"t": "un banc", "g": "m", "nl": "een bank", "zin": "C'est un banc.", "zinNl": "Het is een bank."},
-      {"t": "un tableau", "g": "m", "nl": "een schoolbord", "zin": "Regardez le tableau.", "zinNl": "Kijk naar het bord."},
-      {"t": "un mot", "g": "m", "nl": "een woord", "zin": "Cherche le mot dans le dictionnaire.", "zinNl": "Zoek het woord in het woordenboek."}
-    ] },
-    { "id": "b1-4", "naam": "Boekje 1: Op school", "kaarten": [
-      {"t": "une classe", "g": "v", "nl": "een klas", "zin": "C'est une classe.", "zinNl": "Het is een klas."},
-      {"t": "une école", "g": "v", "nl": "een school", "zin": "Ici, c'est une école.", "zinNl": "Hier is een school.", "klank": "'é' klinkt als 'ee'"},
-      {"t": "une prof", "g": "v", "nl": "een lerares", "zin": "Marie est une prof.", "zinNl": "Marie is een lerares."},
-      {"t": "une élève", "g": "v", "nl": "een leerlinge", "zin": "Alice est une élève.", "zinNl": "Alice is een leerlinge.", "klank": "'è' klinkt als 'ei'"},
-      {"t": "une fille", "g": "v", "nl": "een meisje", "zin": "Nicole est une fille.", "zinNl": "Nicole is een meisje."},
-      {"t": "une gomme", "g": "v", "nl": "een gom", "zin": "C'est une gomme pour toi.", "zinNl": "Het is een gom voor jou."},
-      {"t": "une page", "g": "v", "nl": "een bladzijde", "zin": "Prenez votre livre à la page cinq.", "zinNl": "Neem jullie boek op bladzijde vijf."}
-    ] },
-    { "id": "b1-5", "naam": "Boekje 1: Meester, juf en meubels", "kaarten": [
-      {"t": "une feuille", "g": "v", "nl": "een blad (papier)", "zin": "C'est une feuille.", "zinNl": "Het is een blad papier."},
-      {"t": "une armoire", "g": "v", "nl": "een kast", "zin": "C'est une armoire.", "zinNl": "Het is een kast."},
-      {"t": "une chaise", "g": "v", "nl": "een stoel", "zin": "C'est une chaise.", "zinNl": "Het is een stoel."},
-      {"t": "Monsieur (Leo)", "nl": "Meester (Leo)", "zin": "C'est Monsieur Leo.", "zinNl": "Het is meester Leo."},
-      {"t": "Madame (Leen)", "nl": "Juf (Leen)", "zin": "C'est Madame Leen.", "zinNl": "Het is juf Leen."}
-    ] },
-    { "id": "b1-6", "naam": "Boekje 1: Zinnetjes", "kaarten": [
-      {"t": "Comment ça va ?", "nl": "Hoe gaat het?", "zin": "Bonjour Nora, comment ça va ?", "zinNl": "Dag Nora, hoe gaat het?", "klank": "'ç' klinkt als 's'"},
-      {"t": "Ça va bien.", "nl": "Het gaat goed.", "zin": "Ça va bien, merci.", "zinNl": "Het gaat goed, bedankt.", "klank": "'ç' klinkt als 's'"},
-      {"t": "C'est quoi ?", "nl": "Wat is het?", "zin": "C'est quoi ? C'est un stylo.", "zinNl": "Wat is het? Het is een pen."},
-      {"t": "Je ne comprends pas.", "nl": "Ik begrijp het niet.", "zin": "Madame, je ne comprends pas.", "zinNl": "Juf, ik begrijp het niet.", "klank": "'j' klinkt als 'zj'"}
-    ] },
-    { "id": "b1-7", "naam": "Boekje 1: Het werkwoord être", "kaarten": [
-      {"t": "être", "soort": "werkwoord", "direct": true, "nl": "zijn", "zin": "C'est Gaston. Il est un garçon.", "zinNl": "Het is Gaston. Hij is een jongen.", "vervoeging": [["je suis", "ik ben", "Je ___ un élève.", "Ik ben een leerling."], ["tu es", "jij bent", "Tu ___ un garçon.", "Jij bent een jongen."], ["il est", "hij is", "Il ___ un prof.", "Hij is een leraar."], ["elle est", "zij is", "Elle ___ une fille.", "Zij is een meisje."], ["c'est", "het is", "C'___ un crayon.", "Het is een potlood."]]}
-    ] },
-    { "id": "b1-8", "naam": "Boekje 1: Klanken", "kaarten": [
-      {"t": "sous", "nl": "onder", "zin": "Le chat est sous la table.", "zinNl": "De kat zit onder de tafel.", "klank": "'ou' klinkt als 'oe'"},
-      {"t": "un bisou", "g": "m", "nl": "een kus", "zin": "Un bisou pour maman !", "zinNl": "Een kus voor mama!", "klank": "'ou' klinkt als 'oe'"},
-      {"t": "une cour", "g": "v", "nl": "een speelplaats", "zin": "L'école a une grande cour.", "zinNl": "De school heeft een grote speelplaats.", "klank": "'ou' klinkt als 'oe'"},
-      {"t": "un soir", "g": "m", "nl": "een avond", "zin": "C'est un beau soir.", "zinNl": "Het is een mooie avond.", "klank": "'oi' klinkt als 'wa'"},
-      {"t": "un jour", "g": "m", "nl": "een dag", "zin": "Lundi est un jour.", "zinNl": "Maandag is een dag.", "klank": "'j' klinkt als 'zj'"},
-      {"t": "un frère", "g": "m", "nl": "een broer", "zin": "J'ai un frère.", "zinNl": "Ik heb een broer.", "klank": "'è' klinkt als 'ei'"},
-      {"t": "Écoutez bien.", "nl": "Luister goed.", "zin": "Écoutez bien la prof.", "zinNl": "Luister goed naar de lerares.", "klank": "'é' klinkt als 'ee'"}
-    ] },
-    { "id": "b1-9", "naam": "Boekje 1: Vraag of geen vraag?", "kaarten": [
-      {"t": "Ça va.", "soort": "zin", "paar": "Ça va ?", "nl": "Het gaat."},
-      {"t": "Ça va ?", "soort": "zin", "paar": "Ça va.", "nl": "Gaat het?"},
-      {"t": "C'est une fille.", "soort": "zin", "paar": "C'est une fille ?", "nl": "Het is een meisje."},
-      {"t": "C'est une fille ?", "soort": "zin", "paar": "C'est une fille.", "nl": "Is het een meisje?"},
-      {"t": "C'est un stylo.", "soort": "zin", "paar": "C'est un stylo ?", "nl": "Het is een pen."},
-      {"t": "C'est un stylo ?", "soort": "zin", "paar": "C'est un stylo.", "nl": "Is het een pen?"},
-      {"t": "Louis est un garçon.", "soort": "zin", "paar": "Louis est un garçon ?", "nl": "Louis is een jongen."},
-      {"t": "Louis est un garçon ?", "soort": "zin", "paar": "Louis est un garçon.", "nl": "Is Louis een jongen?"}
-    ] },
-    { "id": "boek-1", "naam": "Boekje 2: Vrienden", "kaarten": [
-      {"t": "un ami", "g": "m", "nl": "een vriend", "zin": "Mario est un ami.", "zinNl": "Mario is een vriend."},
-      {"t": "un an", "g": "m", "nl": "een jaar", "zin": "Elle a un an.", "zinNl": "Ze is één jaar."},
-      {"t": "un vlog", "g": "m", "nl": "een vlog", "zin": "Regarde le vlog d'Alice.", "zinNl": "Kijk naar de vlog van Alice."},
-      {"t": "une amie", "g": "v", "nl": "een vriendin", "zin": "Lucie est une amie.", "zinNl": "Lucie is een vriendin."},
-      {"t": "habiter (à)", "soort": "werkwoord", "nl": "wonen (in)", "zin": "Margot habite à Louvain.", "zinNl": "Margot woont in Leuven.", "vervoeging": [["j'habite", "ik woon", "J'___ à Bruxelles.", "Ik woon in Brussel."], ["tu habites", "jij woont", "Tu ___ à Louvain.", "Jij woont in Leuven."], ["il habite", "hij woont", "Il ___ à Bruxelles.", "Hij woont in Brussel."], ["nous habitons", "wij wonen", "Nous ___ en Belgique.", "Wij wonen in België."], ["vous habitez", "jullie wonen", "Vous ___ en Flandre.", "Jullie wonen in Vlaanderen."], ["elles habitent", "zij wonen (meisjes)", "Elles ___ en Wallonie.", "Zij wonen in Wallonië."]]},
-      {"t": "avoir", "soort": "werkwoord", "nl": "hebben", "zin": "Manuel a neuf ans.", "zinNl": "Manuel is negen jaar.", "vervoeging": [["j'ai", "ik heb", "J'___ un frère.", "Ik heb een broer."], ["tu as", "jij hebt", "Tu ___ un stylo.", "Jij hebt een pen."], ["il a", "hij heeft", "Il ___ neuf ans.", "Hij is negen jaar."], ["nous avons", "wij hebben", "Nous ___ un livre.", "Wij hebben een boek."], ["vous avez", "jullie hebben", "Vous ___ une gomme.", "Jullie hebben een gom."], ["elles ont", "zij hebben (meisjes)", "Elles ___ une amie.", "Zij hebben een vriendin."]]},
-      {"t": "voici / voilà", "nl": "ziehier / ziedaar", "zin": "Voici mon amie Marie.", "zinNl": "Ziehier mijn vriendin Marie."}
-    ] },
-    { "id": "boek-2", "naam": "Boekje 2: Hoe ben je?", "kaarten": [
-      {"t": "ici", "nl": "hier", "zin": "Tu es ici ?", "zinNl": "Ben je hier?"},
-      {"t": "grand", "soort": "adjectief", "v": "grande", "nl": "groot", "zin": "Lucas est grand. Emilie est grande.", "zinNl": "Lucas is groot. Emilie is groot."},
-      {"t": "petit", "soort": "adjectief", "v": "petite", "nl": "klein", "zin": "Jonas est petit. Nicole est petite.", "zinNl": "Jonas is klein. Nicole is klein."},
-      {"t": "jeune", "soort": "adjectief", "v": "jeune", "nl": "jong", "zin": "Hassan est jeune.", "zinNl": "Hassan is jong."},
-      {"t": "sympa", "soort": "adjectief", "v": "sympa", "nl": "sympathiek", "zin": "Louis est sympa.", "zinNl": "Louis is sympathiek."},
-      {"t": "super", "soort": "adjectief", "v": "super", "nl": "super", "zin": "C'est super !", "zinNl": "Dat is super!"},
-      {"t": "formidable", "soort": "adjectief", "v": "formidable", "nl": "geweldig", "zin": "Adam est un ami formidable.", "zinNl": "Adam is een geweldige vriend."}
-    ] },
-    { "id": "boek-3", "naam": "Boekje 2: Naam, stad en land", "kaarten": [
-      {"t": "(à) Bruxelles", "nl": "(in) Brussel", "zin": "J'habite à Bruxelles.", "zinNl": "Ik woon in Brussel."},
-      {"t": "un pays", "g": "m", "nl": "een land", "zin": "La Belgique est un pays.", "zinNl": "België is een land."},
-      {"t": "un homme", "g": "m", "nl": "een man", "zin": "Mauro est un homme.", "zinNl": "Mauro is een man."},
-      {"t": "un nom", "g": "m", "nl": "een naam", "zin": "Je suis Elias Dion. Dion est mon nom.", "zinNl": "Ik ben Elias Dion. Dion is mijn naam."},
-      {"t": "un prénom", "g": "m", "nl": "een voornaam", "zin": "Je suis Elias Dion. Elias est mon prénom.", "zinNl": "Ik ben Elias Dion. Elias is mijn voornaam."},
-      {"t": "un âge", "g": "m", "nl": "een leeftijd", "zin": "Tu as quel âge ?", "zinNl": "Hoe oud ben je?"},
-      {"t": "une ville", "g": "v", "nl": "een stad", "zin": "Anvers est une ville.", "zinNl": "Antwerpen is een stad."}
-    ] },
-    { "id": "boek-4", "naam": "Boekje 2: Mensen en België", "kaarten": [
-      {"t": "une femme", "g": "v", "nl": "een vrouw", "zin": "Yasmine est une femme.", "zinNl": "Yasmine is een vrouw."},
-      {"t": "une photo", "g": "v", "nl": "een foto", "zin": "C'est une photo de mon amie.", "zinNl": "Het is een foto van mijn vriendin."},
-      {"t": "la Flandre", "g": "v", "nl": "Vlaanderen", "zin": "La Flandre est en Belgique.", "zinNl": "Vlaanderen ligt in België."},
-      {"t": "la Wallonie", "g": "v", "nl": "Wallonië", "zin": "La Wallonie est en Belgique.", "zinNl": "Wallonië ligt in België."},
-      {"t": "la Belgique", "g": "v", "nl": "België", "zin": "La Belgique est un pays.", "zinNl": "België is een land."},
-      {"t": "fort", "soort": "adjectief", "v": "forte", "nl": "sterk", "zin": "Younes est fort. Khady est forte.", "zinNl": "Younes is sterk. Khady is sterk."},
-      {"t": "gentil", "soort": "adjectief", "v": "gentille", "nl": "lief, vriendelijk", "zin": "Arun est gentil. Nina est gentille.", "zinNl": "Arun is lief. Nina is lief."}
-    ] }
+    {"id":"b1-1","naam":"Hallo!","deel":"5-1","kaarten":[
+      {"t":"bonjour","nl":"(goeden)dag","zin":"Bonjour, je suis Adam.","zinNl":"Goedendag, ik ben Adam.","klank":"'ou' klinkt als 'oe'"},
+      {"t":"merci","nl":"bedankt, dank u","zin":"Merci, Nora.","zinNl":"Bedankt, Nora."},
+      {"t":"oui","nl":"ja","zin":"Oui, c'est un stylo.","zinNl":"Ja, het is een pen."},
+      {"t":"non","nl":"nee","zin":"C'est un livre ? Non, c'est un cahier.","zinNl":"Is het een boek? Nee, het is een schrift."},
+      {"t":"au revoir","nl":"tot (weer)ziens","zin":"Au revoir, Céline !","zinNl":"Tot ziens, Céline!","klank":"'oi' klinkt als 'wa'"},
+      {"t":"pour","nl":"voor, om te","zin":"C'est un cadeau pour Sophie ?","zinNl":"Is het een cadeau voor Sophie?","klank":"'ou' klinkt als 'oe'"},
+      {"t":"toi","nl":"jou, jij","zin":"C'est un cadeau pour toi.","zinNl":"Het is een cadeau voor jou.","klank":"'oi' klinkt als 'wa'"}
+    ]},
+    {"id":"b1-2","naam":"Ik en de klas","deel":"5-1","kaarten":[
+      {"t":"moi","nl":"mij, ik","zin":"C'est un cadeau pour moi.","zinNl":"Het is een cadeau voor mij.","klank":"'oi' klinkt als 'wa'"},
+      {"t":"le français","g":"m","nl":"het Frans","zin":"C'est un livre de français.","zinNl":"Het is een boek Frans.","klank":"'ç' klinkt als 's'"},
+      {"t":"le néerlandais","g":"m","nl":"het Nederlands","zin":"C'est un cahier de néerlandais.","zinNl":"Het is een schrift Nederlands.","klank":"'é' klinkt als 'ee'"},
+      {"t":"un prof","g":"m","nl":"een leraar","zin":"Jean est un prof.","zinNl":"Jean is een leraar."},
+      {"t":"un élève","g":"m","nl":"een leerling","zin":"Léo est un élève.","zinNl":"Léo is een leerling.","klank":"'è' klinkt als 'ei'"},
+      {"t":"un garçon","g":"m","nl":"een jongen","zin":"Maurice est un garçon.","zinNl":"Maurice is een jongen.","klank":"'ç' klinkt als 's'"},
+      {"t":"un crayon","g":"m","nl":"een potlood","zin":"C'est un crayon.","zinNl":"Het is een potlood."}
+    ]},
+    {"id":"b1-3","naam":"Schoolspullen","deel":"5-1","kaarten":[
+      {"t":"un stylo","g":"m","nl":"een pen","zin":"C'est un stylo.","zinNl":"Het is een pen."},
+      {"t":"un livre","g":"m","nl":"een boek","zin":"C'est un livre de français.","zinNl":"Het is een boek Frans."},
+      {"t":"un cahier","g":"m","nl":"een schrift","zin":"C'est un cahier de néerlandais.","zinNl":"Het is een schrift Nederlands."},
+      {"t":"un bureau","g":"m","nl":"een bureau","zin":"C'est un bureau.","zinNl":"Het is een bureau."},
+      {"t":"un banc","g":"m","nl":"een bank","zin":"C'est un banc.","zinNl":"Het is een bank."},
+      {"t":"un tableau","g":"m","nl":"een schoolbord","zin":"Regardez le tableau.","zinNl":"Kijk naar het bord."},
+      {"t":"un mot","g":"m","nl":"een woord","zin":"Cherche le mot dans le dictionnaire.","zinNl":"Zoek het woord in het woordenboek."}
+    ]},
+    {"id":"b1-4","naam":"Op school","deel":"5-1","kaarten":[
+      {"t":"une classe","g":"v","nl":"een klas","zin":"C'est une classe.","zinNl":"Het is een klas."},
+      {"t":"une école","g":"v","nl":"een school","zin":"Ici, c'est une école.","zinNl":"Hier is een school.","klank":"'é' klinkt als 'ee'"},
+      {"t":"une prof","g":"v","nl":"een lerares","zin":"Marie est une prof.","zinNl":"Marie is een lerares."},
+      {"t":"une élève","g":"v","nl":"een leerlinge","zin":"Alice est une élève.","zinNl":"Alice is een leerlinge.","klank":"'è' klinkt als 'ei'"},
+      {"t":"une fille","g":"v","nl":"een meisje","zin":"Nicole est une fille.","zinNl":"Nicole is een meisje."},
+      {"t":"une gomme","g":"v","nl":"een gom","zin":"C'est une gomme pour toi.","zinNl":"Het is een gom voor jou."},
+      {"t":"une page","g":"v","nl":"een bladzijde","zin":"Prenez votre livre à la page cinq.","zinNl":"Neem jullie boek op bladzijde vijf."}
+    ]},
+    {"id":"b1-5","naam":"Meester, juf en meubels","deel":"5-1","kaarten":[
+      {"t":"une feuille","g":"v","nl":"een blad (papier)","zin":"C'est une feuille.","zinNl":"Het is een blad papier."},
+      {"t":"une armoire","g":"v","nl":"een kast","zin":"C'est une armoire.","zinNl":"Het is een kast."},
+      {"t":"une chaise","g":"v","nl":"een stoel","zin":"C'est une chaise.","zinNl":"Het is een stoel."},
+      {"t":"Monsieur (Leo)","nl":"Meester (Leo)","zin":"C'est Monsieur Leo.","zinNl":"Het is meester Leo."},
+      {"t":"Madame (Leen)","nl":"Juf (Leen)","zin":"C'est Madame Leen.","zinNl":"Het is juf Leen."}
+    ]},
+    {"id":"b1-6","naam":"Zinnetjes","deel":"5-1","kaarten":[
+      {"t":"Comment ça va ?","nl":"Hoe gaat het?","zin":"Bonjour Nora, comment ça va ?","zinNl":"Dag Nora, hoe gaat het?","klank":"'ç' klinkt als 's'"},
+      {"t":"Ça va bien.","nl":"Het gaat goed.","zin":"Ça va bien, merci.","zinNl":"Het gaat goed, bedankt.","klank":"'ç' klinkt als 's'"},
+      {"t":"C'est quoi ?","nl":"Wat is het?","zin":"C'est quoi ? C'est un stylo.","zinNl":"Wat is het? Het is een pen."},
+      {"t":"Je ne comprends pas.","nl":"Ik begrijp het niet.","zin":"Madame, je ne comprends pas.","zinNl":"Juf, ik begrijp het niet.","klank":"'j' klinkt als 'zj'"}
+    ]},
+    {"id":"b1-7","naam":"Het werkwoord être","deel":"5-1","kaarten":[
+      {"t":"être","soort":"werkwoord","direct":true,"nl":"zijn","zin":"C'est Gaston. Il est un garçon.","zinNl":"Het is Gaston. Hij is een jongen.","vervoeging":[["je suis","ik ben","Je ___ un élève.","Ik ben een leerling."],["tu es","jij bent","Tu ___ un garçon.","Jij bent een jongen."],["il est","hij is","Il ___ un prof.","Hij is een leraar."],["elle est","zij is","Elle ___ une fille.","Zij is een meisje."],["c'est","het is","C'___ un crayon.","Het is een potlood."]]}
+    ]},
+    {"id":"b1-8","naam":"Klanken","deel":"5-1","kaarten":[
+      {"t":"sous","nl":"onder","zin":"Le chat est sous la table.","zinNl":"De kat zit onder de tafel.","klank":"'ou' klinkt als 'oe'"},
+      {"t":"un bisou","g":"m","nl":"een kus","zin":"Un bisou pour maman !","zinNl":"Een kus voor mama!","klank":"'ou' klinkt als 'oe'"},
+      {"t":"une cour","g":"v","nl":"een speelplaats","zin":"L'école a une grande cour.","zinNl":"De school heeft een grote speelplaats.","klank":"'ou' klinkt als 'oe'"},
+      {"t":"un soir","g":"m","nl":"een avond","zin":"C'est un beau soir.","zinNl":"Het is een mooie avond.","klank":"'oi' klinkt als 'wa'"},
+      {"t":"un jour","g":"m","nl":"een dag","zin":"Lundi est un jour.","zinNl":"Maandag is een dag.","klank":"'j' klinkt als 'zj'"},
+      {"t":"un frère","g":"m","nl":"een broer","zin":"J'ai un frère.","zinNl":"Ik heb een broer.","klank":"'è' klinkt als 'ei'"},
+      {"t":"Écoutez bien.","nl":"Luister goed.","zin":"Écoutez bien la prof.","zinNl":"Luister goed naar de lerares.","klank":"'é' klinkt als 'ee'"}
+    ]},
+    {"id":"b1-9","naam":"Vraag of geen vraag?","deel":"5-1","kaarten":[
+      {"t":"Ça va.","soort":"zin","paar":"Ça va ?","nl":"Het gaat."},
+      {"t":"Ça va ?","soort":"zin","paar":"Ça va.","nl":"Gaat het?"},
+      {"t":"C'est une fille.","soort":"zin","paar":"C'est une fille ?","nl":"Het is een meisje."},
+      {"t":"C'est une fille ?","soort":"zin","paar":"C'est une fille.","nl":"Is het een meisje?"},
+      {"t":"C'est un stylo.","soort":"zin","paar":"C'est un stylo ?","nl":"Het is een pen."},
+      {"t":"C'est un stylo ?","soort":"zin","paar":"C'est un stylo.","nl":"Is het een pen?"},
+      {"t":"Louis est un garçon.","soort":"zin","paar":"Louis est un garçon ?","nl":"Louis is een jongen."},
+      {"t":"Louis est un garçon ?","soort":"zin","paar":"Louis est un garçon.","nl":"Is Louis een jongen?"}
+    ]},
+    {"id":"boek-1","naam":"Vrienden","deel":"5-2","kaarten":[
+      {"t":"un ami","g":"m","nl":"een vriend","zin":"Mario est un ami.","zinNl":"Mario is een vriend."},
+      {"t":"un an","g":"m","nl":"een jaar","zin":"Elle a un an.","zinNl":"Ze is één jaar."},
+      {"t":"un vlog","g":"m","nl":"een vlog","zin":"Regarde le vlog d'Alice.","zinNl":"Kijk naar de vlog van Alice."},
+      {"t":"une amie","g":"v","nl":"een vriendin","zin":"Lucie est une amie.","zinNl":"Lucie is een vriendin."},
+      {"t":"habiter (à)","soort":"werkwoord","nl":"wonen (in)","zin":"Margot habite à Louvain.","zinNl":"Margot woont in Leuven.","vervoeging":[["j'habite","ik woon","J'___ à Bruxelles.","Ik woon in Brussel."],["tu habites","jij woont","Tu ___ à Louvain.","Jij woont in Leuven."],["il habite","hij woont","Il ___ à Bruxelles.","Hij woont in Brussel."],["nous habitons","wij wonen","Nous ___ en Belgique.","Wij wonen in België."],["vous habitez","jullie wonen","Vous ___ en Flandre.","Jullie wonen in Vlaanderen."],["elles habitent","zij wonen (meisjes)","Elles ___ en Wallonie.","Zij wonen in Wallonië."]]},
+      {"t":"avoir","soort":"werkwoord","nl":"hebben","zin":"Manuel a neuf ans.","zinNl":"Manuel is negen jaar.","vervoeging":[["j'ai","ik heb","J'___ un frère.","Ik heb een broer."],["tu as","jij hebt","Tu ___ un stylo.","Jij hebt een pen."],["il a","hij heeft","Il ___ neuf ans.","Hij is negen jaar."],["nous avons","wij hebben","Nous ___ un livre.","Wij hebben een boek."],["vous avez","jullie hebben","Vous ___ une gomme.","Jullie hebben een gom."],["elles ont","zij hebben (meisjes)","Elles ___ une amie.","Zij hebben een vriendin."]]},
+      {"t":"voici / voilà","nl":"ziehier / ziedaar","zin":"Voici mon amie Marie.","zinNl":"Ziehier mijn vriendin Marie."}
+    ]},
+    {"id":"boek-2","naam":"Hoe ben je?","deel":"5-2","kaarten":[
+      {"t":"ici","nl":"hier","zin":"Tu es ici ?","zinNl":"Ben je hier?"},
+      {"t":"grand","soort":"adjectief","v":"grande","nl":"groot","zin":"Lucas est grand. Emilie est grande.","zinNl":"Lucas is groot. Emilie is groot."},
+      {"t":"petit","soort":"adjectief","v":"petite","nl":"klein","zin":"Jonas est petit. Nicole est petite.","zinNl":"Jonas is klein. Nicole is klein."},
+      {"t":"jeune","soort":"adjectief","v":"jeune","nl":"jong","zin":"Hassan est jeune.","zinNl":"Hassan is jong."},
+      {"t":"sympa","soort":"adjectief","v":"sympa","nl":"sympathiek","zin":"Louis est sympa.","zinNl":"Louis is sympathiek."},
+      {"t":"super","soort":"adjectief","v":"super","nl":"super","zin":"C'est super !","zinNl":"Dat is super!"},
+      {"t":"formidable","soort":"adjectief","v":"formidable","nl":"geweldig","zin":"Adam est un ami formidable.","zinNl":"Adam is een geweldige vriend."}
+    ]},
+    {"id":"boek-3","naam":"Naam, stad en land","deel":"5-2","kaarten":[
+      {"t":"(à) Bruxelles","nl":"(in) Brussel","zin":"J'habite à Bruxelles.","zinNl":"Ik woon in Brussel."},
+      {"t":"un pays","g":"m","nl":"een land","zin":"La Belgique est un pays.","zinNl":"België is een land."},
+      {"t":"un homme","g":"m","nl":"een man","zin":"Mauro est un homme.","zinNl":"Mauro is een man."},
+      {"t":"un nom","g":"m","nl":"een naam","zin":"Je suis Elias Dion. Dion est mon nom.","zinNl":"Ik ben Elias Dion. Dion is mijn naam."},
+      {"t":"un prénom","g":"m","nl":"een voornaam","zin":"Je suis Elias Dion. Elias est mon prénom.","zinNl":"Ik ben Elias Dion. Elias is mijn voornaam."},
+      {"t":"un âge","g":"m","nl":"een leeftijd","zin":"Tu as quel âge ?","zinNl":"Hoe oud ben je?"},
+      {"t":"une ville","g":"v","nl":"een stad","zin":"Anvers est une ville.","zinNl":"Antwerpen is een stad."}
+    ]},
+    {"id":"boek-4","naam":"Mensen en België","deel":"5-2","kaarten":[
+      {"t":"une femme","g":"v","nl":"een vrouw","zin":"Yasmine est une femme.","zinNl":"Yasmine is een vrouw."},
+      {"t":"une photo","g":"v","nl":"een foto","zin":"C'est une photo de mon amie.","zinNl":"Het is een foto van mijn vriendin."},
+      {"t":"la Flandre","g":"v","nl":"Vlaanderen","zin":"La Flandre est en Belgique.","zinNl":"Vlaanderen ligt in België."},
+      {"t":"la Wallonie","g":"v","nl":"Wallonië","zin":"La Wallonie est en Belgique.","zinNl":"Wallonië ligt in België."},
+      {"t":"la Belgique","g":"v","nl":"België","zin":"La Belgique est un pays.","zinNl":"België is een land."},
+      {"t":"fort","soort":"adjectief","v":"forte","nl":"sterk","zin":"Younes est fort. Khady est forte.","zinNl":"Younes is sterk. Khady is sterk."},
+      {"t":"gentil","soort":"adjectief","v":"gentille","nl":"lief, vriendelijk","zin":"Arun est gentil. Nina est gentille.","zinNl":"Arun is lief. Nina is lief."}
+    ]},
+    {"id":"m2-5","deel":"5-2","naam":"Getallen 0 tot 12","kaarten":[
+      {"t":"zéro","nl":"nul","zin":"J'ai zéro point.","zinNl":"Ik heb nul punten."},
+      {"t":"un","nl":"één","zin":"J'ai un frère.","zinNl":"Ik heb één broer."},
+      {"t":"deux","nl":"twee","zin":"J'ai deux stylos.","zinNl":"Ik heb twee pennen."},
+      {"t":"trois","nl":"drie","zin":"J'ai trois crayons.","zinNl":"Ik heb drie potloden."},
+      {"t":"quatre","nl":"vier","zin":"Il a quatre livres.","zinNl":"Hij heeft vier boeken."},
+      {"t":"cinq","nl":"vijf","zin":"J'ai cinq amis.","zinNl":"Ik heb vijf vrienden."},
+      {"t":"six","nl":"zes","zin":"Elle a six ans.","zinNl":"Zij is zes jaar."},
+      {"t":"sept","nl":"zeven","zin":"Tu as sept ans ?","zinNl":"Ben jij zeven jaar?"},
+      {"t":"huit","nl":"acht","zin":"Léo a huit ans.","zinNl":"Léo is acht jaar."},
+      {"t":"neuf","nl":"negen","zin":"J'ai neuf ans.","zinNl":"Ik ben negen jaar."},
+      {"t":"dix","nl":"tien","zin":"Il a dix ans.","zinNl":"Hij is tien jaar."},
+      {"t":"onze","nl":"elf","zin":"Nora a onze ans.","zinNl":"Nora is elf jaar."},
+      {"t":"douze","nl":"twaalf","zin":"Mon frère a douze ans.","zinNl":"Mijn broer is twaalf jaar."}
+    ]},
+    {"id":"m2-6","deel":"5-2","naam":"Jezelf voorstellen","kaarten":[
+      {"t":"s'appeler","nl":"heten","zin":"Mon ami s'appelle Adam.","zinNl":"Mijn vriend heet Adam.","soort":"werkwoord","vervoeging":[["je m'appelle","ik heet","Je ___ Louis.","Ik heet Louis."],["tu t'appelles","jij heet","Tu ___ Emma ?","Heet jij Emma?"],["il s'appelle","hij heet","Il ___ Adam.","Hij heet Adam."],["elle s'appelle","zij heet","Elle ___ Nora.","Zij heet Nora."]],"direct":true},
+      {"t":"à bientôt","nl":"tot binnenkort","zin":"Au revoir Nora, à bientôt !","zinNl":"Tot ziens Nora, tot binnenkort!"},
+      {"t":"belge","nl":"Belgisch, Belg","zin":"Je suis belge.","zinNl":"Ik ben Belg."},
+      {"t":"Comment tu t'appelles ?","nl":"Hoe heet jij?","zin":"Bonjour, comment tu t'appelles ?","zinNl":"Goedendag, hoe heet jij?"},
+      {"t":"Tu es qui ?","nl":"Wie ben jij?","zin":"Bonjour, tu es qui ?","zinNl":"Goedendag, wie ben jij?"},
+      {"t":"Tu as quel âge ?","nl":"Hoe oud ben jij?","zin":"Et toi, tu as quel âge ?","zinNl":"En jij, hoe oud ben jij?"},
+      {"t":"Tu habites où ?","nl":"Waar woon jij?","zin":"Et toi, tu habites où ?","zinNl":"En jij, waar woon jij?"},
+      {"t":"Je fais un vlog.","nl":"Ik maak een vlog.","zin":"Je fais un vlog pour toi.","zinNl":"Ik maak een vlog voor jou."}
+    ]},
+    {"id":"m3-1","deel":"5-3","naam":"Getallen 13 tot 20","kaarten":[
+      {"t":"treize","nl":"dertien","zin":"Ma sœur a treize ans.","zinNl":"Mijn zus is dertien jaar."},
+      {"t":"quatorze","nl":"veertien","zin":"Il a quatorze ans.","zinNl":"Hij is veertien jaar."},
+      {"t":"quinze","nl":"vijftien","zin":"J'ai quinze livres.","zinNl":"Ik heb vijftien boeken."},
+      {"t":"seize","nl":"zestien","zin":"Elle a seize ans.","zinNl":"Zij is zestien jaar."},
+      {"t":"dix-sept","nl":"zeventien","zin":"J'ai dix-sept photos.","zinNl":"Ik heb zeventien foto's."},
+      {"t":"dix-huit","nl":"achttien","zin":"Tu as dix-huit points.","zinNl":"Jij hebt achttien punten."},
+      {"t":"dix-neuf","nl":"negentien","zin":"Il a dix-neuf ans.","zinNl":"Hij is negentien jaar."},
+      {"t":"vingt","nl":"twintig","zin":"J'ai vingt crayons.","zinNl":"Ik heb twintig potloden."}
+    ]},
+    {"id":"m3-2","deel":"5-3","naam":"Getallen 21 tot 31","kaarten":[
+      {"t":"vingt-et-un","nl":"eenentwintig","zin":"J'ai vingt-et-un points.","zinNl":"Ik heb eenentwintig punten."},
+      {"t":"vingt-deux","nl":"tweeëntwintig","zin":"Il a vingt-deux ans.","zinNl":"Hij is tweeëntwintig jaar."},
+      {"t":"vingt-cinq","nl":"vijfentwintig","zin":"J'ai vingt-cinq points.","zinNl":"Ik heb vijfentwintig punten."},
+      {"t":"vingt-huit","nl":"achtentwintig","zin":"Elle a vingt-huit ans.","zinNl":"Zij is achtentwintig jaar."},
+      {"t":"trente","nl":"dertig","zin":"Le prof a trente ans.","zinNl":"De leraar is dertig jaar."},
+      {"t":"trente-et-un","nl":"eenendertig","zin":"J'ai trente-et-un points.","zinNl":"Ik heb eenendertig punten."},
+      {"t":"compter","nl":"tellen","zin":"Je compte mes crayons.","zinNl":"Ik tel mijn potloden.","soort":"werkwoord","vervoeging":[["je compte","ik tel"],["tu comptes","jij telt"],["nous comptons","wij tellen"]]}
+    ]},
+    {"id":"m3-3","deel":"5-3","naam":"Wat doe je graag?","kaarten":[
+      {"t":"aimer","nl":"houden van","zin":"J'aime le chocolat.","zinNl":"Ik hou van chocolade.","soort":"werkwoord","vervoeging":[["j'aime","ik hou van","J'___ le foot.","Ik hou van voetbal."],["tu aimes","jij houdt van","Tu ___ la musique ?","Hou jij van muziek?"],["il aime","hij houdt van","Il ___ le chocolat.","Hij houdt van chocolade."],["nous aimons","wij houden van","Nous ___ le sport.","Wij houden van sport."],["vous aimez","jullie houden van","Vous ___ la musique.","Jullie houden van muziek."],["elles aiment","zij houden van (meisjes)","Elles ___ le tennis.","Zij houden van tennis."]],"direct":true},
+      {"t":"jouer","nl":"spelen","zin":"Je joue avec mon frère.","zinNl":"Ik speel met mijn broer.","soort":"werkwoord","vervoeging":[["je joue","ik speel","Je ___ au foot.","Ik speel voetbal."],["tu joues","jij speelt","Tu ___ avec moi ?","Speel jij met mij?"],["il joue","hij speelt","Il ___ au tennis.","Hij speelt tennis."],["nous jouons","wij spelen","Nous ___ au basket.","Wij spelen basketbal."],["vous jouez","jullie spelen","Vous ___ avec le chien.","Jullie spelen met de hond."],["elles jouent","zij spelen (meisjes)","Elles ___ au foot.","Zij spelen voetbal."]]},
+      {"t":"danser","nl":"dansen","zin":"Emma danse avec Lina.","zinNl":"Emma danst met Lina.","soort":"werkwoord","vervoeging":[["je danse","ik dans"],["tu danses","jij danst"],["nous dansons","wij dansen"]]},
+      {"t":"chanter","nl":"zingen","zin":"Mon père chante bien.","zinNl":"Mijn vader zingt goed.","soort":"werkwoord","vervoeging":[["je chante","ik zing"],["tu chantes","jij zingt"],["nous chantons","wij zingen"]]},
+      {"t":"regarder","nl":"kijken (naar)","zin":"Je regarde un film.","zinNl":"Ik kijk naar een film.","soort":"werkwoord","vervoeging":[["je regarde","ik kijk"],["tu regardes","jij kijkt"],["nous regardons","wij kijken"]]},
+      {"t":"écouter","nl":"luisteren (naar)","zin":"J'écoute la musique.","zinNl":"Ik luister naar de muziek.","soort":"werkwoord","vervoeging":[["j'écoute","ik luister"],["tu écoutes","jij luistert"],["nous écoutons","wij luisteren"]]},
+      {"t":"nager","nl":"zwemmen","zin":"J'aime nager.","zinNl":"Ik zwem graag.","soort":"werkwoord"}
+    ]},
+    {"id":"m3-4","deel":"5-3","naam":"Sport en vrije tijd","kaarten":[
+      {"t":"un sport","nl":"een sport","zin":"Le tennis est un sport.","zinNl":"Tennis is een sport.","g":"m"},
+      {"t":"le foot","nl":"het voetbal","zin":"J'aime le foot.","zinNl":"Ik hou van voetbal.","g":"m"},
+      {"t":"le basket","nl":"het basketbal","zin":"Il aime le basket.","zinNl":"Hij houdt van basketbal.","g":"m"},
+      {"t":"le tennis","nl":"het tennis","zin":"Nous aimons le tennis.","zinNl":"Wij houden van tennis.","g":"m"},
+      {"t":"la gym","nl":"het turnen","zin":"Elle aime la gym.","zinNl":"Zij houdt van turnen.","g":"v"},
+      {"t":"la musique","nl":"de muziek","zin":"Tu aimes la musique ?","zinNl":"Hou jij van muziek?","g":"v"},
+      {"t":"un film","nl":"een film","zin":"C'est un film super.","zinNl":"Het is een super film.","g":"m"},
+      {"t":"un jeu","nl":"een spel","zin":"C'est un jeu pour quatre enfants.","zinNl":"Het is een spel voor vier kinderen.","g":"m"},
+      {"t":"la télé","nl":"de tv","zin":"Je regarde la télé.","zinNl":"Ik kijk tv.","g":"v"}
+    ]},
+    {"id":"m3-5","deel":"5-3","naam":"De, het en zijn","kaarten":[
+      {"t":"le / la / l' / les","nl":"de, het","zin":"J'aime le foot et la musique.","zinNl":"Ik hou van voetbal en muziek.","soort":"regel","vervoeging":[["le garçon","de jongen","___ garçon est grand.","De jongen is groot."],["la fille","het meisje","___ fille est petite.","Het meisje is klein."],["l'ami","de vriend","___ami de Léo est sympa.","De vriend van Léo is sympathiek."],["les amis","de vrienden","___ amis jouent au foot.","De vrienden spelen voetbal."]],"direct":true},
+      {"t":"être (meervoud)","nl":"zijn (wij, jullie, zij)","zin":"Nous sommes belges.","zinNl":"Wij zijn Belgen.","soort":"werkwoord","vervoeging":[["nous sommes","wij zijn","Nous ___ à l'école.","Wij zijn op school."],["vous êtes","jullie zijn","Vous ___ en classe.","Jullie zijn in de klas."],["ils sont","zij zijn","Ils ___ petits.","Zij zijn klein."],["elles sont","zij zijn (meisjes)","Elles ___ petites.","Zij zijn klein."]],"direct":true},
+      {"t":"et","nl":"en","zin":"Je suis grand et fort.","zinNl":"Ik ben groot en sterk."},
+      {"t":"aussi","nl":"ook","zin":"J'aime aussi la musique.","zinNl":"Ik hou ook van muziek."},
+      {"t":"avec","nl":"met","zin":"Tu joues avec moi ?","zinNl":"Speel jij met mij?"},
+      {"t":"beaucoup","nl":"veel","zin":"J'aime beaucoup le sport.","zinNl":"Ik hou veel van sport."}
+    ]},
+    {"id":"m4-1","deel":"5-4","naam":"De familie","kaarten":[
+      {"t":"une famille","nl":"een familie, een gezin","zin":"Voici ma famille.","zinNl":"Dit is mijn familie.","g":"v"},
+      {"t":"un père","nl":"een vader","zin":"Mon père est grand.","zinNl":"Mijn vader is groot.","g":"m"},
+      {"t":"une mère","nl":"een moeder","zin":"Ma mère est gentille.","zinNl":"Mijn moeder is lief.","g":"v"},
+      {"t":"un papa","nl":"een papa","zin":"Mon papa aime le foot.","zinNl":"Mijn papa houdt van voetbal.","g":"m"},
+      {"t":"une maman","nl":"een mama","zin":"Ma maman chante bien.","zinNl":"Mijn mama zingt goed.","g":"v"},
+      {"t":"une sœur","nl":"een zus","zin":"J'ai une petite sœur.","zinNl":"Ik heb een klein zusje.","g":"v"},
+      {"t":"un fils","nl":"een zoon","zin":"Léo est le fils de Marie.","zinNl":"Léo is de zoon van Marie.","g":"m"},
+      {"t":"des parents","nl":"ouders","zin":"Mes parents sont sympas.","zinNl":"Mijn ouders zijn sympathiek."}
+    ]},
+    {"id":"m4-2","deel":"5-4","naam":"Nog meer familie","kaarten":[
+      {"t":"un grand-père","nl":"een grootvader","zin":"Mon grand-père est gentil.","zinNl":"Mijn grootvader is vriendelijk.","g":"m"},
+      {"t":"une grand-mère","nl":"een grootmoeder","zin":"Ma grand-mère habite à Gand.","zinNl":"Mijn grootmoeder woont in Gent.","g":"v"},
+      {"t":"des grands-parents","nl":"grootouders","zin":"Mes grands-parents sont ici.","zinNl":"Mijn grootouders zijn hier."},
+      {"t":"un oncle","nl":"een oom","zin":"Mon oncle aime la musique.","zinNl":"Mijn oom houdt van muziek.","g":"m"},
+      {"t":"une tante","nl":"een tante","zin":"Ma tante s'appelle Julie.","zinNl":"Mijn tante heet Julie.","g":"v"},
+      {"t":"un bébé","nl":"een baby","zin":"Le bébé est petit.","zinNl":"De baby is klein.","g":"m"},
+      {"t":"un enfant","nl":"een kind","zin":"C'est un enfant de dix ans.","zinNl":"Het is een kind van tien jaar.","g":"m","meervoud":["des enfants","kinderen"]}
+    ]},
+    {"id":"m4-3","deel":"5-4","naam":"Mijn, jouw, zijn","kaarten":[
+      {"t":"mon / ma / mes","nl":"mijn","zin":"Voici mon père et ma mère.","zinNl":"Dit zijn mijn vader en mijn moeder.","soort":"regel","vervoeging":[["mon père","mijn vader","___ père est grand.","Mijn vader is groot."],["ma mère","mijn moeder","___ mère est ici.","Mijn moeder is hier."],["mes parents","mijn ouders","___ parents sont gentils.","Mijn ouders zijn lief."]],"direct":true},
+      {"t":"ton / ta / tes","nl":"jouw","zin":"C'est ton frère ?","zinNl":"Is dat jouw broer?","soort":"regel","vervoeging":[["ton frère","jouw broer","___ frère est sympa.","Jouw broer is sympathiek."],["ta sœur","jouw zus","___ sœur est petite.","Jouw zus is klein."],["tes amis","jouw vrienden","___ amis sont ici.","Jouw vrienden zijn hier."]]},
+      {"t":"son / sa / ses","nl":"zijn, haar (van wie?)","zin":"Louis joue avec son chien.","zinNl":"Louis speelt met zijn hond.","soort":"regel","vervoeging":[["son oncle","zijn of haar oom","___ oncle est grand.","Zijn oom is groot."],["sa tante","zijn of haar tante","___ tante est gentille.","Haar tante is lief."],["ses livres","zijn of haar boeken","___ livres sont ici.","Zijn boeken zijn hier."]]}
+    ]},
+    {"id":"m4-4","deel":"5-4","naam":"De maanden","kaarten":[
+      {"t":"un mois","nl":"een maand","zin":"Mars est un mois.","zinNl":"Maart is een maand.","g":"m"},
+      {"t":"janvier","nl":"januari","zin":"Mon anniversaire est en janvier.","zinNl":"Mijn verjaardag is in januari."},
+      {"t":"février","nl":"februari","zin":"Nous sommes en février.","zinNl":"Het is februari."},
+      {"t":"mars","nl":"maart","zin":"La fête est en mars.","zinNl":"Het feest is in maart."},
+      {"t":"avril","nl":"april","zin":"Son anniversaire est en avril.","zinNl":"Zijn verjaardag is in april."},
+      {"t":"mai","nl":"mei","zin":"Nous sommes en mai.","zinNl":"Het is mei."},
+      {"t":"juin","nl":"juni","zin":"La fête est en juin.","zinNl":"Het feest is in juni."}
+    ]},
+    {"id":"m4-5","deel":"5-4","naam":"Nog zes maanden","kaarten":[
+      {"t":"juillet","nl":"juli","zin":"Juillet est un mois d'été.","zinNl":"Juli is een zomermaand."},
+      {"t":"aout","nl":"augustus","zin":"Mon anniversaire est en aout.","zinNl":"Mijn verjaardag is in augustus."},
+      {"t":"septembre","nl":"september","zin":"L'école commence en septembre.","zinNl":"De school begint in september."},
+      {"t":"octobre","nl":"oktober","zin":"Nous sommes en octobre.","zinNl":"Het is oktober."},
+      {"t":"novembre","nl":"november","zin":"Son anniversaire est en novembre.","zinNl":"Haar verjaardag is in november."},
+      {"t":"décembre","nl":"december","zin":"Noël est en décembre.","zinNl":"Kerstmis is in december."}
+    ]},
+    {"id":"m4-6","deel":"5-4","naam":"Verjaardag","kaarten":[
+      {"t":"un anniversaire","nl":"een verjaardag","zin":"C'est mon anniversaire.","zinNl":"Het is mijn verjaardag.","g":"m"},
+      {"t":"Bon anniversaire !","nl":"Gelukkige verjaardag!","zin":"Bon anniversaire, Nora !","zinNl":"Gelukkige verjaardag, Nora!"},
+      {"t":"une année","nl":"een jaar (van januari tot december)","zin":"Une année a douze mois.","zinNl":"Een jaar heeft twaalf maanden.","g":"v"},
+      {"t":"une fête","nl":"een feest","zin":"C'est une fête pour Léo.","zinNl":"Het is een feest voor Léo.","g":"v"},
+      {"t":"un cadeau","nl":"een cadeau","zin":"J'ai un cadeau pour toi.","zinNl":"Ik heb een cadeau voor jou.","g":"m","meervoud":["des cadeaux","cadeaus"]},
+      {"t":"donner","nl":"geven","zin":"Je donne un cadeau à Emma.","zinNl":"Ik geef een cadeau aan Emma.","soort":"werkwoord","vervoeging":[["je donne","ik geef"],["tu donnes","jij geeft"],["nous donnons","wij geven"]]},
+      {"t":"aider","nl":"helpen","zin":"J'aide ma mère.","zinNl":"Ik help mijn moeder.","soort":"werkwoord","vervoeging":[["j'aide","ik help"],["tu aides","jij helpt"],["nous aidons","wij helpen"]]},
+      {"t":"quand","nl":"wanneer","zin":"C'est quand, ton anniversaire ?","zinNl":"Wanneer is jouw verjaardag?"}
+    ]},
+    {"id":"m5-1","deel":"5-5","naam":"Fruit","kaarten":[
+      {"t":"un fruit","nl":"een stuk fruit","zin":"La pomme est un fruit.","zinNl":"De appel is een vrucht.","g":"m","meervoud":["des fruits","stukken fruit"]},
+      {"t":"une pomme","nl":"een appel","zin":"Je mange une pomme.","zinNl":"Ik eet een appel.","g":"v","meervoud":["des pommes","appels"]},
+      {"t":"une banane","nl":"een banaan","zin":"Une banane est jaune.","zinNl":"Een banaan is geel.","g":"v","meervoud":["des bananes","bananen"]},
+      {"t":"une poire","nl":"een peer","zin":"Tu aimes les poires ?","zinNl":"Hou jij van peren?","g":"v"},
+      {"t":"une fraise","nl":"een aardbei","zin":"La fraise est rouge.","zinNl":"De aardbei is rood.","g":"v","meervoud":["des fraises","aardbeien"]},
+      {"t":"une orange","nl":"een sinaasappel","zin":"J'achète une orange.","zinNl":"Ik koop een sinaasappel.","g":"v"},
+      {"t":"un kiwi","nl":"een kiwi","zin":"Un kiwi est petit.","zinNl":"Een kiwi is klein.","g":"m"}
+    ]},
+    {"id":"m5-2","deel":"5-5","naam":"Groenten","kaarten":[
+      {"t":"un légume","nl":"een groente","zin":"La carotte est un légume.","zinNl":"De wortel is een groente.","g":"m","meervoud":["des légumes","groenten"]},
+      {"t":"une pomme de terre","nl":"een aardappel","zin":"J'ai trois pommes de terre.","zinNl":"Ik heb drie aardappelen.","g":"v"},
+      {"t":"une carotte","nl":"een wortel","zin":"Le lapin mange une carotte.","zinNl":"Het konijn eet een wortel.","g":"v"},
+      {"t":"une tomate","nl":"een tomaat","zin":"La tomate est rouge.","zinNl":"De tomaat is rood.","g":"v"},
+      {"t":"une salade","nl":"een sla","zin":"Je prépare une salade.","zinNl":"Ik maak een salade klaar.","g":"v"},
+      {"t":"un champignon","nl":"een paddenstoel","zin":"C'est un petit champignon.","zinNl":"Het is een kleine paddenstoel.","g":"m"}
+    ]},
+    {"id":"m5-3","deel":"5-5","naam":"Eten","kaarten":[
+      {"t":"un pain","nl":"een brood","zin":"J'achète un pain.","zinNl":"Ik koop een brood.","g":"m"},
+      {"t":"le fromage","nl":"de kaas","zin":"J'aime le fromage.","zinNl":"Ik hou van kaas.","g":"m"},
+      {"t":"le beurre","nl":"de boter","zin":"Le beurre est jaune.","zinNl":"De boter is geel.","g":"m"},
+      {"t":"un œuf","nl":"een ei","zin":"J'ai un œuf.","zinNl":"Ik heb een ei.","g":"m","meervoud":["des œufs","eieren"]},
+      {"t":"la viande","nl":"het vlees","zin":"Il aime la viande.","zinNl":"Hij houdt van vlees.","g":"v"},
+      {"t":"le jambon","nl":"de ham","zin":"Je mange du jambon.","zinNl":"Ik eet ham.","g":"m"},
+      {"t":"le sucre","nl":"de suiker","zin":"Le sucre est blanc.","zinNl":"De suiker is wit.","g":"m"},
+      {"t":"le chocolat","nl":"de chocolade","zin":"J'aime le chocolat.","zinNl":"Ik hou van chocolade.","g":"m"},
+      {"t":"la confiture","nl":"de confituur, de jam","zin":"Elle aime la confiture.","zinNl":"Zij houdt van confituur.","g":"v"}
+    ]},
+    {"id":"m5-4","deel":"5-5","naam":"Kopen en koken","kaarten":[
+      {"t":"acheter","nl":"kopen","zin":"J'achète des fraises.","zinNl":"Ik koop aardbeien.","soort":"werkwoord","vervoeging":[["j'achète","ik koop","J'___ un pain.","Ik koop een brood."],["tu achètes","jij koopt","Tu ___ une pomme.","Jij koopt een appel."],["il achète","hij koopt","Il ___ des fraises.","Hij koopt aardbeien."],["nous achetons","wij kopen","Nous ___ des œufs.","Wij kopen eieren."],["vous achetez","jullie kopen","Vous ___ des fruits.","Jullie kopen fruit."],["elles achètent","zij kopen (meisjes)","Elles ___ une salade.","Zij kopen een sla."]]},
+      {"t":"manger","nl":"eten","zin":"Je mange une pomme.","zinNl":"Ik eet een appel.","soort":"werkwoord","vervoeging":[["je mange","ik eet","Je ___ une banane.","Ik eet een banaan."],["tu manges","jij eet","Tu ___ une poire.","Jij eet een peer."],["nous mangeons","wij eten","Nous ___ à midi.","Wij eten om twaalf uur."]]},
+      {"t":"payer","nl":"betalen","zin":"Je paie le pain.","zinNl":"Ik betaal het brood.","soort":"werkwoord","vervoeging":[["je paie","ik betaal","Je ___ les pommes.","Ik betaal de appels."],["tu paies","jij betaalt","Tu ___ le pain.","Jij betaalt het brood."],["nous payons","wij betalen","Nous ___ les fruits.","Wij betalen het fruit."]]},
+      {"t":"ajouter","nl":"toevoegen","zin":"J'ajoute le sucre.","zinNl":"Ik voeg de suiker toe.","soort":"werkwoord","vervoeging":[["j'ajoute","ik voeg toe"],["tu ajoutes","jij voegt toe"],["nous ajoutons","wij voegen toe"]]},
+      {"t":"peler","nl":"schillen","zin":"Je pèle la pomme.","zinNl":"Ik schil de appel.","soort":"werkwoord","vervoeging":[["je pèle","ik schil","Je ___ une carotte.","Ik schil een wortel."],["tu pèles","jij schilt","Tu ___ une orange.","Jij schilt een sinaasappel."],["nous pelons","wij schillen","Nous ___ les pommes.","Wij schillen de appels."]]},
+      {"t":"peser","nl":"wegen","zin":"Je pèse les pommes.","zinNl":"Ik weeg de appels.","soort":"werkwoord","vervoeging":[["je pèse","ik weeg","Je ___ les fruits.","Ik weeg het fruit."],["tu pèses","jij weegt","Tu ___ les tomates.","Jij weegt de tomaten."],["nous pesons","wij wegen","Nous ___ les carottes.","Wij wegen de wortels."]]},
+      {"t":"préparer","nl":"klaarmaken, voorbereiden","zin":"Papa prépare la soupe.","zinNl":"Papa maakt de soep klaar.","soort":"werkwoord"}
+    ]},
+    {"id":"m5-5","deel":"5-5","naam":"In de winkel","kaarten":[
+      {"t":"un magasin","nl":"een winkel","zin":"Le magasin est ouvert.","zinNl":"De winkel is open.","g":"m"},
+      {"t":"un marché","nl":"een markt","zin":"J'achète des fruits au marché.","zinNl":"Ik koop fruit op de markt.","g":"m"},
+      {"t":"un euro","nl":"een euro","zin":"Le pain coute deux euros.","zinNl":"Het brood kost twee euro.","g":"m"},
+      {"t":"un kilo","nl":"een kilo","zin":"Un kilo de pommes, s'il vous plait.","zinNl":"Een kilo appels, alstublieft.","g":"m"},
+      {"t":"combien","nl":"hoeveel","zin":"Ça fait combien ?","zinNl":"Hoeveel kost dat samen?"},
+      {"t":"je voudrais","nl":"ik zou graag … willen","zin":"Je voudrais un kilo de tomates.","zinNl":"Ik zou graag een kilo tomaten willen."},
+      {"t":"s'il vous plait","nl":"alstublieft (bij een vraag)","zin":"Un pain, s'il vous plait.","zinNl":"Een brood, alstublieft."},
+      {"t":"des","nl":"meer dan één (un, une, …)","zin":"J'ai des pommes et des poires.","zinNl":"Ik heb appels en peren."}
+    ]},
+    {"id":"m5-6","deel":"5-5","naam":"Een beetje van iets","kaarten":[
+      {"t":"du / de la / de l'","nl":"wat (een beetje van iets)","zin":"Je mange du pain.","zinNl":"Ik eet brood.","soort":"regel","vervoeging":[["du pain","wat brood","Je mange ___ pain.","Ik eet brood."],["de la confiture","wat confituur","Tu veux ___ confiture ?","Wil je confituur?"],["de l'eau","wat water","Je voudrais ___eau.","Ik zou graag water willen."]],"direct":true},
+      {"t":"ne … pas","nl":"niet, geen","zin":"Je n'aime pas le fromage.","zinNl":"Ik hou niet van kaas."},
+      {"t":"Je n'aime pas ça.","nl":"Dat lust ik niet.","zin":"Non merci, je n'aime pas ça.","zinNl":"Nee bedankt, dat lust ik niet."},
+      {"t":"Ce n'est pas bon.","nl":"Het is niet lekker.","zin":"Beurk, ce n'est pas bon !","zinNl":"Bah, het is niet lekker!"},
+      {"t":"C'est bon !","nl":"Het is lekker!","zin":"Merci papa, c'est bon !","zinNl":"Bedankt papa, het is lekker!"}
+    ]},
+    {"id":"m6-1","deel":"5-6","naam":"Huisdieren en boerderij","kaarten":[
+      {"t":"un animal","nl":"een dier","zin":"Le chat est un animal.","zinNl":"De kat is een dier.","g":"m","meervoud":["des animaux","dieren"]},
+      {"t":"un chat","nl":"een kat","zin":"J'ai un chat noir.","zinNl":"Ik heb een zwarte kat.","g":"m","meervoud":["des chats","katten"]},
+      {"t":"un chien","nl":"een hond","zin":"Mon chien s'appelle Max.","zinNl":"Mijn hond heet Max.","g":"m","meervoud":["des chiens","honden"]},
+      {"t":"un lapin","nl":"een konijn","zin":"Le lapin est petit.","zinNl":"Het konijn is klein.","g":"m","meervoud":["des lapins","konijnen"]},
+      {"t":"un cheval","nl":"een paard","zin":"Le cheval est grand.","zinNl":"Het paard is groot.","g":"m","meervoud":["des chevaux","paarden"]},
+      {"t":"un âne","nl":"een ezel","zin":"L'âne est gris.","zinNl":"De ezel is grijs.","g":"m"},
+      {"t":"une vache","nl":"een koe","zin":"La vache mange.","zinNl":"De koe eet.","g":"v","meervoud":["des vaches","koeien"]},
+      {"t":"un cochon","nl":"een varken","zin":"Le cochon est rose.","zinNl":"Het varken is roze.","g":"m"}
+    ]},
+    {"id":"m6-2","deel":"5-6","naam":"Nog meer dieren","kaarten":[
+      {"t":"une poule","nl":"een kip","zin":"La poule a un œuf.","zinNl":"De kip heeft een ei.","g":"v"},
+      {"t":"un coq","nl":"een haan","zin":"Le coq chante le matin.","zinNl":"De haan kraait 's ochtends.","g":"m"},
+      {"t":"un oiseau","nl":"een vogel","zin":"L'oiseau chante.","zinNl":"De vogel zingt.","g":"m","meervoud":["des oiseaux","vogels"]},
+      {"t":"un poisson","nl":"een vis","zin":"J'ai un poisson rouge.","zinNl":"Ik heb een goudvis.","g":"m"},
+      {"t":"un arbre","nl":"een boom","zin":"L'oiseau est dans l'arbre.","zinNl":"De vogel zit in de boom.","g":"m","meervoud":["des arbres","bomen"]},
+      {"t":"une fleur","nl":"een bloem","zin":"C'est une fleur rouge.","zinNl":"Het is een rode bloem.","g":"v"}
+    ]},
+    {"id":"m6-3","deel":"5-6","naam":"Kleuren","kaarten":[
+      {"t":"rouge","nl":"rood","zin":"Le stylo est rouge.","zinNl":"De pen is rood.","soort":"adjectief","v":"rouge","ding":true},
+      {"t":"bleu","nl":"blauw","zin":"Le livre est bleu.","zinNl":"Het boek is blauw.","soort":"adjectief","v":"bleue","ding":true},
+      {"t":"vert","nl":"groen","zin":"L'arbre est vert.","zinNl":"De boom is groen.","soort":"adjectief","v":"verte","ding":true},
+      {"t":"jaune","nl":"geel","zin":"Le crayon est jaune.","zinNl":"Het potlood is geel.","soort":"adjectief","v":"jaune","ding":true},
+      {"t":"noir","nl":"zwart","zin":"Le chat est noir.","zinNl":"De kat is zwart.","soort":"adjectief","v":"noire","ding":true},
+      {"t":"blanc","nl":"wit","zin":"Le lapin est blanc.","zinNl":"Het konijn is wit.","soort":"adjectief","v":"blanche","ding":true},
+      {"t":"brun","nl":"bruin","zin":"Le cheval est brun.","zinNl":"Het paard is bruin.","soort":"adjectief","v":"brune","ding":true},
+      {"t":"gris","nl":"grijs","zin":"L'âne est gris.","zinNl":"De ezel is grijs.","soort":"adjectief","v":"grise","ding":true},
+      {"t":"orange","nl":"oranje","zin":"Le chat est orange.","zinNl":"De kat is oranje.","soort":"adjectief","v":"orange","ding":true},
+      {"t":"rose","nl":"roze","zin":"Le cochon est rose.","zinNl":"Het varken is roze.","soort":"adjectief","v":"rose","ding":true}
+    ]},
+    {"id":"m6-4","deel":"5-6","naam":"Waar is het?","kaarten":[
+      {"t":"où","nl":"waar","zin":"Où est le chat ?","zinNl":"Waar is de kat?"},
+      {"t":"dans","nl":"in","zin":"Le chien est dans la maison.","zinNl":"De hond is in het huis."},
+      {"t":"sur","nl":"op","zin":"Le chat est sur la table.","zinNl":"De kat zit op de tafel."},
+      {"t":"devant","nl":"voor (waar?)","zin":"Le chien est devant la porte.","zinNl":"De hond zit voor de deur."},
+      {"t":"derrière","nl":"achter","zin":"Le lapin est derrière l'arbre.","zinNl":"Het konijn zit achter de boom."},
+      {"t":"entre","nl":"tussen","zin":"L'âne est entre les vaches.","zinNl":"De ezel staat tussen de koeien."},
+      {"t":"il y a","nl":"er is, er zijn","zin":"Il y a un chat ici.","zinNl":"Er is hier een kat."},
+      {"t":"là","nl":"daar","zin":"Le chien est là.","zinNl":"De hond is daar."}
+    ]},
+    {"id":"m6-5","deel":"5-6","naam":"Op bezoek","kaarten":[
+      {"t":"arriver","nl":"aankomen","zin":"Nous arrivons à la ferme.","zinNl":"Wij komen aan op de boerderij.","soort":"werkwoord","vervoeging":[["j'arrive","ik kom aan"],["tu arrives","jij komt aan"],["nous arrivons","wij komen aan"]]},
+      {"t":"une ferme","nl":"een boerderij","zin":"Il y a des vaches à la ferme.","zinNl":"Er zijn koeien op de boerderij.","g":"v"},
+      {"t":"une adresse","nl":"een adres","zin":"Quelle est ton adresse ?","zinNl":"Wat is jouw adres?","g":"v"},
+      {"t":"une rue","nl":"een straat","zin":"J'habite dans cette rue.","zinNl":"Ik woon in deze straat.","g":"v"},
+      {"t":"un numéro","nl":"een nummer","zin":"J'habite au numéro cinq.","zinNl":"Ik woon op nummer vijf.","g":"m"},
+      {"t":"chercher","nl":"zoeken","zin":"Je cherche mon chien.","zinNl":"Ik zoek mijn hond.","soort":"werkwoord","vervoeging":[["je cherche","ik zoek"],["tu cherches","jij zoekt"],["nous cherchons","wij zoeken"]]},
+      {"t":"trouver","nl":"vinden","zin":"Je trouve le lapin.","zinNl":"Ik vind het konijn.","soort":"werkwoord","vervoeging":[["je trouve","ik vind"],["tu trouves","jij vindt"],["nous trouvons","wij vinden"]]}
+    ]},
+    {"id":"m6-6","deel":"5-6","naam":"Deze en die","kaarten":[
+      {"t":"ce / cet / cette / ces","nl":"deze, dit, die, dat","zin":"Ce chat est noir.","zinNl":"Deze kat is zwart.","soort":"regel","vervoeging":[["ce chien","deze hond","___ chien est grand.","Deze hond is groot."],["cet oiseau","deze vogel","___ oiseau est bleu.","Deze vogel is blauw."],["cette vache","deze koe","___ vache est brune.","Deze koe is bruin."],["ces animaux","deze dieren","___ animaux sont petits.","Deze dieren zijn klein."]],"direct":true}
+    ]},
+    {"id":"m7-1","deel":"5-7","naam":"De dagen","kaarten":[
+      {"t":"lundi","nl":"maandag","zin":"Lundi, je suis à l'école.","zinNl":"Maandag ben ik op school."},
+      {"t":"mardi","nl":"dinsdag","zin":"Mardi, je joue au foot.","zinNl":"Dinsdag speel ik voetbal."},
+      {"t":"mercredi","nl":"woensdag","zin":"Mercredi, je joue avec Léo.","zinNl":"Woensdag speel ik met Léo."},
+      {"t":"jeudi","nl":"donderdag","zin":"Jeudi, j'ai gym.","zinNl":"Donderdag heb ik turnen."},
+      {"t":"vendredi","nl":"vrijdag","zin":"Vendredi, je regarde un film.","zinNl":"Vrijdag kijk ik naar een film."},
+      {"t":"samedi","nl":"zaterdag","zin":"Samedi, je joue au tennis.","zinNl":"Zaterdag speel ik tennis."},
+      {"t":"dimanche","nl":"zondag","zin":"Dimanche, je suis à la maison.","zinNl":"Zondag ben ik thuis."},
+      {"t":"une semaine","nl":"een week","zin":"Une semaine a sept jours.","zinNl":"Een week heeft zeven dagen.","g":"v"},
+      {"t":"un weekend","nl":"een weekend","zin":"J'aime le weekend.","zinNl":"Ik hou van het weekend.","g":"m"}
+    ]},
+    {"id":"m7-2","deel":"5-7","naam":"Mijn dag","kaarten":[
+      {"t":"le matin","nl":"'s ochtends","zin":"Le matin, je mange une tartine.","zinNl":"'s Ochtends eet ik een boterham.","g":"m"},
+      {"t":"l'après-midi","nl":"'s namiddags","zin":"Je joue l'après-midi.","zinNl":"Ik speel 's namiddags.","g":"m"},
+      {"t":"le soir","nl":"'s avonds","zin":"Le soir, je regarde la télé.","zinNl":"'s Avonds kijk ik tv.","g":"m"},
+      {"t":"la nuit","nl":"'s nachts","zin":"La nuit, je dors.","zinNl":"'s Nachts slaap ik.","g":"v"},
+      {"t":"midi","nl":"middag (12 uur)","zin":"Il est midi.","zinNl":"Het is middag."},
+      {"t":"une heure","nl":"een uur","zin":"Il est une heure.","zinNl":"Het is één uur.","g":"v"},
+      {"t":"Quelle heure est-il ?","nl":"Hoe laat is het?","zin":"Pardon, quelle heure est-il ?","zinNl":"Sorry, hoe laat is het?"},
+      {"t":"une minute","nl":"een minuut","zin":"Une minute, s'il vous plait !","zinNl":"Eén minuutje, alstublieft!","g":"v"}
+    ]},
+    {"id":"m7-3","deel":"5-7","naam":"Wat doe je elke dag?","kaarten":[
+      {"t":"faire","nl":"doen, maken","zin":"Je fais mes devoirs.","zinNl":"Ik maak mijn huiswerk.","soort":"werkwoord","vervoeging":[["je fais","ik doe","Je ___ du sport.","Ik doe aan sport."],["tu fais","jij doet","Tu ___ un exercice.","Jij maakt een oefening."],["il fait","hij doet","Il ___ du vélo.","Hij fietst."],["nous faisons","wij doen","Nous ___ du sport.","Wij doen aan sport."],["vous faites","jullie doen","Vous ___ un jeu.","Jullie doen een spel."],["elles font","zij doen (meisjes)","Elles ___ du tennis.","Zij tennissen."]]},
+      {"t":"se lever","nl":"opstaan","zin":"Je me lève à sept heures.","zinNl":"Ik sta op om zeven uur.","soort":"werkwoord"},
+      {"t":"se laver","nl":"zich wassen","zin":"Je me lave le matin.","zinNl":"Ik was mij 's ochtends.","soort":"werkwoord"},
+      {"t":"dormir","nl":"slapen","zin":"Le bébé dort.","zinNl":"De baby slaapt.","soort":"werkwoord"},
+      {"t":"travailler","nl":"werken","zin":"Ma mère travaille à Gand.","zinNl":"Mijn moeder werkt in Gent.","soort":"werkwoord","vervoeging":[["je travaille","ik werk"],["tu travailles","jij werkt"],["nous travaillons","wij werken"]]},
+      {"t":"rentrer","nl":"naar huis gaan","zin":"Je rentre à quatre heures.","zinNl":"Ik ga om vier uur naar huis.","soort":"werkwoord"},
+      {"t":"commencer","nl":"beginnen","zin":"La leçon commence.","zinNl":"De les begint.","soort":"werkwoord"}
+    ]},
+    {"id":"m7-4","deel":"5-7","naam":"Hoe vaak?","kaarten":[
+      {"t":"toujours","nl":"altijd","zin":"Il est toujours gentil.","zinNl":"Hij is altijd lief."},
+      {"t":"souvent","nl":"dikwijls, vaak","zin":"Je joue souvent au foot.","zinNl":"Ik speel vaak voetbal."},
+      {"t":"parfois","nl":"soms","zin":"Parfois, je danse.","zinNl":"Soms dans ik."},
+      {"t":"ne … jamais","nl":"nooit","zin":"Je ne joue jamais au tennis.","zinNl":"Ik speel nooit tennis."},
+      {"t":"aujourd'hui","nl":"vandaag","zin":"Aujourd'hui, c'est lundi.","zinNl":"Vandaag is het maandag."},
+      {"t":"demain","nl":"morgen","zin":"Demain, c'est mardi.","zinNl":"Morgen is het dinsdag."},
+      {"t":"hier","nl":"gisteren","zin":"Hier, c'était dimanche.","zinNl":"Gisteren was het zondag."},
+      {"t":"maintenant","nl":"nu","zin":"Je mange maintenant.","zinNl":"Ik eet nu."}
+    ]},
+    {"id":"m8-1","deel":"5-8","naam":"Gevoelens","kaarten":[
+      {"t":"content","nl":"blij","zin":"Je suis content.","zinNl":"Ik ben blij.","soort":"adjectief","v":"contente"},
+      {"t":"triste","nl":"droevig","zin":"Léo est triste.","zinNl":"Léo is droevig.","soort":"adjectief","v":"triste"},
+      {"t":"amoureux","nl":"verliefd","zin":"Roméo est amoureux.","zinNl":"Roméo is verliefd.","soort":"adjectief","v":"amoureuse"},
+      {"t":"heureux","nl":"gelukkig","zin":"Mon père est heureux.","zinNl":"Mijn vader is gelukkig.","soort":"adjectief","v":"heureuse"},
+      {"t":"malheureux","nl":"ongelukkig","zin":"Le garçon est malheureux.","zinNl":"De jongen is ongelukkig.","soort":"adjectief","v":"malheureuse"},
+      {"t":"méchant","nl":"stout, gemeen","zin":"Le chien est méchant.","zinNl":"De hond is gemeen.","soort":"adjectief","v":"méchante"},
+      {"t":"la peur","nl":"de angst, de schrik","zin":"J'ai peur du chien.","zinNl":"Ik ben bang van de hond.","g":"v"},
+      {"t":"avoir peur","nl":"bang zijn","zin":"Tu as peur ?","zinNl":"Ben je bang?","soort":"werkwoord"}
+    ]},
+    {"id":"m8-2","deel":"5-8","naam":"Hoe is het?","kaarten":[
+      {"t":"beau","nl":"mooi","zin":"Le cheval est beau.","zinNl":"Het paard is mooi.","soort":"adjectief","v":"belle"},
+      {"t":"joli","nl":"mooi, lieflijk","zin":"Le village est joli.","zinNl":"Het dorp is mooi.","soort":"adjectief","v":"jolie"},
+      {"t":"bon","nl":"goed, lekker","zin":"Le chocolat est bon.","zinNl":"De chocolade is lekker.","soort":"adjectief","v":"bonne","ding":true},
+      {"t":"mauvais","nl":"slecht, niet goed","zin":"Le film est mauvais.","zinNl":"De film is slecht.","soort":"adjectief","v":"mauvaise","ding":true},
+      {"t":"facile","nl":"makkelijk","zin":"C'est facile !","zinNl":"Het is makkelijk!","soort":"adjectief","v":"facile","ding":true},
+      {"t":"difficile","nl":"moeilijk","zin":"L'exercice est difficile.","zinNl":"De oefening is moeilijk.","soort":"adjectief","v":"difficile","ding":true},
+      {"t":"chouette","nl":"tof","zin":"C'est un chouette jeu.","zinNl":"Het is een tof spel.","soort":"adjectief","v":"chouette","ding":true},
+      {"t":"très","nl":"heel, zeer","zin":"Il est très grand.","zinNl":"Hij is heel groot."}
+    ]},
+    {"id":"m8-3","deel":"5-8","naam":"Verhaal en vragen","kaarten":[
+      {"t":"une histoire","nl":"een verhaal","zin":"J'aime cette histoire.","zinNl":"Ik hou van dit verhaal.","g":"v"},
+      {"t":"raconter","nl":"vertellen","zin":"Papa raconte une histoire.","zinNl":"Papa vertelt een verhaal.","soort":"werkwoord","vervoeging":[["je raconte","ik vertel"],["tu racontes","jij vertelt"],["nous racontons","wij vertellen"]]},
+      {"t":"qui","nl":"wie","zin":"Qui est là ?","zinNl":"Wie is daar?"},
+      {"t":"quoi","nl":"wat","zin":"Tu manges quoi ?","zinNl":"Wat eet jij?"},
+      {"t":"pourquoi","nl":"waarom","zin":"Pourquoi es-tu triste ?","zinNl":"Waarom ben je droevig?"},
+      {"t":"parce que","nl":"omdat","zin":"Je ris parce que c'est drôle.","zinNl":"Ik lach omdat het grappig is."},
+      {"t":"comment","nl":"hoe","zin":"Comment va ta mère ?","zinNl":"Hoe gaat het met je moeder?"},
+      {"t":"mais","nl":"maar","zin":"Il est petit, mais fort.","zinNl":"Hij is klein, maar sterk."}
+    ]},
+    {"id":"n1-1","deel":"6-1","naam":"Talen en lessen","kaarten":[
+      {"t":"l'anglais","nl":"het Engels","zin":"J'apprends l'anglais.","zinNl":"Ik leer Engels.","g":"m"},
+      {"t":"parler","nl":"spreken","zin":"Je parle français.","zinNl":"Ik spreek Frans.","soort":"werkwoord","vervoeging":[["je parle","ik spreek"],["tu parles","jij spreekt"],["nous parlons","wij spreken"]]},
+      {"t":"apprendre","nl":"leren","zin":"J'aime apprendre le français.","zinNl":"Ik leer graag Frans.","soort":"werkwoord"},
+      {"t":"une leçon","nl":"een les","zin":"La leçon commence à neuf heures.","zinNl":"De les begint om negen uur.","g":"v"},
+      {"t":"un exercice","nl":"een oefening","zin":"C'est un exercice facile.","zinNl":"Het is een makkelijke oefening.","g":"m"},
+      {"t":"un devoir","nl":"een huistaak","zin":"J'ai un devoir de français.","zinNl":"Ik heb een huistaak Frans.","g":"m"},
+      {"t":"une question","nl":"een vraag","zin":"J'ai une question.","zinNl":"Ik heb een vraag.","g":"v"},
+      {"t":"une réponse","nl":"een antwoord","zin":"C'est une bonne réponse.","zinNl":"Het is een goed antwoord.","g":"v"},
+      {"t":"une faute","nl":"een fout","zin":"Il y a une faute ici.","zinNl":"Er staat hier een fout.","g":"v"}
+    ]},
+    {"id":"n1-2","deel":"6-1","naam":"Lezen en schrijven","kaarten":[
+      {"t":"lire","nl":"lezen","zin":"J'aime lire le soir.","zinNl":"Ik lees graag 's avonds.","soort":"werkwoord"},
+      {"t":"écrire","nl":"schrijven","zin":"J'aime écrire une histoire.","zinNl":"Ik schrijf graag een verhaal.","soort":"werkwoord"},
+      {"t":"comprendre","nl":"begrijpen","zin":"Je veux comprendre le texte.","zinNl":"Ik wil de tekst begrijpen.","soort":"werkwoord"},
+      {"t":"une phrase","nl":"een zin","zin":"C'est une phrase courte.","zinNl":"Het is een korte zin.","g":"v"},
+      {"t":"un texte","nl":"een tekst","zin":"Je lis un texte.","zinNl":"Ik lees een tekst.","g":"m"},
+      {"t":"un ordinateur","nl":"een computer","zin":"L'ordinateur est sur le bureau.","zinNl":"De computer staat op het bureau.","g":"m"},
+      {"t":"un directeur","nl":"een directeur","zin":"Le directeur est gentil.","zinNl":"De directeur is vriendelijk.","g":"m"},
+      {"t":"une directrice","nl":"een directrice","zin":"La directrice parle anglais.","zinNl":"De directrice spreekt Engels.","g":"v"},
+      {"t":"Je ne sais pas.","nl":"Ik weet het niet.","zin":"Pardon, je ne sais pas.","zinNl":"Sorry, ik weet het niet."}
+    ]},
+    {"id":"n1-3","deel":"6-1","naam":"Grote getallen","kaarten":[
+      {"t":"quarante","nl":"veertig","zin":"Mon père a quarante ans.","zinNl":"Mijn vader is veertig jaar."},
+      {"t":"cinquante","nl":"vijftig","zin":"J'ai cinquante points.","zinNl":"Ik heb vijftig punten."},
+      {"t":"soixante","nl":"zestig","zin":"Une heure a soixante minutes.","zinNl":"Een uur heeft zestig minuten."},
+      {"t":"septante","nl":"zeventig","zin":"Il a septante ans.","zinNl":"Hij is zeventig jaar."},
+      {"t":"quatre-vingts","nl":"tachtig","zin":"J'ai quatre-vingts points.","zinNl":"Ik heb tachtig punten."},
+      {"t":"nonante","nl":"negentig","zin":"Elle a nonante ans.","zinNl":"Zij is negentig jaar."},
+      {"t":"cent","nl":"honderd","zin":"J'ai cent points.","zinNl":"Ik heb honderd punten."},
+      {"t":"mille","nl":"duizend","zin":"J'ai mille points.","zinNl":"Ik heb duizend punten."}
+    ]},
+    {"id":"n2-1","deel":"6-2","naam":"Kleren","kaarten":[
+      {"t":"un vêtement","nl":"een kledingstuk","zin":"Le pull est un vêtement.","zinNl":"De trui is een kledingstuk.","g":"m","meervoud":["des vêtements","kleren"]},
+      {"t":"un pantalon","nl":"een broek","zin":"Le pantalon est bleu.","zinNl":"De broek is blauw.","g":"m"},
+      {"t":"un pull","nl":"een trui","zin":"Je porte un pull vert.","zinNl":"Ik draag een groene trui.","g":"m"},
+      {"t":"un T-shirt","nl":"een T-shirt","zin":"Il porte un T-shirt blanc.","zinNl":"Hij draagt een wit T-shirt.","g":"m"},
+      {"t":"une chemise","nl":"een hemd","zin":"La chemise est blanche.","zinNl":"Het hemd is wit.","g":"v"},
+      {"t":"une jupe","nl":"een rok","zin":"Elle porte une jupe rouge.","zinNl":"Zij draagt een rode rok.","g":"v"},
+      {"t":"une robe","nl":"een jurk","zin":"La robe est belle.","zinNl":"De jurk is mooi.","g":"v"},
+      {"t":"un jean","nl":"een jeans","zin":"Je mets un jean.","zinNl":"Ik doe een jeans aan.","g":"m"},
+      {"t":"un short","nl":"een short","zin":"Je porte un short en été.","zinNl":"Ik draag een short in de zomer.","g":"m"}
+    ]},
+    {"id":"n2-2","deel":"6-2","naam":"Nog meer kleren","kaarten":[
+      {"t":"une veste","nl":"een vest","zin":"Je mets ma veste.","zinNl":"Ik doe mijn vest aan.","g":"v"},
+      {"t":"un pyjama","nl":"een pyjama","zin":"Mon pyjama est bleu.","zinNl":"Mijn pyjama is blauw.","g":"m"},
+      {"t":"une chaussure","nl":"een schoen","zin":"Où est ma chaussure ?","zinNl":"Waar is mijn schoen?","g":"v","meervoud":["des chaussures","schoenen"]},
+      {"t":"une chaussette","nl":"een sok","zin":"J'ai une chaussette rouge.","zinNl":"Ik heb een rode sok.","g":"v","meervoud":["des chaussettes","sokken"]},
+      {"t":"une basket","nl":"een sportschoen","zin":"C'est ma basket.","zinNl":"Het is mijn sportschoen.","g":"v"},
+      {"t":"une botte","nl":"een laars","zin":"La botte est noire.","zinNl":"De laars is zwart.","g":"v"},
+      {"t":"des lunettes","nl":"een bril","zin":"Suzy porte des lunettes.","zinNl":"Suzy draagt een bril."}
+    ]},
+    {"id":"n2-3","deel":"6-2","naam":"Dragen en aandoen","kaarten":[
+      {"t":"porter","nl":"dragen","zin":"Je porte un jean.","zinNl":"Ik draag een jeans.","soort":"werkwoord","vervoeging":[["je porte","ik draag","Je ___ un pull.","Ik draag een trui."],["tu portes","jij draagt","Tu ___ une robe.","Jij draagt een jurk."],["il porte","hij draagt","Il ___ un short.","Hij draagt een short."],["nous portons","wij dragen","Nous ___ un T-shirt.","Wij dragen een T-shirt."],["vous portez","jullie dragen","Vous ___ des bottes.","Jullie dragen laarzen."],["elles portent","zij dragen (meisjes)","Elles ___ une jupe.","Zij dragen een rok."]]},
+      {"t":"mettre","nl":"aandoen, zetten","zin":"Je mets un pull.","zinNl":"Ik doe een trui aan.","soort":"werkwoord","vervoeging":[["je mets","ik doe aan","Je ___ ma veste.","Ik doe mijn vest aan."],["tu mets","jij doet aan","Tu ___ un pantalon.","Jij doet een broek aan."],["il met","hij doet aan","Il ___ son pyjama.","Hij doet zijn pyjama aan."],["nous mettons","wij doen aan","Nous ___ un pull.","Wij doen een trui aan."],["vous mettez","jullie doen aan","Vous ___ un jean.","Jullie doen een jeans aan."],["elles mettent","zij doen aan (meisjes)","Elles ___ une robe.","Zij doen een jurk aan."]]},
+      {"t":"s'habiller","nl":"zich aankleden","zin":"Je m'habille le matin.","zinNl":"Ik kleed mij 's ochtends aan.","soort":"werkwoord"},
+      {"t":"quel / quelle / quels / quelles","nl":"welk, welke","zin":"Tu mets quel pull ?","zinNl":"Welke trui doe je aan?","soort":"regel","vervoeging":[["quel pull","welke trui","Tu mets ___ pull ?","Welke trui doe je aan?"],["quelle robe","welke jurk","Tu aimes ___ robe ?","Welke jurk vind je mooi?"],["quels livres","welke boeken","Tu lis ___ livres ?","Welke boeken lees je?"],["quelles bottes","welke laarzen","Tu mets ___ bottes ?","Welke laarzen doe je aan?"]]}
+    ]},
+    {"id":"n2-4","deel":"6-2","naam":"Iemand beschrijven","kaarten":[
+      {"t":"long","nl":"lang","zin":"Le pantalon est long.","zinNl":"De broek is lang.","soort":"adjectief","v":"longue","ding":true},
+      {"t":"court","nl":"kort","zin":"Le short est court.","zinNl":"De short is kort.","soort":"adjectief","v":"courte","ding":true},
+      {"t":"blond","nl":"blond","zin":"Lucas est blond.","zinNl":"Lucas is blond.","soort":"adjectief","v":"blonde"},
+      {"t":"roux","nl":"ros","zin":"Max est roux.","zinNl":"Max heeft ros haar.","soort":"adjectief","v":"rousse"},
+      {"t":"mauve","nl":"paars","zin":"Le pull est mauve.","zinNl":"De trui is paars.","soort":"adjectief","v":"mauve","ding":true},
+      {"t":"un copain","nl":"een kameraad","zin":"Voici mon copain Hugo.","zinNl":"Dit is mijn kameraad Hugo.","g":"m"},
+      {"t":"une copine","nl":"een vriendinnetje, een kameraad (meisje)","zin":"Ma copine porte une robe.","zinNl":"Mijn vriendinnetje draagt een jurk.","g":"v"},
+      {"t":"une couleur","nl":"een kleur","zin":"Quelle couleur aimes-tu ?","zinNl":"Van welke kleur hou je?","g":"v"},
+      {"t":"Je ne porte pas de pull.","nl":"Ik draag geen trui.","zin":"En été, je ne porte pas de pull.","zinNl":"In de zomer draag ik geen trui."}
+    ]},
+    {"id":"n3-1","deel":"6-3","naam":"Het hoofd","kaarten":[
+      {"t":"une tête","nl":"een hoofd","zin":"J'ai mal à la tête.","zinNl":"Ik heb hoofdpijn.","g":"v"},
+      {"t":"un œil","nl":"een oog","zin":"J'ai mal à l'œil.","zinNl":"Ik heb pijn aan mijn oog.","g":"m","meervoud":["des yeux","ogen"]},
+      {"t":"une oreille","nl":"een oor","zin":"Le lapin a de grandes oreilles.","zinNl":"Het konijn heeft grote oren.","g":"v"},
+      {"t":"un nez","nl":"een neus","zin":"Le clown a un nez rouge.","zinNl":"De clown heeft een rode neus.","g":"m"},
+      {"t":"une bouche","nl":"een mond","zin":"Ouvre la bouche !","zinNl":"Doe je mond open!","g":"v"},
+      {"t":"une dent","nl":"een tand","zin":"J'ai mal aux dents.","zinNl":"Ik heb tandpijn.","g":"v"},
+      {"t":"des cheveux","nl":"haar (op je hoofd)","zin":"Elle a les cheveux longs.","zinNl":"Zij heeft lang haar."}
+    ]},
+    {"id":"n3-2","deel":"6-3","naam":"Het lichaam","kaarten":[
+      {"t":"un bras","nl":"een arm","zin":"J'ai mal au bras.","zinNl":"Ik heb pijn aan mijn arm.","g":"m"},
+      {"t":"une main","nl":"een hand","zin":"Donne-moi la main.","zinNl":"Geef mij je hand.","g":"v","meervoud":["des mains","handen"]},
+      {"t":"un doigt","nl":"een vinger","zin":"J'ai dix doigts.","zinNl":"Ik heb tien vingers.","g":"m"},
+      {"t":"une jambe","nl":"een been","zin":"Ma jambe fait mal.","zinNl":"Mijn been doet pijn.","g":"v"},
+      {"t":"un genou","nl":"een knie","zin":"J'ai mal au genou.","zinNl":"Ik heb pijn aan mijn knie.","g":"m"},
+      {"t":"un pied","nl":"een voet","zin":"J'ai mal au pied.","zinNl":"Ik heb pijn aan mijn voet.","g":"m","meervoud":["des pieds","voeten"]},
+      {"t":"un ventre","nl":"een buik","zin":"J'ai mal au ventre.","zinNl":"Ik heb buikpijn.","g":"m"},
+      {"t":"un dos","nl":"een rug","zin":"Mon père a mal au dos.","zinNl":"Mijn vader heeft rugpijn.","g":"m"}
+    ]},
+    {"id":"n3-3","deel":"6-3","naam":"Ziek of gewond","kaarten":[
+      {"t":"malade","nl":"ziek","zin":"Léo est malade.","zinNl":"Léo is ziek.","soort":"adjectief","v":"malade"},
+      {"t":"avoir mal","nl":"pijn hebben","zin":"Tu as mal où ?","zinNl":"Waar heb je pijn?","soort":"werkwoord"},
+      {"t":"un accident","nl":"een ongeval","zin":"Il y a un accident dans la rue.","zinNl":"Er is een ongeval in de straat.","g":"m"},
+      {"t":"une ambulance","nl":"een ziekenwagen","zin":"L'ambulance arrive.","zinNl":"De ziekenwagen komt aan.","g":"v"},
+      {"t":"une pharmacie","nl":"een apotheek","zin":"La pharmacie est ouverte.","zinNl":"De apotheek is open.","g":"v"},
+      {"t":"un docteur","nl":"een dokter","zin":"Le docteur regarde ma jambe.","zinNl":"De dokter bekijkt mijn been.","g":"m"},
+      {"t":"un hôpital","nl":"een ziekenhuis","zin":"Elle est à l'hôpital.","zinNl":"Zij is in het ziekenhuis.","g":"m"},
+      {"t":"un médicament","nl":"een geneesmiddel","zin":"Je prends un médicament.","zinNl":"Ik neem een geneesmiddel.","g":"m"},
+      {"t":"la santé","nl":"de gezondheid","zin":"Le sport est bon pour la santé.","zinNl":"Sport is goed voor de gezondheid.","g":"v"},
+      {"t":"tomber","nl":"vallen","zin":"Attention, tu vas tomber !","zinNl":"Let op, je gaat vallen!","soort":"werkwoord"}
+    ]},
+    {"id":"n3-4","deel":"6-3","naam":"Pijn aan de, aan het","kaarten":[
+      {"t":"au / à la / à l' / aux","nl":"aan de, aan het, naar de","zin":"J'ai mal au pied.","zinNl":"Ik heb pijn aan mijn voet.","soort":"regel","vervoeging":[["au bras","aan de arm","J'ai mal ___ bras.","Ik heb pijn aan mijn arm."],["à la main","aan de hand","J'ai mal ___ main.","Ik heb pijn aan mijn hand."],["à l'oreille","aan het oor","J'ai mal ___oreille.","Ik heb oorpijn."],["aux pieds","aan de voeten","J'ai mal ___ pieds.","Ik heb pijn aan mijn voeten."]]}
+    ]},
+    {"id":"n4-1","deel":"6-4","naam":"Wonen","kaarten":[
+      {"t":"une maison","nl":"een huis","zin":"J'habite dans une maison.","zinNl":"Ik woon in een huis.","g":"v"},
+      {"t":"un appartement","nl":"een appartement","zin":"Elle habite dans un appartement.","zinNl":"Zij woont in een appartement.","g":"m"},
+      {"t":"un étage","nl":"een verdieping","zin":"J'habite au premier étage.","zinNl":"Ik woon op de eerste verdieping.","g":"m"},
+      {"t":"une porte","nl":"een deur","zin":"La porte est fermée.","zinNl":"De deur is gesloten.","g":"v"},
+      {"t":"une fenêtre","nl":"een raam","zin":"Le chat est devant la fenêtre.","zinNl":"De kat zit voor het raam.","g":"v"},
+      {"t":"un jardin","nl":"een tuin","zin":"Je joue dans le jardin.","zinNl":"Ik speel in de tuin.","g":"m"},
+      {"t":"un garage","nl":"een garage","zin":"La voiture est dans le garage.","zinNl":"De auto staat in de garage.","g":"m"},
+      {"t":"un voisin","nl":"een buurman","zin":"Mon voisin a un chien.","zinNl":"Mijn buurman heeft een hond.","g":"m"},
+      {"t":"une voisine","nl":"een buurvrouw","zin":"Ma voisine est gentille.","zinNl":"Mijn buurvrouw is vriendelijk.","g":"v"}
+    ]},
+    {"id":"n4-2","deel":"6-4","naam":"De kamers","kaarten":[
+      {"t":"une chambre","nl":"een slaapkamer","zin":"Ma chambre est petite.","zinNl":"Mijn slaapkamer is klein.","g":"v"},
+      {"t":"une cuisine","nl":"een keuken","zin":"Papa est dans la cuisine.","zinNl":"Papa is in de keuken.","g":"v"},
+      {"t":"un living","nl":"een woonkamer","zin":"La télé est dans le living.","zinNl":"De tv staat in de woonkamer.","g":"m"},
+      {"t":"une salle de bains","nl":"een badkamer","zin":"Je me lave dans la salle de bains.","zinNl":"Ik was mij in de badkamer.","g":"v"},
+      {"t":"une douche","nl":"een douche","zin":"Je prends une douche.","zinNl":"Ik neem een douche.","g":"v"},
+      {"t":"des toilettes","nl":"een toilet","zin":"Où sont les toilettes ?","zinNl":"Waar is het toilet?"}
+    ]},
+    {"id":"n4-3","deel":"6-4","naam":"Meubels","kaarten":[
+      {"t":"une table","nl":"een tafel","zin":"Le livre est sur la table.","zinNl":"Het boek ligt op de tafel.","g":"v"},
+      {"t":"un lit","nl":"een bed","zin":"Le chat dort sur mon lit.","zinNl":"De kat slaapt op mijn bed.","g":"m"},
+      {"t":"un fauteuil","nl":"een zetel","zin":"Papa est dans le fauteuil.","zinNl":"Papa zit in de zetel.","g":"m"},
+      {"t":"une lampe","nl":"een lamp","zin":"La lampe est sur le bureau.","zinNl":"De lamp staat op het bureau.","g":"v"},
+      {"t":"une radio","nl":"een radio","zin":"J'écoute la radio.","zinNl":"Ik luister naar de radio.","g":"v"},
+      {"t":"un portable","nl":"een smartphone, een laptop","zin":"Mon portable est sur la table.","zinNl":"Mijn smartphone ligt op de tafel.","g":"m"},
+      {"t":"ouvrir","nl":"openen","zin":"Tu peux ouvrir la porte ?","zinNl":"Kun je de deur openen?","soort":"werkwoord"},
+      {"t":"fermer","nl":"sluiten","zin":"Je ferme la fenêtre.","zinNl":"Ik sluit het raam.","soort":"werkwoord","vervoeging":[["je ferme","ik sluit"],["tu fermes","jij sluit"],["nous fermons","wij sluiten"]]}
+    ]},
+    {"id":"n5-1","deel":"6-5","naam":"Vervoer","kaarten":[
+      {"t":"une voiture","nl":"een auto","zin":"Nous allons en voiture.","zinNl":"Wij gaan met de auto.","g":"v"},
+      {"t":"un autobus","nl":"een autobus","zin":"L'autobus arrive.","zinNl":"De autobus komt aan.","g":"m"},
+      {"t":"un train","nl":"een trein","zin":"Le train part à midi.","zinNl":"De trein vertrekt om twaalf uur.","g":"m"},
+      {"t":"un tram","nl":"een tram","zin":"Je prends le tram.","zinNl":"Ik neem de tram.","g":"m"},
+      {"t":"un métro","nl":"een metro","zin":"Le métro est à Bruxelles.","zinNl":"De metro is in Brussel.","g":"m"},
+      {"t":"un vélo","nl":"een fiets","zin":"Je vais à l'école à vélo.","zinNl":"Ik ga met de fiets naar school.","g":"m"},
+      {"t":"une moto","nl":"een motor","zin":"Mon oncle a une moto.","zinNl":"Mijn oom heeft een motor.","g":"v"},
+      {"t":"un avion","nl":"een vliegtuig","zin":"L'avion est grand.","zinNl":"Het vliegtuig is groot.","g":"m"},
+      {"t":"un bateau","nl":"een boot","zin":"Le bateau est sur l'eau.","zinNl":"De boot ligt op het water.","g":"m"},
+      {"t":"un camion","nl":"een vrachtwagen","zin":"Le camion est rouge.","zinNl":"De vrachtwagen is rood.","g":"m"}
+    ]},
+    {"id":"n5-2","deel":"6-5","naam":"De weg vragen","kaarten":[
+      {"t":"à gauche","nl":"naar links","zin":"Le magasin est à gauche.","zinNl":"De winkel is links."},
+      {"t":"à droite","nl":"naar rechts","zin":"Prenez la rue à droite.","zinNl":"Neem de straat rechts."},
+      {"t":"tout droit","nl":"rechtdoor","zin":"Allez tout droit.","zinNl":"Ga rechtdoor."},
+      {"t":"à côté de","nl":"naast","zin":"Le parc est à côté de l'école.","zinNl":"Het park is naast de school."},
+      {"t":"près de","nl":"dicht bij","zin":"J'habite près de l'école.","zinNl":"Ik woon dicht bij de school."},
+      {"t":"loin de","nl":"ver van","zin":"J'habite loin de Bruxelles.","zinNl":"Ik woon ver van Brussel."},
+      {"t":"jusqu'à","nl":"tot, tot aan","zin":"Allez jusqu'à la place.","zinNl":"Ga tot aan het plein."},
+      {"t":"pardon","nl":"sorry, pardon","zin":"Pardon, où est la gare ?","zinNl":"Sorry, waar is het station?"},
+      {"t":"excusez-moi","nl":"excuseer mij","zin":"Excusez-moi, je cherche la gare.","zinNl":"Excuseer mij, ik zoek het station."}
+    ]},
+    {"id":"n5-3","deel":"6-5","naam":"In de stad","kaarten":[
+      {"t":"une gare","nl":"een station","zin":"Le train est à la gare.","zinNl":"De trein staat in het station.","g":"v"},
+      {"t":"un aéroport","nl":"een luchthaven","zin":"L'avion est à l'aéroport.","zinNl":"Het vliegtuig staat op de luchthaven.","g":"m"},
+      {"t":"une place","nl":"een plein","zin":"Le marché est sur la place.","zinNl":"De markt is op het plein.","g":"v"},
+      {"t":"une avenue","nl":"een laan","zin":"C'est une longue avenue.","zinNl":"Het is een lange laan.","g":"v"},
+      {"t":"un carrefour","nl":"een kruispunt","zin":"À gauche au carrefour.","zinNl":"Links aan het kruispunt.","g":"m"},
+      {"t":"un rond-point","nl":"een rotonde","zin":"À droite au rond-point.","zinNl":"Rechts aan de rotonde.","g":"m"},
+      {"t":"un feu","nl":"een verkeerslicht","zin":"Le feu est rouge.","zinNl":"Het licht staat op rood.","g":"m"},
+      {"t":"un agent","nl":"een politieagent","zin":"L'agent aide la dame.","zinNl":"De agent helpt de dame.","g":"m"},
+      {"t":"un village","nl":"een dorp","zin":"J'habite dans un village.","zinNl":"Ik woon in een dorp.","g":"m"}
+    ]},
+    {"id":"n5-4","deel":"6-5","naam":"Gaan","kaarten":[
+      {"t":"aller","nl":"gaan","zin":"Je vais à l'école.","zinNl":"Ik ga naar school.","soort":"werkwoord","vervoeging":[["je vais","ik ga","Je ___ à la gare.","Ik ga naar het station."],["tu vas","jij gaat","Tu ___ au magasin ?","Ga jij naar de winkel?"],["il va","hij gaat","Il ___ à l'hôpital.","Hij gaat naar het ziekenhuis."],["nous allons","wij gaan","Nous ___ en ville.","Wij gaan naar de stad."],["vous allez","jullie gaan","Vous ___ tout droit.","Jullie gaan rechtdoor."],["elles vont","zij gaan (meisjes)","Elles ___ au cinéma.","Zij gaan naar de bioscoop."]],"direct":true},
+      {"t":"prendre","nl":"nemen","zin":"Je prends le bus.","zinNl":"Ik neem de bus.","soort":"werkwoord","vervoeging":[["je prends","ik neem","Je ___ le train.","Ik neem de trein."],["tu prends","jij neemt","Tu ___ le tram.","Jij neemt de tram."],["il prend","hij neemt","Il ___ son vélo.","Hij neemt zijn fiets."],["nous prenons","wij nemen","Nous ___ le métro.","Wij nemen de metro."]]},
+      {"t":"partir","nl":"vertrekken","zin":"Nous allons partir demain.","zinNl":"Wij gaan morgen vertrekken.","soort":"werkwoord"},
+      {"t":"venir","nl":"komen","zin":"Tu veux venir avec moi ?","zinNl":"Wil je met mij meekomen?","soort":"werkwoord"},
+      {"t":"entrer","nl":"binnenkomen","zin":"Je peux entrer ?","zinNl":"Mag ik binnenkomen?","soort":"werkwoord"},
+      {"t":"attendre","nl":"wachten (op)","zin":"Je dois attendre le bus.","zinNl":"Ik moet op de bus wachten.","soort":"werkwoord"}
+    ]},
+    {"id":"n6-1","deel":"6-6","naam":"De maaltijden","kaarten":[
+      {"t":"un repas","nl":"een maaltijd","zin":"C'est un bon repas.","zinNl":"Het is een lekkere maaltijd.","g":"m"},
+      {"t":"un petit déjeuner","nl":"een ontbijt","zin":"Je prends mon petit déjeuner.","zinNl":"Ik neem mijn ontbijt.","g":"m"},
+      {"t":"un diner","nl":"een middagmaal","zin":"Le diner est à midi.","zinNl":"Het middagmaal is om twaalf uur.","g":"m"},
+      {"t":"un souper","nl":"een avondmaal","zin":"Le souper est à six heures.","zinNl":"Het avondmaal is om zes uur.","g":"m"},
+      {"t":"une tartine","nl":"een boterham","zin":"Je mange une tartine au fromage.","zinNl":"Ik eet een boterham met kaas.","g":"v"},
+      {"t":"une baguette","nl":"een stokbrood","zin":"J'achète une baguette.","zinNl":"Ik koop een stokbrood.","g":"v"},
+      {"t":"un croissant","nl":"een croissant","zin":"Le dimanche, je mange un croissant.","zinNl":"Op zondag eet ik een croissant.","g":"m"},
+      {"t":"avoir faim","nl":"honger hebben","zin":"Tu as faim ?","zinNl":"Heb je honger?","soort":"werkwoord"},
+      {"t":"avoir soif","nl":"dorst hebben","zin":"Tu as soif ?","zinNl":"Heb je dorst?","soort":"werkwoord"}
+    ]},
+    {"id":"n6-2","deel":"6-6","naam":"Op restaurant","kaarten":[
+      {"t":"un restaurant","nl":"een restaurant","zin":"Nous mangeons au restaurant.","zinNl":"Wij eten op restaurant.","g":"m"},
+      {"t":"un menu","nl":"een menukaart","zin":"Voici le menu.","zinNl":"Hier is de menukaart.","g":"m"},
+      {"t":"la soupe","nl":"de soep","zin":"La soupe est chaude.","zinNl":"De soep is warm.","g":"v"},
+      {"t":"des frites","nl":"frieten","zin":"J'aime les frites.","zinNl":"Ik hou van frieten."},
+      {"t":"une pizza","nl":"een pizza","zin":"Je voudrais une pizza.","zinNl":"Ik zou graag een pizza willen.","g":"v"},
+      {"t":"des spaghettis","nl":"spaghetti","zin":"Je mange des spaghettis.","zinNl":"Ik eet spaghetti."},
+      {"t":"le poisson","nl":"de vis (om te eten)","zin":"Je n'aime pas le poisson.","zinNl":"Ik lust geen vis.","g":"m"},
+      {"t":"une sauce","nl":"een saus","zin":"C'est une bonne sauce.","zinNl":"Het is een lekkere saus.","g":"v"},
+      {"t":"un dessert","nl":"een dessert","zin":"Tu veux un dessert ?","zinNl":"Wil je een dessert?","g":"m"},
+      {"t":"une glace","nl":"een ijsje","zin":"Je voudrais une glace.","zinNl":"Ik zou graag een ijsje willen.","g":"v"}
+    ]},
+    {"id":"n6-3","deel":"6-6","naam":"Drinken","kaarten":[
+      {"t":"boire","nl":"drinken","zin":"Je veux boire de l'eau.","zinNl":"Ik wil water drinken.","soort":"werkwoord"},
+      {"t":"l'eau","nl":"het water","zin":"L'eau est froide.","zinNl":"Het water is koud.","g":"v"},
+      {"t":"le lait","nl":"de melk","zin":"Le chat aime le lait.","zinNl":"De kat houdt van melk.","g":"m"},
+      {"t":"un jus de fruits","nl":"een fruitsap","zin":"Je bois un jus de fruits.","zinNl":"Ik drink een fruitsap.","g":"m"},
+      {"t":"une limonade","nl":"een limonade","zin":"Je voudrais une limonade.","zinNl":"Ik zou graag een limonade willen.","g":"v"},
+      {"t":"un café","nl":"een koffie","zin":"Maman boit un café.","zinNl":"Mama drinkt een koffie.","g":"m"},
+      {"t":"un thé","nl":"een thee","zin":"Le thé est chaud.","zinNl":"De thee is warm.","g":"m"}
+    ]},
+    {"id":"n6-4","deel":"6-6","naam":"Aan tafel","kaarten":[
+      {"t":"À table !","nl":"Aan tafel!","zin":"Les enfants, à table !","zinNl":"Kinderen, aan tafel!"},
+      {"t":"Bon appétit !","nl":"Smakelijk!","zin":"Bon appétit, tout le monde !","zinNl":"Smakelijk, iedereen!"},
+      {"t":"une assiette","nl":"een bord (om van te eten)","zin":"L'assiette est blanche.","zinNl":"Het bord is wit.","g":"v"},
+      {"t":"un couteau","nl":"een mes","zin":"Le couteau est à droite.","zinNl":"Het mes ligt rechts.","g":"m"},
+      {"t":"une fourchette","nl":"een vork","zin":"La fourchette est à gauche.","zinNl":"De vork ligt links.","g":"v"},
+      {"t":"une cuillère","nl":"een lepel","zin":"Je mange la soupe avec une cuillère.","zinNl":"Ik eet de soep met een lepel.","g":"v"},
+      {"t":"un verre","nl":"een glas","zin":"Je voudrais un verre de lait.","zinNl":"Ik zou graag een glas melk willen.","g":"m"},
+      {"t":"une tasse","nl":"een kopje","zin":"Je bois une tasse de thé.","zinNl":"Ik drink een kopje thee.","g":"v"},
+      {"t":"une bouteille","nl":"een fles","zin":"J'achète une bouteille d'eau.","zinNl":"Ik koop een fles water.","g":"v"}
+    ]},
+    {"id":"n6-5","deel":"6-6","naam":"Willen en kunnen","kaarten":[
+      {"t":"vouloir","nl":"willen","zin":"Je veux une glace.","zinNl":"Ik wil een ijsje.","soort":"werkwoord","vervoeging":[["je veux","ik wil","Je ___ un dessert.","Ik wil een dessert."],["tu veux","jij wilt","Tu ___ une pizza ?","Wil jij een pizza?"],["il veut","hij wil","Il ___ des frites.","Hij wil frieten."],["nous voulons","wij willen","Nous ___ manger.","Wij willen eten."]]},
+      {"t":"pouvoir","nl":"kunnen, mogen","zin":"Je peux jouer ici ?","zinNl":"Mag ik hier spelen?","soort":"werkwoord","vervoeging":[["je peux","ik kan","Je ___ nager.","Ik kan zwemmen."],["tu peux","jij kunt","Tu ___ m'aider ?","Kun jij mij helpen?"],["il peut","hij kan","Il ___ venir demain.","Hij kan morgen komen."],["nous pouvons","wij kunnen","Nous ___ jouer ici.","Wij kunnen hier spelen."]]},
+      {"t":"devoir","nl":"moeten","zin":"Je dois partir.","zinNl":"Ik moet vertrekken.","soort":"werkwoord","vervoeging":[["je dois","ik moet","Je ___ travailler.","Ik moet werken."],["tu dois","jij moet","Tu ___ manger.","Jij moet eten."],["il doit","hij moet","Il ___ dormir.","Hij moet slapen."],["nous devons","wij moeten","Nous ___ partir.","Wij moeten vertrekken."]]}
+    ]},
+    {"id":"n7-1","deel":"6-7","naam":"Op reis","kaarten":[
+      {"t":"les vacances","nl":"de vakantie","zin":"J'aime les vacances.","zinNl":"Ik hou van de vakantie."},
+      {"t":"un voyage","nl":"een reis","zin":"C'est un beau voyage.","zinNl":"Het is een mooie reis.","g":"m"},
+      {"t":"une valise","nl":"een koffer","zin":"Ma valise est grande.","zinNl":"Mijn koffer is groot.","g":"v"},
+      {"t":"la mer","nl":"de zee","zin":"Nous allons à la mer.","zinNl":"Wij gaan naar de zee.","g":"v"},
+      {"t":"une montagne","nl":"een berg","zin":"La montagne est haute.","zinNl":"De berg is hoog.","g":"v"},
+      {"t":"la campagne","nl":"het platteland","zin":"J'habite à la campagne.","zinNl":"Ik woon op het platteland.","g":"v"},
+      {"t":"la France","nl":"Frankrijk","zin":"Nous allons en France.","zinNl":"Wij gaan naar Frankrijk.","g":"v"},
+      {"t":"l'Europe","nl":"Europa","zin":"La Belgique est en Europe.","zinNl":"België ligt in Europa.","g":"v"},
+      {"t":"un bois","nl":"een bos","zin":"Je joue dans le bois.","zinNl":"Ik speel in het bos.","g":"m"}
+    ]},
+    {"id":"n7-2","deel":"6-7","naam":"Het weer","kaarten":[
+      {"t":"le temps","nl":"het weer, de tijd","zin":"Quel temps fait-il ?","zinNl":"Welk weer is het?","g":"m"},
+      {"t":"le soleil","nl":"de zon","zin":"Il y a du soleil.","zinNl":"De zon schijnt.","g":"m"},
+      {"t":"le vent","nl":"de wind","zin":"Il y a du vent.","zinNl":"Er is wind.","g":"m"},
+      {"t":"la neige","nl":"de sneeuw","zin":"La neige est blanche.","zinNl":"De sneeuw is wit.","g":"v"},
+      {"t":"Il pleut.","nl":"Het regent.","zin":"Il pleut aujourd'hui.","zinNl":"Het regent vandaag."},
+      {"t":"Il neige.","nl":"Het sneeuwt.","zin":"Il neige en hiver.","zinNl":"Het sneeuwt in de winter."},
+      {"t":"Il fait beau.","nl":"Het is mooi weer.","zin":"Aujourd'hui, il fait beau.","zinNl":"Vandaag is het mooi weer."},
+      {"t":"Il fait chaud.","nl":"Het is warm.","zin":"Il fait chaud en été.","zinNl":"Het is warm in de zomer."},
+      {"t":"Il fait froid.","nl":"Het is koud.","zin":"Il fait froid en hiver.","zinNl":"Het is koud in de winter."},
+      {"t":"un parapluie","nl":"een paraplu","zin":"Il pleut, je prends un parapluie.","zinNl":"Het regent, ik neem een paraplu.","g":"m"}
+    ]},
+    {"id":"n7-3","deel":"6-7","naam":"De seizoenen","kaarten":[
+      {"t":"le printemps","nl":"de lente","zin":"J'aime le printemps.","zinNl":"Ik hou van de lente.","g":"m"},
+      {"t":"l'été","nl":"de zomer","zin":"L'été, il fait chaud.","zinNl":"In de zomer is het warm.","g":"m"},
+      {"t":"l'automne","nl":"de herfst","zin":"Il pleut souvent en automne.","zinNl":"Het regent vaak in de herfst.","g":"m"},
+      {"t":"l'hiver","nl":"de winter","zin":"L'hiver, il fait froid.","zinNl":"In de winter is het koud.","g":"m"},
+      {"t":"chaud","nl":"warm","zin":"Le chocolat est chaud.","zinNl":"De chocolade is warm.","soort":"adjectief","v":"chaude","ding":true},
+      {"t":"froid","nl":"koud","zin":"Le lait est froid.","zinNl":"De melk is koud.","soort":"adjectief","v":"froide","ding":true},
+      {"t":"déjà","nl":"al","zin":"Tu es déjà là ?","zinNl":"Ben je er al?"},
+      {"t":"tard","nl":"laat","zin":"Il est tard.","zinNl":"Het is laat."},
+      {"t":"tôt","nl":"vroeg","zin":"Je me lève tôt.","zinNl":"Ik sta vroeg op."}
+    ]},
+    {"id":"n7-4","deel":"6-7","naam":"Gisteren: de verleden tijd","kaarten":[
+      {"t":"jouer (verleden tijd)","nl":"gespeeld hebben","zin":"Hier, j'ai joué au foot.","zinNl":"Gisteren heb ik voetbal gespeeld.","soort":"werkwoord","vervoeging":[["j'ai joué","ik heb gespeeld","J'___ au foot.","Ik heb voetbal gespeeld."],["tu as joué","jij hebt gespeeld","Tu ___ avec Léo.","Jij hebt met Léo gespeeld."],["il a joué","hij heeft gespeeld","Il ___ au tennis.","Hij heeft tennis gespeeld."],["nous avons joué","wij hebben gespeeld","Nous ___ dehors.","Wij hebben buiten gespeeld."]]},
+      {"t":"j'ai mangé","nl":"ik heb gegeten","zin":"Hier, j'ai mangé une pizza.","zinNl":"Gisteren heb ik een pizza gegeten."},
+      {"t":"j'ai regardé","nl":"ik heb gekeken","zin":"Hier, j'ai regardé un film.","zinNl":"Gisteren heb ik naar een film gekeken."},
+      {"t":"j'ai fait","nl":"ik heb gedaan","zin":"J'ai fait mon devoir.","zinNl":"Ik heb mijn huistaak gemaakt."},
+      {"t":"je suis allé","nl":"ik ben gegaan (jongen)","zin":"Je suis allé à la mer.","zinNl":"Ik ben naar de zee gegaan."}
+    ]},
+    {"id":"n8-1","deel":"6-8","naam":"Straks: de toekomst","kaarten":[
+      {"t":"aller (toekomst)","nl":"gaan (straks iets doen)","zin":"Demain, je vais nager.","zinNl":"Morgen ga ik zwemmen.","soort":"werkwoord","vervoeging":[["je vais jouer","ik ga spelen","Je ___ dans le jardin.","Ik ga in de tuin spelen."],["tu vas jouer","jij gaat spelen","Tu ___ avec moi ?","Ga jij met mij spelen?"],["il va jouer","hij gaat spelen","Il ___ au foot.","Hij gaat voetbal spelen."],["nous allons jouer","wij gaan spelen","Nous ___ au tennis.","Wij gaan tennis spelen."]]},
+      {"t":"d'abord","nl":"eerst","zin":"D'abord, je mange.","zinNl":"Eerst eet ik."},
+      {"t":"puis","nl":"daarna, dan","zin":"Je mange, puis je joue.","zinNl":"Ik eet, daarna speel ik."},
+      {"t":"enfin","nl":"eindelijk, ten slotte","zin":"Enfin, c'est le weekend !","zinNl":"Eindelijk is het weekend!"},
+      {"t":"avant","nl":"voor (wanneer?)","zin":"Je mange avant la leçon.","zinNl":"Ik eet voor de les."},
+      {"t":"après","nl":"na","zin":"Je joue après l'école.","zinNl":"Ik speel na school."},
+      {"t":"pendant","nl":"tijdens","zin":"Il dort pendant le film.","zinNl":"Hij slaapt tijdens de film."}
+    ]},
+    {"id":"n8-2","deel":"6-8","naam":"Uitstap en feest","kaarten":[
+      {"t":"un cinéma","nl":"een bioscoop","zin":"Nous allons au cinéma.","zinNl":"Wij gaan naar de bioscoop.","g":"m"},
+      {"t":"une chanson","nl":"een liedje","zin":"C'est une belle chanson.","zinNl":"Het is een mooi liedje.","g":"v"},
+      {"t":"une guitare","nl":"een gitaar","zin":"Il joue de la guitare.","zinNl":"Hij speelt gitaar.","g":"v"},
+      {"t":"un piano","nl":"een piano","zin":"Elle joue du piano.","zinNl":"Zij speelt piano.","g":"m"},
+      {"t":"un match","nl":"een wedstrijd","zin":"Je regarde le match.","zinNl":"Ik kijk naar de wedstrijd.","g":"m"},
+      {"t":"gagner","nl":"winnen","zin":"Je veux gagner le match.","zinNl":"Ik wil de wedstrijd winnen.","soort":"werkwoord"},
+      {"t":"une promenade","nl":"een wandeling","zin":"Nous faisons une promenade.","zinNl":"Wij maken een wandeling.","g":"v"},
+      {"t":"s'amuser","nl":"zich amuseren","zin":"Nous allons nous amuser.","zinNl":"Wij gaan ons amuseren.","soort":"werkwoord"}
+    ]},
+    {"id":"n8-3","deel":"6-8","naam":"Berichten","kaarten":[
+      {"t":"un message","nl":"een bericht","zin":"J'écris un message à Lina.","zinNl":"Ik schrijf een bericht aan Lina.","g":"m"},
+      {"t":"un e-mail","nl":"een e-mail","zin":"J'écris un e-mail.","zinNl":"Ik schrijf een e-mail.","g":"m"},
+      {"t":"un téléphone","nl":"een telefoon","zin":"Le téléphone sonne.","zinNl":"De telefoon gaat.","g":"m"},
+      {"t":"téléphoner","nl":"telefoneren","zin":"Je téléphone à ma tante.","zinNl":"Ik telefoneer naar mijn tante.","soort":"werkwoord","vervoeging":[["je téléphone","ik telefoneer"],["tu téléphones","jij telefoneert"],["nous téléphonons","wij telefoneren"]]},
+      {"t":"l'Internet","nl":"het internet","zin":"Je cherche sur l'Internet.","zinNl":"Ik zoek op het internet.","g":"m"},
+      {"t":"salut","nl":"hallo, hoi","zin":"Salut, ça va ?","zinNl":"Hoi, gaat het?"},
+      {"t":"à demain","nl":"tot morgen","zin":"Au revoir, à demain !","zinNl":"Tot ziens, tot morgen!"},
+      {"t":"d'accord","nl":"akkoord, oké","zin":"D'accord, je viens.","zinNl":"Oké, ik kom."}
+    ]},
+    {"id":"d1-1","deel":"d-1","naam":"Groeten","kaarten":[
+      "bonjour", "salut", "au revoir", "à bientôt", "à demain", "oui", "non", "Comment ça va ?", "Ça va bien.",
+      {"t":"mal","nl":"slecht (hoe?)","zin":"Ça va mal.","zinNl":"Het gaat slecht."},
+      {"t":"bien","nl":"goed (hoe?)","zin":"Il chante bien.","zinNl":"Hij zingt goed."}
+    ]},
+    {"id":"d1-2","deel":"d-1","naam":"Beleefd zijn","kaarten":[
+      "merci", "pardon", "excusez-moi", "s'il vous plait", "d'accord",
+      {"t":"s'il te plait","nl":"alsjeblieft (bij een vraag)","zin":"Un stylo, s'il te plait.","zinNl":"Een pen, alsjeblieft."},
+      {"t":"de rien","nl":"graag gedaan","zin":"Merci ! De rien !","zinNl":"Bedankt! Graag gedaan!"},
+      {"t":"merci beaucoup","nl":"heel erg bedankt","zin":"Merci beaucoup, Monsieur.","zinNl":"Heel erg bedankt, meneer."},
+      {"t":"Bravo !","nl":"Bravo!","zin":"Bravo, Louis !","zinNl":"Bravo, Louis!"},
+      {"t":"Bonne chance !","nl":"Veel geluk!","zin":"Bonne chance pour le match !","zinNl":"Veel geluk met de wedstrijd!"},
+      {"t":"allo","nl":"hallo (aan de telefoon)","zin":"Allo, qui est là ?","zinNl":"Hallo, wie is daar?"}
+    ]},
+    {"id":"d1-3","deel":"d-1","naam":"Wie ben ik?","kaarten":[
+      "s'appeler", "un nom", "un prénom", "un âge", "un an", "habiter (à)", "belge", "être", "moi", "toi", "voici / voilà", "Tu as quel âge ?", "Comment tu t'appelles ?",
+      {"t":"un Belge","nl":"een Belg (man)","zin":"Mon père est un Belge.","zinNl":"Mijn vader is een Belg.","g":"m"},
+      {"t":"un Français","nl":"een Fransman","zin":"Hugo est un Français.","zinNl":"Hugo is een Fransman.","g":"m"}
+    ]},
+    {"id":"d1-4","deel":"d-1","naam":"Mensen","kaarten":[
+      "un garçon", "une fille", "un homme", "une femme", "un enfant", "un bébé", "Monsieur (Leo)", "Madame (Leen)", "un ami", "une amie", "un copain", "une copine",
+      {"t":"un monsieur","nl":"een heer, een meneer","zin":"Qui est ce monsieur ?","zinNl":"Wie is die heer?","g":"m"},
+      {"t":"une dame","nl":"een dame","zin":"La dame est gentille.","zinNl":"De dame is vriendelijk.","g":"v"},
+      {"t":"Mademoiselle","nl":"juffrouw","zin":"Bonjour, Mademoiselle.","zinNl":"Goedendag, juffrouw."}
+    ]},
+    {"id":"d2-1","deel":"d-2","naam":"Getallen tot 12","kaarten":[
+      "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze", "zéro"
+    ]},
+    {"id":"d2-2","deel":"d-2","naam":"Getallen tot 31","kaarten":[
+      "treize", "quatorze", "quinze", "seize", "dix-sept", "dix-huit", "dix-neuf", "vingt", "vingt-et-un", "vingt-deux", "trente", "trente-et-un", "compter",
+      {"t":"trente-deux","nl":"tweeëndertig","zin":"J'ai trente-deux points.","zinNl":"Ik heb tweeëndertig punten."}
+    ]},
+    {"id":"d2-3","deel":"d-2","naam":"Kleuren","kaarten":[
+      "une couleur", "rouge", "bleu", "vert", "jaune", "noir", "blanc", "brun", "gris", "orange", "rose", "mauve"
+    ]},
+    {"id":"d2-4","deel":"d-2","naam":"De, het en hebben","kaarten":[
+      "le / la / l' / les", "des", "avoir", "il y a", "être (meervoud)", "et", "aussi", "avec",
+      {"t":"on","nl":"men, we","zin":"On joue au foot ?","zinNl":"Spelen we voetbal?"}
+    ]},
+    {"id":"d3-1","deel":"d-3","naam":"Familie","kaarten":[
+      "une famille", "un père", "une mère", "un papa", "une maman", "un frère", "une sœur", "un fils", "des parents"
+    ]},
+    {"id":"d3-2","deel":"d-3","naam":"Grote familie","kaarten":[
+      "un grand-père", "une grand-mère", "des grands-parents", "un oncle", "une tante", "mon / ma / mes", "ton / ta / tes", "son / sa / ses",
+      {"t":"notre / nos","nl":"ons, onze","zin":"Notre école est grande.","zinNl":"Onze school is groot.","soort":"regel","vervoeging":[["notre école","onze school","___ école est petite.","Onze school is klein."],["nos parents","onze ouders","___ parents sont ici.","Onze ouders zijn hier."]]},
+      {"t":"votre / vos","nl":"jullie, uw (van wie?)","zin":"Votre maison est belle.","zinNl":"Jullie huis is mooi.","soort":"regel","vervoeging":[["votre maison","jullie huis","___ maison est grande.","Jullie huis is groot."],["vos livres","jullie boeken","___ livres sont là.","Jullie boeken liggen daar."]]},
+      {"t":"leur / leurs","nl":"hun","zin":"Leur chien est noir.","zinNl":"Hun hond is zwart.","soort":"regel","vervoeging":[["leur chien","hun hond","___ chien est petit.","Hun hond is klein."],["leurs amis","hun vrienden","___ amis sont sympas.","Hun vrienden zijn sympathiek."]]}
+    ]},
+    {"id":"d3-3","deel":"d-3","naam":"Hoe ziet iemand eruit?","kaarten":[
+      "grand", "petit", "jeune", "beau", "joli", "fort", "blond", "roux", "des cheveux", "des lunettes",
+      {"t":"vieux","nl":"oud","zin":"Le château est vieux.","zinNl":"Het kasteel is oud.","soort":"adjectief","v":"vieille"}
+    ]},
+    {"id":"d3-4","deel":"d-3","naam":"Karakter en gevoel","kaarten":[
+      "gentil", "sympa", "méchant", "content", "amoureux", "heureux", "malheureux", "triste", "avoir peur",
+      {"t":"avoir envie de","nl":"zin hebben in","zin":"J'ai envie de chocolat.","zinNl":"Ik heb zin in chocolade.","soort":"werkwoord"}
+    ]},
+    {"id":"d4-1","deel":"d-4","naam":"In de klas","kaarten":[
+      "une école", "une classe", "un prof", "une prof", "un élève", "une élève", "un directeur", "une directrice", "un tableau", "un banc", "un bureau", "une chaise", "une armoire"
+    ]},
+    {"id":"d4-2","deel":"d-4","naam":"In mijn boekentas","kaarten":[
+      "un livre", "un cahier", "une feuille", "une page", "un stylo", "un crayon", "une gomme", "un ordinateur"
+    ]},
+    {"id":"d4-3","deel":"d-4","naam":"Taal en lessen","kaarten":[
+      "une leçon", "un exercice", "un devoir", "apprendre", "le français", "le néerlandais", "l'anglais", "un mot", "une phrase", "un texte", "une question", "une réponse", "une faute", "une histoire"
+    ]},
+    {"id":"d4-4","deel":"d-4","naam":"Ik begrijp het niet","kaarten":[
+      "C'est quoi ?", "Je ne comprends pas.", "Je ne sais pas.", "comprendre", "parler", "lire", "écrire", "écouter", "regarder",
+      {"t":"Vous pouvez répéter ?","nl":"Kunt u dat herhalen?","zin":"Pardon, vous pouvez répéter ?","zinNl":"Sorry, kunt u dat herhalen?"},
+      {"t":"Vous pouvez parler moins vite ?","nl":"Kunt u trager spreken?","zin":"Pardon, vous pouvez parler moins vite ?","zinNl":"Sorry, kunt u trager spreken?"},
+      {"t":"demander","nl":"vragen","zin":"Je veux demander quelque chose.","zinNl":"Ik wil iets vragen.","soort":"werkwoord"},
+      {"t":"dire","nl":"zeggen","zin":"Je veux dire bonjour.","zinNl":"Ik wil goedendag zeggen.","soort":"werkwoord"}
+    ]},
+    {"id":"d5-1","deel":"d-5","naam":"Dieren","kaarten":[
+      "un animal", "un chat", "un chien", "un lapin", "un poisson", "un oiseau", "un cheval", "une vache", "un cochon", "un coq", "une poule"
+    ]},
+    {"id":"d5-2","deel":"d-5","naam":"Natuur","kaarten":[
+      "un arbre", "une fleur", "un bois", "une montagne", "la mer", "la campagne",
+      {"t":"la nature","nl":"de natuur","zin":"J'aime la nature.","zinNl":"Ik hou van de natuur.","g":"v"}
+    ]},
+    {"id":"d5-3","deel":"d-5","naam":"Waar is het?","kaarten":[
+      "où", "ici", "là", "dans", "sur", "sous", "devant", "derrière", "entre", "à côté de", "près de", "loin de",
+      {"t":"contre","nl":"tegen","zin":"Le vélo est contre la porte.","zinNl":"De fiets staat tegen de deur."},
+      {"t":"un coin","nl":"een hoek","zin":"La chaise est dans le coin.","zinNl":"De stoel staat in de hoek.","g":"m"},
+      {"t":"à","nl":"in, te, naar (een stad)","zin":"Je suis à Dinant.","zinNl":"Ik ben in Dinant."},
+      {"t":"en","nl":"in, naar (een land)","zin":"J'habite en Belgique.","zinNl":"Ik woon in België."}
+    ]},
+    {"id":"d5-4","deel":"d-5","naam":"Niet, nooit, niets","kaarten":[
+      "ne … pas", "ne … jamais", "ce / cet / cette / ces",
+      {"t":"ne … plus","nl":"niet meer, geen meer","zin":"Il n'y a plus de pain.","zinNl":"Er is geen brood meer."},
+      {"t":"ne … rien","nl":"niets","zin":"Je n'entends rien.","zinNl":"Ik hoor niets."},
+      {"t":"ne … personne","nl":"niemand","zin":"Il n'y a personne en classe.","zinNl":"Er is niemand in de klas."}
+    ]},
+    {"id":"d6-1","deel":"d-6","naam":"Dagen","kaarten":[
+      "un jour", "une semaine", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche", "un weekend",
+      {"t":"une journée","nl":"een dag (de hele dag lang)","zin":"La journée est longue.","zinNl":"De dag is lang.","g":"v"}
+    ]},
+    {"id":"d6-2","deel":"d-6","naam":"Maanden","kaarten":[
+      "un mois", "janvier", "février", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre", "décembre"
+    ]},
+    {"id":"d6-3","deel":"d-6","naam":"Jaar en feest","kaarten":[
+      "une année", "le printemps", "l'été", "l'automne", "l'hiver", "un anniversaire", "Bon anniversaire !", "une fête", "un cadeau",
+      {"t":"une date","nl":"een datum","zin":"Quelle est la date ?","zinNl":"Wat is de datum?","g":"v"},
+      {"t":"Joyeux Noël !","nl":"Vrolijk kerstfeest!","zin":"Joyeux Noël, papa !","zinNl":"Vrolijk kerstfeest, papa!"},
+      {"t":"Bonne année !","nl":"Gelukkig nieuwjaar!","zin":"Bonne année à tous !","zinNl":"Gelukkig nieuwjaar allemaal!"},
+      {"t":"le nouvel an","nl":"Nieuwjaar","zin":"C'est la fête du nouvel an.","zinNl":"Het is het nieuwjaarsfeest.","g":"m"},
+      {"t":"le carnaval","nl":"carnaval","zin":"J'aime le carnaval.","zinNl":"Ik hou van carnaval.","g":"m"}
+    ]},
+    {"id":"d6-4","deel":"d-6","naam":"De klok","kaarten":[
+      "une heure", "une minute", "midi", "Quelle heure est-il ?", "le matin", "l'après-midi", "le soir", "la nuit", "quand",
+      {"t":"une seconde","nl":"een seconde","zin":"Une minute a soixante secondes.","zinNl":"Een minuut heeft zestig seconden.","g":"v"},
+      {"t":"minuit","nl":"middernacht","zin":"Il est minuit.","zinNl":"Het is middernacht."},
+      {"t":"demi","nl":"half","zin":"Je voudrais un demi-litre.","zinNl":"Ik zou graag een halve liter willen.","soort":"adjectief","v":"demie","ding":true}
+    ]},
+    {"id":"d6-5","deel":"d-6","naam":"Vroeger en later","kaarten":[
+      "aujourd'hui", "hier", "demain", "maintenant", "toujours", "souvent", "parfois", "tôt", "tard", "déjà", "avant", "après", "pendant", "d'abord", "puis", "enfin",
+      {"t":"tout de suite","nl":"onmiddellijk","zin":"J'arrive tout de suite.","zinNl":"Ik kom onmiddellijk."},
+      {"t":"une fois","nl":"één keer","zin":"Je dis le mot une fois.","zinNl":"Ik zeg het woord één keer.","g":"v"}
+    ]},
+    {"id":"d7-1","deel":"d-7","naam":"Hoofd","kaarten":[
+      "une tête", "des cheveux", "un œil", "une oreille", "un nez", "une bouche", "une dent"
+    ]},
+    {"id":"d7-2","deel":"d-7","naam":"Lichaam","kaarten":[
+      "un bras", "une main", "un doigt", "une jambe", "un genou", "un pied", "un ventre", "un dos"
+    ]},
+    {"id":"d7-3","deel":"d-7","naam":"Gezondheid","kaarten":[
+      "malade", "avoir mal", "au / à la / à l' / aux", "la santé", "un docteur", "un hôpital", "un médicament", "tomber"
+    ]},
+    {"id":"d7-4","deel":"d-7","naam":"Elke dag","kaarten":[
+      "se lever", "se laver", "s'habiller", "dormir", "travailler", "faire", "commencer",
+      {"t":"le travail","nl":"het werk","zin":"Papa va au travail.","zinNl":"Papa gaat naar het werk.","g":"m"},
+      {"t":"arrêter","nl":"stoppen (met iets)","zin":"Tu dois arrêter maintenant.","zinNl":"Je moet nu stoppen.","soort":"werkwoord"},
+      {"t":"finir","nl":"eindigen","zin":"La leçon va finir.","zinNl":"De les gaat eindigen.","soort":"werkwoord"},
+      {"t":"continuer","nl":"verdergaan","zin":"Je veux continuer.","zinNl":"Ik wil verdergaan.","soort":"werkwoord"}
+    ]},
+    {"id":"d8-1","deel":"d-8","naam":"Huis","kaarten":[
+      "une maison", "un appartement", "un étage", "une porte", "une fenêtre", "un jardin", "un garage", "un voisin", "une voisine"
+    ]},
+    {"id":"d8-2","deel":"d-8","naam":"Kamers","kaarten":[
+      "une chambre", "une cuisine", "un living", "une salle de bains", "une douche", "des toilettes"
+    ]},
+    {"id":"d8-3","deel":"d-8","naam":"Meubels en toestellen","kaarten":[
+      "une table", "un lit", "un fauteuil", "une lampe", "une radio", "la télé", "un portable", "un téléphone", "ouvrir", "fermer",
+      {"t":"un GSM","nl":"een gsm","zin":"Mon GSM est sur la table.","zinNl":"Mijn gsm ligt op de tafel.","g":"m"},
+      {"t":"un appareil","nl":"een toestel","zin":"C'est un nouvel appareil.","zinNl":"Het is een nieuw toestel.","g":"m"}
+    ]},
+    {"id":"d8-4","deel":"d-8","naam":"Adres","kaarten":[
+      "une adresse", "une rue", "une avenue", "une place", "un numéro", "une ville", "un village", "un pays", "(à) Bruxelles", "la Belgique", "la Flandre", "la Wallonie", "la France", "l'Europe"
+    ]},
+    {"id":"d9-1","deel":"d-9","naam":"Fruit en groenten","kaarten":[
+      "un fruit", "une pomme", "une poire", "une banane", "une orange", "un kiwi", "un légume", "une pomme de terre", "une carotte", "une tomate", "une salade", "un champignon"
+    ]},
+    {"id":"d9-2","deel":"d-9","naam":"Brood en beleg","kaarten":[
+      "un pain", "une tartine", "une baguette", "un croissant", "le beurre", "le fromage", "le jambon", "la confiture", "le chocolat", "le sucre", "un œuf",
+      {"t":"la charcuterie","nl":"de fijne vleeswaren","zin":"J'aime la charcuterie.","zinNl":"Ik hou van fijne vleeswaren.","g":"v"}
+    ]},
+    {"id":"d9-3","deel":"d-9","naam":"Warm eten","kaarten":[
+      "la viande", "le poisson", "la soupe", "des frites", "une pizza", "des spaghettis", "une sauce", "un dessert", "une glace", "un menu", "un restaurant", "C'est bon !",
+      {"t":"la mayonnaise","nl":"de mayonaise","zin":"J'aime la mayonnaise.","zinNl":"Ik hou van mayonaise.","g":"v"}
+    ]},
+    {"id":"d9-4","deel":"d-9","naam":"Drinken","kaarten":[
+      "boire", "l'eau", "le lait", "un jus de fruits", "une limonade", "un café", "un thé", "avoir soif",
+      {"t":"un coca","nl":"een cola","zin":"Je voudrais un coca.","zinNl":"Ik zou graag een cola willen.","g":"m"},
+      {"t":"un chocolat chaud","nl":"een warme chocolademelk","zin":"Je bois un chocolat chaud.","zinNl":"Ik drink een warme chocolademelk.","g":"m"},
+      {"t":"une bière","nl":"een bier","zin":"Papa boit une bière.","zinNl":"Papa drinkt een bier.","g":"v"},
+      {"t":"le vin","nl":"de wijn","zin":"Maman n'aime pas le vin.","zinNl":"Mama houdt niet van wijn.","g":"m"}
+    ]},
+    {"id":"d9-5","deel":"d-9","naam":"Aan tafel","kaarten":[
+      "À table !", "Bon appétit !", "avoir faim", "manger", "un repas", "un petit déjeuner", "un diner", "un souper", "une assiette", "un couteau", "une fourchette", "une cuillère", "un verre", "une tasse", "une bouteille", "du / de la / de l'",
+      {"t":"mettre la table","nl":"de tafel dekken","zin":"Je vais mettre la table.","zinNl":"Ik ga de tafel dekken.","soort":"werkwoord"}
+    ]},
+    {"id":"d10-1","deel":"d-10","naam":"Kleren","kaarten":[
+      "un vêtement", "un pantalon", "un jean", "un short", "une jupe", "une robe", "une chemise", "un T-shirt", "un pull", "une veste", "un pyjama", "une chaussette", "une chaussure", "une basket", "une botte"
+    ]},
+    {"id":"d10-2","deel":"d-10","naam":"Dragen en kiezen","kaarten":[
+      "porter", "mettre", "quel / quelle / quels / quelles", "long", "court",
+      {"t":"nouveau","nl":"nieuw","zin":"Mon pull est nouveau.","zinNl":"Mijn trui is nieuw.","soort":"adjectief","v":"nouvelle","ding":true},
+      {"t":"autre","nl":"ander","zin":"Je voudrais un autre pull.","zinNl":"Ik zou graag een andere trui willen.","soort":"adjectief","v":"autre","ding":true},
+      {"t":"même","nl":"zelfde","zin":"Nous avons le même T-shirt.","zinNl":"Wij hebben hetzelfde T-shirt.","soort":"adjectief","v":"même","ding":true}
+    ]},
+    {"id":"d10-3","deel":"d-10","naam":"Winkelen","kaarten":[
+      "un magasin", "un marché", "acheter", "payer", "un euro", "combien", "je voudrais",
+      {"t":"un supermarché","nl":"een supermarkt","zin":"Maman est au supermarché.","zinNl":"Mama is in de supermarkt.","g":"m"},
+      {"t":"faire des courses","nl":"boodschappen doen","zin":"Nous allons faire des courses.","zinNl":"Wij gaan boodschappen doen.","soort":"werkwoord"},
+      {"t":"vendre","nl":"verkopen","zin":"Il veut vendre son vélo.","zinNl":"Hij wil zijn fiets verkopen.","soort":"werkwoord"},
+      {"t":"un prix","nl":"een prijs","zin":"C'est un bon prix.","zinNl":"Het is een goede prijs.","g":"m"},
+      {"t":"l'argent","nl":"het geld","zin":"Je n'ai pas d'argent.","zinNl":"Ik heb geen geld.","g":"m"},
+      {"t":"la caisse","nl":"de kassa","zin":"Maman paie à la caisse.","zinNl":"Mama betaalt aan de kassa.","g":"v"},
+      {"t":"ouvert","nl":"open","zin":"Le magasin est ouvert.","zinNl":"De winkel is open.","soort":"adjectief","v":"ouverte","ding":true},
+      {"t":"fermé","nl":"gesloten","zin":"Le magasin est fermé.","zinNl":"De winkel is gesloten.","soort":"adjectief","v":"fermée","ding":true},
+      {"t":"une carte","nl":"een kaart","zin":"Je peux payer avec la carte ?","zinNl":"Kan ik met de kaart betalen?","g":"v"},
+      {"t":"un centime","nl":"een centiem","zin":"Le crayon coute dix centimes.","zinNl":"Het potlood kost tien cent.","g":"m"}
+    ]},
+    {"id":"d10-4","deel":"d-10","naam":"Hoeveel?","kaarten":[
+      "quarante", "cinquante", "soixante", "septante", "quatre-vingts", "nonante", "cent", "mille", "un kilo",
+      {"t":"un litre","nl":"een liter","zin":"Un litre de lait, s'il vous plait.","zinNl":"Een liter melk, alstublieft.","g":"m"},
+      {"t":"un gramme","nl":"een gram","zin":"Je voudrais cent grammes de fromage.","zinNl":"Ik zou graag honderd gram kaas willen.","g":"m"},
+      {"t":"deux-cents","nl":"tweehonderd","zin":"J'ai deux-cents points.","zinNl":"Ik heb tweehonderd punten."},
+      {"t":"un million","nl":"een miljoen","zin":"Un million, c'est beaucoup !","zinNl":"Een miljoen, dat is veel!","g":"m"},
+      {"t":"deux-mille","nl":"tweeduizend","zin":"J'ai deux-mille points.","zinNl":"Ik heb tweeduizend punten."}
+    ]},
+    {"id":"d11-1","deel":"d-11","naam":"Sport","kaarten":[
+      "un sport", "jouer", "le foot", "le basket", "le tennis", "la gym", "nager", "un match", "gagner", "un vélo",
+      {"t":"une balle","nl":"een bal (klein)","zin":"La balle est jaune.","zinNl":"De tennisbal is geel.","g":"v"},
+      {"t":"un ballon","nl":"een bal (groot)","zin":"Le ballon est dans le jardin.","zinNl":"De bal ligt in de tuin.","g":"m"}
+    ]},
+    {"id":"d11-2","deel":"d-11","naam":"Muziek en film","kaarten":[
+      "la musique", "chanter", "danser", "une chanson", "un piano", "une guitare", "un film", "un cinéma", "un jeu", "une photo",
+      {"t":"un CD","nl":"een cd","zin":"J'écoute un CD.","zinNl":"Ik luister naar een cd.","g":"m"},
+      {"t":"un DVD","nl":"een dvd","zin":"Je regarde un DVD.","zinNl":"Ik kijk naar een dvd.","g":"m"}
+    ]},
+    {"id":"d11-3","deel":"d-11","naam":"Samen plezier maken","kaarten":[
+      "s'amuser", "une promenade", "aimer", "aider", "donner", "raconter", "chouette", "super", "formidable",
+      {"t":"se promener","nl":"wandelen","zin":"J'aime me promener.","zinNl":"Ik wandel graag.","soort":"werkwoord"},
+      {"t":"intéressant","nl":"interessant","zin":"Le livre est intéressant.","zinNl":"Het boek is interessant.","soort":"adjectief","v":"intéressante","ding":true}
+    ]},
+    {"id":"d12-1","deel":"d-12","naam":"Vervoer","kaarten":[
+      "une voiture", "un autobus", "un train", "un tram", "un métro", "une moto", "un avion", "un bateau", "un camion",
+      {"t":"un bus","nl":"een bus","zin":"Je prends le bus.","zinNl":"Ik neem de bus.","g":"m"}
+    ]},
+    {"id":"d12-2","deel":"d-12","naam":"De weg","kaarten":[
+      "à gauche", "à droite", "tout droit", "un carrefour", "un rond-point", "un feu", "un agent", "jusqu'à",
+      {"t":"Attention !","nl":"Let op!","zin":"Attention au feu rouge !","zinNl":"Let op voor het rode licht!"},
+      {"t":"une entrée","nl":"een ingang","zin":"L'entrée est à droite.","zinNl":"De ingang is rechts.","g":"v"},
+      {"t":"une sortie","nl":"een uitgang","zin":"La sortie est à gauche.","zinNl":"De uitgang is links.","g":"v"},
+      {"t":"un mètre","nl":"een meter","zin":"Allez tout droit, cent mètres.","zinNl":"Ga honderd meter rechtdoor.","g":"m"},
+      {"t":"un kilomètre","nl":"een kilometer","zin":"C'est à un kilomètre d'ici.","zinNl":"Het is één kilometer van hier.","g":"m"},
+      {"t":"droit","nl":"rechter-, rechts","zin":"Mon pied droit fait mal.","zinNl":"Mijn rechtervoet doet pijn.","soort":"adjectief","v":"droite","ding":true},
+      {"t":"gauche","nl":"linker-, links","zin":"Ma main gauche est froide.","zinNl":"Mijn linkerhand is koud.","soort":"adjectief","v":"gauche","ding":true}
+    ]},
+    {"id":"d12-3","deel":"d-12","naam":"Bewegen","kaarten":[
+      "aller", "partir", "venir", "arriver", "entrer", "rentrer", "attendre", "prendre", "chercher", "trouver",
+      {"t":"sortir","nl":"buitengaan","zin":"Je veux sortir.","zinNl":"Ik wil naar buiten gaan.","soort":"werkwoord"},
+      {"t":"rester","nl":"blijven","zin":"Je reste à la maison.","zinNl":"Ik blijf thuis.","soort":"werkwoord"},
+      {"t":"courir","nl":"lopen, rennen","zin":"J'aime courir.","zinNl":"Ik loop graag.","soort":"werkwoord"},
+      {"t":"passer","nl":"langskomen, doorgeven","zin":"Je peux passer chez toi ?","zinNl":"Mag ik bij jou langskomen?","soort":"werkwoord"},
+      {"t":"s'arrêter","nl":"stilstaan, stoppen","zin":"Le bus s'arrête ici.","zinNl":"De bus stopt hier.","soort":"werkwoord"}
+    ]},
+    {"id":"d12-4","deel":"d-12","naam":"Snel of traag","kaarten":[
+      "facile", "difficile", "bon", "mauvais",
+      {"t":"vite","nl":"snel","zin":"Le train va vite.","zinNl":"De trein rijdt snel."},
+      {"t":"plus","nl":"meer","zin":"Je voudrais plus de frites.","zinNl":"Ik zou graag meer frieten willen."},
+      {"t":"moins","nl":"minder","zin":"Il a moins de points.","zinNl":"Hij heeft minder punten."},
+      {"t":"mieux","nl":"beter","zin":"Ça va mieux ?","zinNl":"Gaat het beter?"},
+      {"t":"comme","nl":"zoals","zin":"Il est grand comme son père.","zinNl":"Hij is groot zoals zijn vader."}
+    ]},
+    {"id":"d13-1","deel":"d-13","naam":"Het weer","kaarten":[
+      "le temps", "le soleil", "le vent", "la neige", "Il pleut.", "Il neige.", "Il fait beau.", "Il fait chaud.", "Il fait froid.", "un parapluie", "chaud", "froid",
+      {"t":"Il fait mauvais.","nl":"Het is slecht weer.","zin":"Aujourd'hui, il fait mauvais.","zinNl":"Vandaag is het slecht weer."}
+    ]},
+    {"id":"d13-2","deel":"d-13","naam":"Vakantie","kaarten":[
+      "les vacances", "un voyage", "une valise", "aller (toekomst)",
+      {"t":"les vacances de Noël","nl":"de kerstvakantie","zin":"J'aime les vacances de Noël.","zinNl":"Ik hou van de kerstvakantie."},
+      {"t":"les vacances de Pâques","nl":"de paasvakantie","zin":"Nous partons aux vacances de Pâques.","zinNl":"Wij vertrekken in de paasvakantie."}
+    ]},
+    {"id":"d13-3","deel":"d-13","naam":"Vertellen over gisteren","kaarten":[
+      "jouer (verleden tijd)", "j'ai mangé", "j'ai regardé", "j'ai fait", "je suis allé"
+    ]},
+    {"id":"d13-4","deel":"d-13","naam":"Berichten","kaarten":[
+      "un message", "un e-mail", "téléphoner", "l'Internet",
+      {"t":"surfer","nl":"surfen","zin":"J'aime surfer sur l'Internet.","zinNl":"Ik surf graag op het internet.","soort":"werkwoord"},
+      {"t":"chatter","nl":"chatten","zin":"Je veux chatter avec Lina.","zinNl":"Ik wil met Lina chatten.","soort":"werkwoord"}
+    ]},
+    {"id":"d14-1","deel":"d-14","naam":"Vraagwoorden","kaarten":[
+      "qui", "quoi", "comment", "pourquoi", "parce que",
+      {"t":"qu'est-ce que","nl":"wat (begin van een vraag)","zin":"Qu'est-ce que tu manges ?","zinNl":"Wat eet je?"},
+      {"t":"est-ce que","nl":"(begin van een ja-of-neevraag)","zin":"Est-ce que tu joues au foot ?","zinNl":"Speel jij voetbal?"},
+      {"t":"une personne","nl":"een persoon","zin":"Qui est cette personne ?","zinNl":"Wie is die persoon?","g":"v"},
+      {"t":"une chose","nl":"een ding","zin":"C'est une petite chose.","zinNl":"Het is een klein ding.","g":"v"},
+      {"t":"quelqu'un","nl":"iemand","zin":"Il y a quelqu'un ?","zinNl":"Is er iemand?"},
+      {"t":"quelque chose","nl":"iets","zin":"Tu entends quelque chose ?","zinNl":"Hoor je iets?"}
+    ]},
+    {"id":"d14-2","deel":"d-14","naam":"Willen, kunnen, moeten","kaarten":[
+      "vouloir", "pouvoir", "devoir", "préparer",
+      {"t":"voir","nl":"zien","zin":"Je veux voir la mer.","zinNl":"Ik wil de zee zien.","soort":"werkwoord"},
+      {"t":"entendre","nl":"horen","zin":"Je peux entendre la mer.","zinNl":"Ik kan de zee horen.","soort":"werkwoord"},
+      {"t":"montrer","nl":"tonen","zin":"Je montre mon livre.","zinNl":"Ik toon mijn boek.","soort":"werkwoord","vervoeging":[["je montre","ik toon"],["tu montres","jij toont"],["nous montrons","wij tonen"]]},
+      {"t":"savoir","nl":"weten","zin":"Je veux savoir la réponse.","zinNl":"Ik wil het antwoord weten.","soort":"werkwoord"},
+      {"t":"connaitre","nl":"kennen","zin":"Tu dois connaitre les mots.","zinNl":"Je moet de woorden kennen.","soort":"werkwoord"},
+      {"t":"penser (à)","nl":"denken (aan)","zin":"Je pense à toi.","zinNl":"Ik denk aan jou.","soort":"werkwoord","vervoeging":[["je pense","ik denk"],["tu penses","jij denkt"],["nous pensons","wij denken"]]},
+      {"t":"il faut","nl":"je moet, we moeten","zin":"Il faut partir maintenant.","zinNl":"We moeten nu vertrekken."}
+    ]},
+    {"id":"d14-3","deel":"d-14","naam":"Verbindingswoorden","kaarten":[
+      "mais", "pour", "très", "beaucoup",
+      {"t":"ou","nl":"of","zin":"Tu veux une pomme ou une poire ?","zinNl":"Wil je een appel of een peer?"},
+      {"t":"sans","nl":"zonder","zin":"Un thé sans sucre, s'il vous plait.","zinNl":"Een thee zonder suiker, alstublieft."},
+      {"t":"chez","nl":"bij (iemand thuis)","zin":"Je joue chez Léo.","zinNl":"Ik speel bij Léo."},
+      {"t":"donc","nl":"dus","zin":"Il pleut, donc je reste ici.","zinNl":"Het regent, dus ik blijf hier."},
+      {"t":"alors","nl":"dan, welnu","zin":"Alors, tu viens ?","zinNl":"Dan, kom je?"},
+      {"t":"si","nl":"als, indien","zin":"Si tu veux, on joue.","zinNl":"Als je wil, spelen we."},
+      {"t":"peut-être","nl":"misschien","zin":"Il est peut-être malade.","zinNl":"Hij is misschien ziek."}
+    ]},
+    {"id":"d14-4","deel":"d-14","naam":"Veel en weinig","kaarten":[
+      {"t":"peu","nl":"weinig","zin":"Il mange peu.","zinNl":"Hij eet weinig."},
+      {"t":"assez","nl":"genoeg","zin":"J'ai assez mangé.","zinNl":"Ik heb genoeg gegeten."},
+      {"t":"trop","nl":"te, te veel","zin":"C'est trop grand.","zinNl":"Het is te groot."},
+      {"t":"encore","nl":"nog","zin":"Tu veux encore du pain ?","zinNl":"Wil je nog brood?"},
+      {"t":"presque","nl":"bijna","zin":"Il est presque midi.","zinNl":"Het is bijna middag."},
+      {"t":"tout","nl":"alles","zin":"Je comprends tout.","zinNl":"Ik begrijp alles."},
+      {"t":"tout le monde","nl":"iedereen","zin":"Tout le monde est là.","zinNl":"Iedereen is er."},
+      {"t":"chaque","nl":"elk, elke","zin":"Je lis chaque mot.","zinNl":"Ik lees elk woord."},
+      {"t":"quelques","nl":"enkele","zin":"J'ai quelques questions.","zinNl":"Ik heb enkele vragen."}
+    ]},
+    {"id":"d14-5","deel":"d-14","naam":"Eerste, tweede, derde","kaarten":[
+      {"t":"premier","nl":"eerste","zin":"Il est le premier de la classe.","zinNl":"Hij is de eerste van de klas.","soort":"adjectief","v":"première","ding":true},
+      {"t":"deuxième","nl":"tweede","zin":"C'est mon deuxième livre.","zinNl":"Het is mijn tweede boek."},
+      {"t":"troisième","nl":"derde","zin":"Mars est le troisième mois.","zinNl":"Maart is de derde maand."},
+      {"t":"quatrième","nl":"vierde","zin":"Avril est le quatrième mois.","zinNl":"April is de vierde maand."},
+      {"t":"cinquième","nl":"vijfde","zin":"Mai est le cinquième mois.","zinNl":"Mei is de vijfde maand."},
+      {"t":"dernier","nl":"laatste","zin":"C'est le dernier bus.","zinNl":"Het is de laatste bus.","soort":"adjectief","v":"dernière","ding":true}
+    ]}
   ]
 }

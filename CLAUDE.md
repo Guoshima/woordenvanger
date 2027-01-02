@@ -16,6 +16,14 @@ Oefen-app Frans en Engels (statische website, geen build) voor een kind dat net 
 
 Engels (`data/en.json`) werkt hetzelfde, zonder `g` en zonder `soort: adjectief`. Meervoud: `"meervoud": ["mice", "muizen"]`. Vervoegingen en meervouden moeten uniek zijn binnen een taal (dus "you are" maar één keer).
 
+## Modules en officiële doelen (Frans)
+- `delen` in `data/fr.json`: 5de en 6de leerjaar (module 1-8) en 14 officiële doelen. Elke lijst heeft een `deel`. Ouders zetten delen of losse lijsten aan onder "Voor mama en papa"; `S.aan[taal][lijstId]` bewaart enkel wat ze zelf wijzigden. `"aan": true` = standaard aan.
+- `bron`: `boek` (van foto's), `deels` (enkele woorden of thema's bevestigd), `gok` (vermoeden), `lijst` (officiële lijst). Komen er foto's van een module, vervang dan de voorlopige lijsten en zet `bron` op `boek`.
+- Een kaart staat één keer volledig in het bestand. Een andere lijst verwijst ernaar met enkel de tekst: `"un chat"`. Haal je een kaart weg bij een module, kijk dan of een doel ernaar verwijst (controleer.mjs meldt het).
+- `"soort": "regel"` voor kleine woorden (le, mon, du, ce, quel): `vervoeging`-rijen waarbij het eerste stuk het antwoord is. `"ding": true` bij een adjectief dat niet over mensen gaat. `deel: [...]` bij een spiekbriefregel = enkel tonen als dat deel aan staat.
+- Kent hij `KLAAR` (85%) van wat aan staat, dan stelt de app het volgende deel voor.
+- Noem de naam van de schoolmethode of uitgever niet in de app; voorbeeldzinnen bij voorlopige modules zijn zelf geschreven.
+
 ## Nog een taal toevoegen
 Regel in `data/talen.json` + `data/en.json` in hetzelfde formaat + dat bestand in `BASIS` in `sw.js`. Het taalmenu verschijnt vanzelf bij twee talen.
 
