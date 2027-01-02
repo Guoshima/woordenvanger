@@ -39,3 +39,8 @@ Regel in `data/talen.json` + `data/en.json` in hetzelfde formaat + dat bestand i
 - Voortgang staat enkel in localStorage op de telefoon. Houd het formaat van `S` in `app.js` achterwaarts compatibel.
 - Zet nooit de naam of andere gegevens van het kind in dit project: de site is openbaar.
 - Online: https://guoshima.github.io/woordenvanger/ (GitHub Pages, branch main). Pushen naar main = publiceren.
+
+## Muzieknoten
+- `noten.js`: sol- en fasleutel, `#noten` (overzicht) en `#notenspel`. Nieuwe noten per stap staan in `SLEUTEL[..].stappen`. Kleuren per noot zijn door de ouder gekozen (`KLEUR`).
+- Niveau per noot 0-8 in `S.noten[sleutel].n`: onder 2 kleur op noot en knoppen, onder 4 enkel op de noot, daarna zwart. Alle open noten op 6 = volgende stap. Fout = 2 lager.
+- Noten tellen mee voor punten en bonus, niet voor het taaloverzicht.

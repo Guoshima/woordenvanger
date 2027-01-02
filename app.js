@@ -1,7 +1,8 @@
+import { maakNoten, LEEG_NOTEN } from './noten.js';
 // Woordenvanger. Instellingen om mee te spelen:
 const PER_BONUS = 5;        // zoveel juiste antwoorden voor een bonusronde
 const DREMPEL = 0.5;        // deel van een groep dat je moet hebben om een nieuwe te kiezen
-const PUNTEN = { kiezen: 10, typen: 20, bouw: 30, bonus: 25 };
+const PUNTEN = { kiezen: 10, typen: 20, bouw: 30, noot: 10, zetNoot: 20, bonus: 25 };
 const TERUG = 0.25;         // deel van de gekende woorden dat omgekeerd gevraagd wordt (de helft daarvan als luistervraag)
 const PRIJS_SPECIAAL = 200;  // shiny Pokémon of betoverd voorwerp
 const BOUW = 0.2;           // deel van de vragen waarbij hij de voorbeeldzin moet bouwen
@@ -33,7 +34,7 @@ const schud = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const haal = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(u); return r.json(); };
 
 /* ---------- Bewaren ---------- */
-const LEEG = () => ({ v: 1, wereld: null, taal: 'fr', lijst: {}, punten: 0, totaal: 0, reeks: 0, kaarten: {}, typen: true, betaaldeKans: false, aan: {}, geluid: true, stil: false, dagen: {}, gram: {}, toets: {}, winkel: { heb: [], aan: {} },
+const LEEG = () => ({ v: 1, wereld: null, taal: 'fr', lijst: {}, punten: 0, totaal: 0, reeks: 0, kaarten: {}, typen: true, betaaldeKans: false, aan: {}, geluid: true, stil: false, dagen: {}, gram: {}, toets: {}, noten: LEEG_NOTEN(), winkel: { heb: [], aan: {} },
   poke: { open: ['gen1'], van: {}, maat: null }, mc: { open: ['hout'], van: {}, maat: null } });
 const geldig = (o) => o && o.v === 1 && ['poke', 'mc'].every((w) => Array.isArray(o[w]?.open) && o[w].van && typeof o[w].van === 'object') && o.kaarten && typeof o.kaarten === 'object' && Number.isFinite(o.punten);
 let S = LEEG();
@@ -257,7 +258,7 @@ function thuis() {
     ${teller()}<p class="uitleg">${S.reeks >= PER_BONUS ? 'Je bonus staat klaar!' : `Nog ${PER_BONUS - S.reeks} juist tot je bonus`}</p>
     ${talen.length > 1 ? `<div class="talen" role="group" aria-label="Taal">${talen.map((t) => `<button data-taal="${t.id}" aria-pressed="${t.id === S.taal}">${esc(t.naam)}</button>`).join('')}</div>` : ''}
     <a class="knop hoofd" href="#${S.reeks >= PER_BONUS ? 'bonus' : 'oefen'}">${S.reeks >= PER_BONUS ? 'Naar de bonus' : `Oefen ${T().naam}`}</a>
-    ${foutKnop()}<div class="duo"><a class="knop" href="#toets">Toets</a><a class="knop" href="#winkel">Winkel</a></div>
+    ${foutKnop()}<div class="duo"><a class="knop" href="#toets">Toets</a><a class="knop" href="#winkel">Winkel</a></div><a class="knop" href="#noten">Muzieknoten</a>
     <label class="veld">Welke woorden?<select data-zet="lijst"><option value="alles">Alle woorden ${T().naam}</option>${lijstKeuze(gekozen(), true)}</select></label>
     ${meer ? `<section class="paneel spiek"><b>Je kent bijna alles!</b><p>Vraag aan mama of papa of ${esc(meer.deel.naam)} open mag: ${esc(meer.deel.info)}.</p><button class="knop" data-doe="ouders">Vraag het nu</button></section>` : ''}
     <section class="paneel"><div class="rij"><b>${esc(g.naam)}</b><span>${s.heb} / ${s.op}</span></div>${balk(s.heb, s.op)}
@@ -380,6 +381,23 @@ function antwoord(goed, tip, gekozen) {
     $('.onder .hoofd').focus({ preventScroll: true });
   }, typ || soort === 'bouw' ? 0 : 650);
 }
+
+/* Muzieknoten: zie noten.js */
+function klinkNoot(n) {
+  if (S.stil) return;
+  try {
+    ac ??= new AudioContext(); ac.resume?.();
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+    o.type = 'triangle'; o.frequency.value = noten.toonhoogte(n);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 1);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + 1.05);
+  } catch { /* zonder geluid verder */ }
+}
+const noten = maakNoten({
+  staat: () => S.noten, toon: (html) => toon(html, ''), teller, esc, $, willekeurig, klink: klinkNoot, nogBonus: () => S.reeks < PER_BONUS,
+  beloon(goed, zet) { if (goed) { S.reeks++; verdien(zet ? PUNTEN.zetNoot : PUNTEN.noot); } bewaar(); if (S.reeks >= PER_BONUS - 2) maakBonus(); },
+});
+function notenspel() { ronde = 'notenspel'; if (S.reeks >= PER_BONUS) return bonus(); noten.spel(); }
 
 /* Bonus */
 let volgende;
@@ -672,7 +690,7 @@ const uitpakken = (c) => JSON.parse(new TextDecoder().decode(Uint8Array.from(ato
 function route() {
   if (venster.open) venster.close();
   if (!S.wereld) return kiesWereld();
-  const scherm = { oefen, fouten, bonus, album, woorden: woordenScherm, overzicht, toets, winkel }[location.hash.slice(1)] ?? thuis;
+  const scherm = { oefen, fouten, bonus, album, woorden: woordenScherm, overzicht, toets, winkel, noten: noten.overzicht, notenspel }[location.hash.slice(1)] ?? thuis;
   scherm();
 }
 const doe = {
@@ -683,6 +701,7 @@ const doe = {
   stopToets() { if (confirm('De toets stoppen? Je antwoorden tellen dan niet.')) { toetsNu = null; location.hash = ''; } },
   nieuweToets() { toetsNu = null; toets(); },
   oefenToets() { S.lijst[S.taal] = toetsNu.lijst.id; toetsNu = null; bewaar(); location.hash = 'oefen'; },
+  zetNoot: noten.zetNoot, meerNoten() { noten.meer(); bewaar(); noten.overzicht(); },
   sluit() { venster.close(); ververs(); },
   async kopieer() { try { await navigator.clipboard.writeText(inpakken()); ouders('Gekopieerd!'); } catch { ouders('Kopiëren lukt niet. De code staat in het vak hieronder.'); $('#code').value = inpakken(); } },
   herstel() {
@@ -693,7 +712,7 @@ const doe = {
   },
 };
 document.addEventListener('click', (e) => {
-  const el = e.target.closest('[data-zeg],[data-antwoord],[data-bonus],[data-item],[data-maat],[data-speciaal],[data-vorm],[data-open],[data-tab],[data-toets],[data-toets-start],[data-koop],[data-leg],[data-terug],[data-taal],[data-wereld]:not(html),[data-deel-aan],[data-doe]');
+  const el = e.target.closest('[data-zeg],[data-antwoord],[data-bonus],[data-item],[data-maat],[data-speciaal],[data-vorm],[data-open],[data-tab],[data-toets],[data-toets-start],[data-koop],[data-leg],[data-terug],[data-taal],[data-wereld]:not(html),[data-deel-aan],[data-noot],[data-klink],[data-balk],[data-schuif],[data-sleutel],[data-doe]');
   if (!el) return; const d = el.dataset;
   if (d.zeg) spreek(d.zeg);
   else if (d.antwoord) antwoord(d.antwoord === vraag.juist, null, d.antwoord === vraag.juist ? null : d.antwoord);
@@ -711,6 +730,11 @@ document.addEventListener('click', (e) => {
   else if (d.terug) { if (!vraag.klaar) { vraag.leg = vraag.leg.filter((i) => i !== +d.terug); toonBouw(); } }
   else if (d.taal) laadTaal(d.taal).then(() => { S.taal = d.taal; laatste = []; bewaar(); route(); }, () => alert('Deze taal kan nu niet geladen worden. Is er internet?'));
   else if (d.wereld) { S.wereld = d.wereld; bewaar(); navigator.storage?.persist?.(); route(); }
+  else if (d.noot) noten.antwoord(d.noot);
+  else if (d.klink) klinkNoot(d.klink);
+  else if (d.balk !== undefined) noten.tik(el, e.clientY);
+  else if (d.schuif) noten.schuif(+d.schuif);
+  else if (d.sleutel) { noten.sleutel(d.sleutel); bewaar(); noten.overzicht(); }
   else if (d.deelAan) { zetLijsten(lijstenVan(d.deelAan), true); piep(FEEST); }
   else if (d.doe) { e.preventDefault(); doe[d.doe](); }
 });
@@ -722,7 +746,8 @@ document.addEventListener('submit', (e) => {
   antwoord(!!r.goed, r.tip, r.goed ? null : a.trim());
 });
 document.addEventListener('change', (e) => {
-  const { zet: z, deel, lijst } = e.target.dataset;
+  const { zet: z, deel, lijst, nootkleur } = e.target.dataset;
+  if (nootkleur !== undefined) { S.noten.kleur = e.target.value; bewaar(); return noten.overzicht(); }
   if (deel) return zetLijsten(lijstenVan(deel), e.target.checked);
   if (lijst) return zetLijsten(woorden[S.taal].lijsten.filter((l) => l.id === lijst), e.target.checked);
   if (!z) return;
